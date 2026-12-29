@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Txilink – Conecta-te ao Teu Mundo</title>
+  <style>
+    :root {
+      --p: #00875A;
+      --s: #00B87C;
+      --bg: #EEF2F1;
+      --c: #FFFFFF;
+      --t: #16221E;
+      --m: #5E6E68;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--t); padding-bottom: 70px; }
+    header { background: var(--c); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,.07); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, var(--p), var(--s)); color: #fff; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+    .brand h1 { font-size: 22px; color: var(--p); font-weight: 800; letter-spacing: -0.5px; }
+    nav { display: flex; background: var(--c); border-bottom: 1px solid #dce3e0; position: sticky; top: 62px; z-index: 9; }
+    nav button { flex: 1; padding: 12px 4px; border: none; background: none; font-weight: 600; color: var(--m); cursor: pointer; font-size: 14px; border-bottom: 3px solid transparent; }
+    nav button.active { color: var(--p); border-bottom-color: var(--p); }
+    .box { max-width: 600px; margin: 14px auto; padding: 0 12px; }
+    .sec { display: none; }
+    .sec.active { display: block; }
+    .card { background: var(--c); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #d5dedb; border-radius: 10px; font-size: 14px; margin-bottom: 8px; outline: none; }
+    input:focus, textarea:focus { border-color: var(--p); }
+    .btn { background: linear-gradient(135deg, var(--p), var(--s)); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; width: 100%; }
+    .btn-sm { width: auto; padding: 6px 12px; font-size: 13px; }
+    .btn-out { background: #E3EAE7; color: var(--t); }
+    .ph { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .av { width: 38px; height: 38px; border-radius: 50%; background: var(--p); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+    .act { display: flex; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #edf2f0; }
+    .act button { flex: 1; background: none; border: none; padding: 6px; color: var(--m); font-weight: 600; cursor: pointer; }
+    .act button.liked { color: var(--p); }
+    .cm { margin-top: 6px; font-size: 13px; background: var(--bg); padding: 8px 10px; border-radius: 8px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .msgs { height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; padding-right: 4px; }
+    .msg { padding: 8px 12px; border-radius: 14px; max-width: 75%; font-size: 14px; }
+    .msg.me { background: var(--p); color: #fff; align-self: flex-end; }
+    .msg.them { background: #E3EAE7; align-self: flex-start; }
+  </style>
+</head>
+ <body>
+
+  <div id="auth" class="box" style="margin-top:50px">
+    <div class="card" style="text-align:center;padding:30px 20px">
+      <div class="logo" style="width:66px;height:66px;font-size:32px;margin:0 auto 12px">Tx</div>
+      <h2 style="color:var(--p);margin-bottom:6px">Bem-vindo à Txilink</h2>
+      <p style="color:var(--m);font-size:14px;margin-bottom:18px">A tua rede para txilar, partilhar e conectar</p>
+      <input id="lName" placeholder="Teu nome completo">
+      <input id="lEmail" type="email" placeholder="Teu e-mail">
+      <button class="btn" onclick="login()">Entrar na Txilink</button>
+    </div>
+  </div>
+
+  <div id="app" style="display:none">
+    <header>
+      <div class="brand">
+        <div class="logo">Tx</div>
+        <h1>Txilink</h1>
+      </div>
+      <button class="btn btn-sm btn-out" onclick="logout()">Sair</button>
+    </header>
+
+    <nav>
+      <button class="active" onclick="tab('feed',this)">Início</button>
+      <button onclick="tab('friends',this)">Amigos</button>
+      <button onclick="tab('groups',this)">Comunidades</button>
+      <button onclick="tab('chat',this)">Chat</button>
+    </nav>
+
+    <div class="box">
+      <div id="feed" class="sec active">
+        <div class="card">
+          <textarea id="pTxt" rows="2" placeholder="Qual é a boa de hoje na Txilink?"></textarea>
+          <button class="btn" onclick="addPost()">Publicar</button>
+        </div>
+        <div id="pList"></div>
+      </div>
+
+      <div id="friends" class="sec">
+        <div class="card">
+          <h3 style="margin-bottom:10px">Pessoas na Txilink</h3>
+          <div id="fList"></div>
+        </div>
+      </div>
+
+      <div id="groups" class="sec">
+        <div class="card">
+          <h3 style="margin-bottom:10px">Comunidades</h3>
+          <div id="gList"></div>
+        </div>
+      </div>
+
+      <div id="chat" class="sec">
+        <div class="card">
+          <h3 style="margin-bottom:10px">Mensagens Diretas</h3>
+          <div class="msgs" id="cBox"></div>
+          <div class="row">
+            <input id="cIn" placeholder="Escreve uma mensagem..." style="margin:0">
+            <button class="btn btn-sm" onclick="send()">Enviar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let u = JSON.parse(localStorage.getItem('tx_u')) || null;
+    let posts = JSON.parse(localStorage.getItem('tx_p')) || [
+      { id: 1, a: 'Equipa Txilink', t: 'Bem-vindo à Txilink! Conecta-te com a tua malta e partilha novidades.', l: 18, lk: false, c: ['Top demais!'] }
+    ];
+    let friends = [
+      { n: 'Edson Macuácua', ok: false },
+      { n: 'Shelsea Cossa', ok: true },
+      { n: 'Helder Mondlane', ok: false }
+    ];
+    let groups = [
+      { n: 'Txilar em Maputo & Matola', m: '3,4 mil membros', ok: true },
+      { n: 'Negócios & Empreendedorismo MZ', m: '1,9 mil membros', ok: false },
+      { n: 'Marrabenta, Pandza & Cultura', m: '4,1 mil membros', ok: false }
+    ];
+    let msgs = JSON.parse(localStorage.getItem('tx_m')) || [
+      { s: 'them', t: 'Olá! Bem-vindo ao chat oficial da Txilink.' }
+    ];
+
+    function init() {
+      if (u) {
+        auth.style.display = 'none';
+        app.style.display = 'block';
+        render();
+      }
+    }
+
+    function login() {
+      const n = lName.value.trim(), e = lEmail.value.trim();
+      if (!n || !e) return alert('Preenche o teu nome e e-mail.');
+      u = { n, e };
+      localStorage.setItem('tx_u', JSON.stringify(u));
+      init();
+    }
+
+    function logout() {
+      localStorage.removeItem('tx_u');
+      location.reload();
+    }
+
+    function tab(id, b) {
+      document.querySelectorAll('.sec').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(x => x.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      b.classList.add('active');
+    }
+
+    function addPost() {
+      const t = pTxt.value.trim();
+      if (!t) return;
+      posts.unshift({ id: Date.now(), a: u.n, t, l: 0, lk: false, c: [] });
+      pTxt.value = '';
+      savePosts();
+    }
+
+    function like(id) {
+      const p = posts.find(x => x.id === id);
+      p.lk = !p.lk;
+      p.l += p.lk ? 1 : -1;
+      savePosts();
+    }
+
+    function comm(id) {
+      const i = document.getElementById('cm-' + id);
+      if (!i.value.trim()) return;
+      posts.find(x => x.id === id).c.push(u.n + ': ' + i.value.trim());
+      savePosts();
+    }
+
+    function savePosts() {
+      localStorage.setItem('tx_p', JSON.stringify(posts));
+      pList.innerHTML = posts.map(p => `
+        <div class="card">
+          <div class="ph">
+            <div class="av">${p.a[0].toUpperCase()}</div>
+            <div><strong>${p.a}</strong><br><small style="color:var(--m)">Agora mesmo</small></div>
+          </div>
+          <p style="margin-bottom:8px">${p.t}</p>
+          <small style="color:var(--m)">${p.l} curtidas • ${p.c.length} comentários</small>
+          <div class="act">
+            <button class="${p.lk ? 'liked' : ''}" onclick="like(${p.id})">👍 Curtir</button>
+            <button onclick="document.getElementById('cm-${p.id}').focus()">💬 Comentar</button>
+          </div>
+          ${p.c.map(x => `<div class="cm">${x}</div>`).join('')}
+          <div class="row" style="margin-top:8px">
+            <input id="cm-${p.id}" placeholder="Escreve um comentário..." style="margin:0">
+            <button class="btn btn-sm" onclick="comm(${p.id})">OK</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function render() {
+      savePosts();
+      fList.innerHTML = friends.map((f, i) => `
+        <div class="row" style="padding:8px 0;border-bottom:1px solid #edf2f0">
+          <div class="row"><div class="av">${f.n[0]}</div><strong>${f.n}</strong></div>
+          <button class="btn btn-sm ${f.ok ? 'btn-out' : ''}" onclick="friends[${i}].ok=!friends[${i}].ok;render()">${f.ok ? 'Amigos ✓' : 'Adicionar'}</button>
+        </div>
+      `).join('');
+      gList.innerHTML = groups.map((g, i) => `
+        <div class="row" style="padding:10px 0;border-bottom:1px solid #edf2f0">
+          <div><strong>${g.n}</strong><br><small style="color:var(--m)">${g.m}</small></div>
+          <button class="btn btn-sm ${g.ok ? 'btn-out' : ''}" onclick="groups[${i}].ok=!groups[${i}].ok;render()">${g.ok ? 'Membro ✓' : 'Entrar'}</button>
+        </div>
+      `).join('');
+      cBox.innerHTML = msgs.map(m => `<div class="msg ${m.s}">${m.t}</div>`).join('');
+      cBox.scrollTop = cBox.scrollHeight;
+    }
+
+    function send() {
+      const t = cIn.value.trim();
+      if (!t) return;
+      msgs.push({ s: 'me', t });
+      cIn.value = '';
+      localStorage.setItem('tx_m', JSON.stringify(msgs));
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>
