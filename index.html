@@ -5,663 +5,133 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Txilink - Rede Social</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f4f9;color:#172033}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f1f4f9;color:#172033}
 header{background:#142b50;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center}
-header h2{margin:0;color:#43d9a3}
-button{border:0;border-radius:8px;padding:11px 15px;background:#176bce;color:white;font-weight:bold;cursor:pointer}
-button:hover{opacity:.88}
+header h2{margin:0;color:#43d9a3}button{border:0;border-radius:8px;padding:11px 15px;background:#176bce;color:white;font-weight:bold;cursor:pointer}
 input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd4df;border-radius:8px;font-size:15px}
-.hidden{display:none!important}
-.auth{max-width:420px;margin:45px auto;background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px #0001}
-.auth h2{text-align:center;color:#176bce}
-.auth button{width:100%;margin-top:10px}
-#app{max-width:1000px;margin:auto;padding:15px}
-nav{display:flex;gap:7px;overflow-x:auto;margin-bottom:15px}
-nav button{white-space:nowrap;background:#142b50}
-.card{background:white;border-radius:12px;padding:17px;margin-bottom:14px;box-shadow:0 2px 8px #0000000c}
-.card h3{margin-top:0}
-.post{border-bottom:1px solid #eee;padding:12px 0}
-.post img,.post video{max-width:100%;border-radius:10px;margin-top:8px}
-.small{font-size:12px;color:#718096}
-.balance{font-size:27px;font-weight:bold;color:#15966a}
-.admin{background:#fff1f1;border-left:5px solid #d83232}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-.actions button{font-size:12px}
+.hidden{display:none!important}.auth{max-width:420px;margin:45px auto;background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px #0001}
+.auth h2{text-align:center;color:#176bce}.auth button{width:100%;margin-top:10px}
+#app{max-width:1000px;margin:auto;padding:15px}nav{display:flex;gap:7px;overflow-x:auto;margin-bottom:15px}
+nav button{white-space:nowrap;background:#142b50}.card{background:white;border-radius:12px;padding:17px;margin-bottom:14px;box-shadow:0 2px 8px #0000000c}
+.post{border-bottom:1px solid #eee;padding:12px 0}.post img,.post video{max-width:100%;border-radius:10px;margin-top:8px}
+.small{font-size:12px;color:#718096}.balance{font-size:27px;font-weight:bold;color:#15966a}
 #messages{height:260px;overflow-y:auto;background:#f5f7fa;padding:10px;border-radius:8px;margin-bottom:10px}
-.msg{background:#dcecff;padding:9px;border-radius:8px;margin:6px 0;max-width:85%}
-.msg.me{background:#d9f7e8;margin-left:auto}
+.msg{background:#dcecff;padding:9px;border-radius:8px;margin:6px 0;max-width:85%}.msg.me{background:#d9f7e8;margin-left:auto}
 footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
-
-<header>
-  <h2>Txilink</h2>
-  <span id="headerUser">Bem-vindo</span>
-</header>
+<header><h2>Txilink</h2><span id="headerUser">Bem-vindo</span></header>
 
 <section id="authSection" class="auth">
-  <h2>Bem-vindo à Txilink</h2>
-  <p>Cria a tua conta ou entra na plataforma.</p>
-
-  <input id="name" placeholder="Nome completo">
-  <input id="phone" placeholder="Número de telefone" inputmode="tel">
-  <input id="pin" placeholder="PIN de 4 a 8 números" type="password" inputmode="numeric">
-
-  <button onclick="register()">Criar conta</button>
-  <button onclick="login()" style="background:#15966a">Entrar</button>
-
-  <p id="authMessage" class="small"></p>
+<h2>Bem-vindo à Txilink</h2><p>Cria a tua conta ou entra na plataforma.</p>
+<input id="name" placeholder="Nome completo">
+<input id="phone" placeholder="Número de telefone" inputmode="tel">
+<input id="pin" placeholder="PIN de 4 a 8 números" type="password" inputmode="numeric">
+<button onclick="register()">Criar conta</button>
+<button onclick="login()" style="background:#15966a">Entrar</button>
+<p id="authMessage" class="small"></p>
 </section>
 
 <main id="app" class="hidden">
-  <nav>
-    <button onclick="showPage('home')">Início</button>
-    <button onclick="showPage('wallet')">Carteira</button>
-    <button onclick="showPage('publish')">Publicar</button>
-    <button onclick="showPage('chat')">Chat</button>
-    <button id="adminNav" class="hidden" onclick="showPage('admin')">Admin</button>
-    <button onclick="logout()" style="background:#c0392b">Sair</button>
-  </nav>
+<nav>
+<button onclick="showPage('home')">Início</button><button onclick="showPage('wallet')">Carteira</button>
+<button onclick="showPage('publish')">Publicar</button><button onclick="showPage('chat')">Chat</button>
+<button onclick="logout()" style="background:#c0392b">Sair</button>
+</nav>
+<section id="homePage"><div class="card"><h3>Olá, <span id="welcomeName"></span>!</h3></div>
+<div class="card"><h3>Publicações</h3><div id="feed">A carregar...</div></div></section>
 
-  <section id="homePage">
-    <div class="card">
-      <h3>Olá, <span id="welcomeName"></span>!</h3>
-      <p>Partilha momentos, conversa e acompanha as tuas atividades na Txilink.</p>
-    </div>
-    <div class="card">
-      <h3>Publicações</h3>
-      <div id="feed"></div>
-    </div>
-  </section>
+<section id="walletPage" class="hidden"><div class="card"><h3>Minha carteira</h3>
+<div class="balance" id="balance">0 MT</div><p class="small">Carteira ainda em construção.</p></div></section>
 
-  <section id="walletPage" class="hidden">
-    <div class="card">
-      <h3>Minha carteira</h3>
-      <p>Saldo disponível</p>
-      <div class="balance" id="balance">0 MT</div>
-      <p>Ganhos: <b id="earnings">0 MT</b></p>
-    </div>
-    <div class="card">
-      <h3>Solicitar depósito</h3>
-      <input id="depositAmount" type="number" min="1" placeholder="Valor em MT">
-      <select id="depositMethod">
-        <option value="M-Pesa">M-Pesa</option>
-        <option value="e-Mola">e-Mola</option>
-        <option value="Outro">Outro</option>
-      </select>
-      <button onclick="deposit()">Registar pedido</button>
-    </div>
-    <div class="card">
-      <h3>Solicitar levantamento</h3>
-      <input id="withdrawAmount" type="number" min="1" placeholder="Valor em MT">
-      <input id="withdrawPhone" placeholder="Número para receber">
-      <button onclick="withdraw()">Solicitar levantamento</button>
-    </div>
-    <div class="card">
-      <h3>Histórico</h3>
-      <div id="history"></div>
-    </div>
-  </section>
+<section id="publishPage" class="hidden"><div class="card"><h3>Criar publicação</h3>
+<textarea id="postText" placeholder="O que queres partilhar?"></textarea>
+<label>Fotografia pequena, até 700 KB</label>
+<input type="file" id="postFile" accept="image/*">
+<button onclick="publish()">Publicar</button></div></section>
 
-  <section id="publishPage" class="hidden">
-    <div class="card">
-      <h3>Criar publicação</h3>
-      <textarea id="postText" placeholder="O que queres partilhar?"></textarea>
-      <label>Escolher fotografia, vídeo ou ficheiro</label>
-      <input type="file" id="postFile" accept="image/*,video/*,audio/*,.pdf">
-      <button onclick="publish()">Publicar</button>
-    </div>
-  </section>
-
-  <section id="chatPage" class="hidden">
-    <div class="card">
-      <h3>Chat Txilink</h3>
-      <div id="messages"></div>
-      <input id="messageText" placeholder="Escreve uma mensagem">
-      <button onclick="sendMessage()">Enviar</button>
-    </div>
-  </section>
-
-  <section id="adminPage" class="hidden">
-    <div class="card admin">
-      <h3>Painel do Administrador</h3>
-      <p>Área exclusiva do proprietário da plataforma.</p>
-      <h3>Membros registados</h3>
-      <div id="members"></div>
-    </div>
-    <div class="card admin">
-      <h3>Pedidos de depósito e levantamento</h3>
-      <div id="requests"></div>
-    </div>
-  </section>
+<section id="chatPage" class="hidden"><div class="card"><h3>Chat Txilink</h3>
+<p class="small">Chat real vem na próxima fase.</p></div></section>
 </main>
-
 <footer>Txilink © 2026 — Conecta pessoas.</footer>
 
 <script>
-/*
-  CONFIGURAÇÃO DO PROPRIETÁRIO
+const firebaseConfig={apiKey:"AIzaSyA0qc4uG23bF0l_3kMwJuN-5VbcNQJyL58",authDomain:"txilink-7b022.firebaseapp.com",projectId:"txilink-7b022",storageBucket:"txilink-7b022.firebasestorage.app",messagingSenderId:"698502549063",appId:"1:698502549063:web:f00afd0104dbe4fdde2b62",measurementId:"G-20KDJQ3L2N"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), fs=firebase.firestore();
+let currentUser=null, unsubscribe=null;
+const $=id=>document.getElementById(id);
+const cleanPhone=v=>String(v||"").replace(/\D/g,"");
+const emailFor=phone=>phone+"@txilink.app";
+const passFor=pin=>pin+"txilink";
+function authNotice(m){$("authMessage").textContent=m}
 
-  Altera os dois valores abaixo antes de usar.
-  Esta autenticação é apenas demonstrativa: um segredo guardado
-  no navegador não protege uma plataforma pública.
-*/
-const OWNER_PHONE = "856606840";
-const OWNER_PIN = "657492";
+async function register(){
+ const name=$("name").value.trim(), phone=cleanPhone($("phone").value), pin=$("pin").value.trim();
+ if(!name||!phone||!pin)return authNotice("Preenche todos os campos.");
+ if(!/^\d{4,8}$/.test(pin))return authNotice("O PIN deve ter entre 4 e 8 números.");
+ try{
+  const cred=await auth.createUserWithEmailAndPassword(emailFor(phone),passFor(pin));
+  await fs.collection("users").doc(cred.user.uid).set({name,phone,balance:0,earnings:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  authNotice("Conta criada.");
+ }catch(e){authNotice(e.code==="auth/email-already-in-use"?"Este número já tem conta. Toca Entrar.":"Erro: "+e.message)}
+}
+async function login(){
+ const phone=cleanPhone($("phone").value), pin=$("pin").value.trim();
+ if(!phone||!pin)return authNotice("Introduz o telefone e o PIN.");
+ try{await auth.signInWithEmailAndPassword(emailFor(phone),passFor(pin))}
+ catch(e){authNotice("Telefone ou PIN incorreto.")}
+}
+async function logout(){await auth.signOut()}
 
-const DB_KEY = "txilink_demo_database_v1";
-const SESSION_KEY = "txilink_demo_session_v1";
+auth.onAuthStateChanged(async user=>{
+ if(!user){currentUser=null;if(unsubscribe)unsubscribe();
+  $("app").classList.add("hidden");$("authSection").classList.remove("hidden");
+  $("headerUser").textContent="Bem-vindo";return}
+ const doc=await fs.collection("users").doc(user.uid).get();
+ currentUser={uid:user.uid,...(doc.exists?doc.data():{name:"Utilizador",phone:"",balance:0})};
+ $("authSection").classList.add("hidden");$("app").classList.remove("hidden");
+ $("headerUser").textContent=currentUser.name;$("welcomeName").textContent=currentUser.name;
+ $("balance").textContent=(currentUser.balance||0)+" MT";
+ listenFeed();showPage("home");
+});
 
-let db = loadDB();
-let currentUser = null;
+function showPage(p){["home","wallet","publish","chat"].forEach(x=>$(x+"Page").classList.toggle("hidden",x!==p))}
 
-function loadDB(){
-  try{
-    const saved = localStorage.getItem(DB_KEY);
-    if(saved) return JSON.parse(saved);
-  }catch(e){}
-  return {users:[],posts:[],messages:[],requests:[]};
+function listenFeed(){
+ if(unsubscribe)unsubscribe();
+ unsubscribe=fs.collection("posts").orderBy("createdAt","desc").limit(50).onSnapshot(snap=>{
+  const feed=$("feed");feed.innerHTML=snap.empty?"<p>Ainda não existem publicações.</p>":"";
+  snap.forEach(doc=>{const post=doc.data(),div=document.createElement("div");div.className="post";
+   const a=document.createElement("b");a.textContent=post.authorName+" ";
+   const d=document.createElement("span");d.className="small";
+   d.textContent=post.createdAt?post.createdAt.toDate().toLocaleString():"agora";
+   const t=document.createElement("p");t.textContent=post.text||"";div.append(a,d,t);
+   if(post.fileData){const img=document.createElement("img");img.src=post.fileData;div.appendChild(img)}
+   if(post.authorId===currentUser.uid){const b=document.createElement("button");
+    b.textContent="Apagar";b.style.background="#c0392b";
+    b.onclick=()=>doc.ref.delete();div.appendChild(b)}
+   feed.appendChild(div)});
+ },e=>{$("feed").textContent="Erro ao carregar: "+e.message});
 }
 
-function saveDB(){
-  localStorage.setItem(DB_KEY,JSON.stringify(db));
+async function publish(){
+ const text=$("postText").value.trim(), file=$("postFile").files[0];
+ if(!text&&!file)return alert("Escreve algo ou escolhe uma foto.");
+ if(file&&file.size>700*1024)return alert("Foto muito grande. Máximo 700 KB nesta fase.");
+ const save=async fileData=>{
+  await fs.collection("posts").add({authorId:currentUser.uid,authorName:currentUser.name,
+   text,fileData:fileData||null,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  $("postText").value="";$("postFile").value="";alert("Publicação criada.");showPage("home")};
+ try{
+  if(file){const r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(file)}
+  else await save(null);
+ }catch(e){alert("Erro: "+e.message)}
 }
-
-function cleanPhone(value){
-  return String(value || "").replace(/\s+/g,"").trim();
-}
-
-function getUser(phone){
-  return db.users.find(u=>u.phone===phone);
-}
-
-function register(){
-  const name = document.getElementById("name").value.trim();
-  const phone = cleanPhone(document.getElementById("phone").value);
-  const pin = document.getElementById("pin").value.trim();
-
-  if(!name || !phone || !pin){
-    return authNotice("Preenche todos os campos.");
-  }
-  if(pin.length<4 || pin.length>8 || !/^\d+$/.test(pin)){
-    return authNotice("O PIN deve ter entre 4 e 8 números.");
-  }
-  if(phone===OWNER_PHONE){
-    return authNotice("Este número está reservado ao proprietário.");
-  }
-  if(getUser(phone)){
-    return authNotice("Este número já tem uma conta. Entra na tua conta.");
-  }
-
-  db.users.push({
-    id:Date.now().toString(),
-    name,
-    phone,
-    pin,
-    role:"member",
-    balance:0,
-    earnings:0,
-    created:new Date().toLocaleString()
-  });
-
-  saveDB();
-  authNotice("Conta criada. Agora podes entrar.");
-}
-
-function login(){
-  const phone = cleanPhone(document.getElementById("phone").value);
-  const pin = document.getElementById("pin").value.trim();
-
-  if(!phone || !pin) return authNotice("Introduz o telefone e o PIN.");
-
-  let user;
-
-  if(phone===OWNER_PHONE && pin===OWNER_PIN){
-    user={
-      id:"owner",
-      name:"Proprietário Txilink",
-      phone:OWNER_PHONE,
-      role:"owner",
-      balance:0,
-      earnings:0
-    };
-  }else{
-    user=getUser(phone);
-    if(!user || user.pin!==pin){
-      return authNotice("Telefone ou PIN incorreto.");
-    }
-  }
-
-  currentUser=user;
-  localStorage.setItem(SESSION_KEY,JSON.stringify({
-    id:user.id,
-    phone:user.phone,
-    role:user.role
-  }));
-
-  openApp();
-}
-
-function authNotice(message){
-  document.getElementById("authMessage").textContent=message;
-}
-
-function openApp(){
-  document.getElementById("authSection").classList.add("hidden");
-  document.getElementById("app").classList.remove("hidden");
-
-  document.getElementById("headerUser").textContent=currentUser.name;
-  document.getElementById("welcomeName").textContent=currentUser.name;
-
-  document.getElementById("adminNav").classList.toggle(
-    "hidden",currentUser.role!=="owner"
-  );
-
-  showPage("home");
-  renderAll();
-}
-
-function logout(){
-  currentUser=null;
-  localStorage.removeItem(SESSION_KEY);
-  document.getElementById("app").classList.add("hidden");
-  document.getElementById("authSection").classList.remove("hidden");
-  document.getElementById("pin").value="";
-}
-
-function showPage(page){
-  const pages=["home","wallet","publish","chat","admin"];
-  pages.forEach(p=>{
-    document.getElementById(p+"Page").classList.add("hidden");
-  });
-
-  if(page==="admin" && currentUser.role!=="owner"){
-    alert("Acesso reservado ao proprietário.");
-    return;
-  }
-
-  document.getElementById(page+"Page").classList.remove("hidden");
-  renderAll();
-}
-
-function renderAll(){
-  renderFeed();
-  renderWallet();
-  renderChat();
-  if(currentUser.role==="owner"){
-    renderAdmin();
-  }
-}
-
-function renderFeed(){
-  const feed=document.getElementById("feed");
-  feed.innerHTML="";
-
-  const posts=[...db.posts].reverse();
-
-  if(posts.length===0){
-    feed.innerHTML="<p>Ainda não existem publicações.</p>";
-    return;
-  }
-
-  posts.forEach(post=>{
-    const div=document.createElement("div");
-    div.className="post";
-
-    const author=document.createElement("b");
-    author.textContent=post.author+" ";
-
-    const date=document.createElement("span");
-    date.className="small";
-    date.textContent=post.date;
-
-    const content=document.createElement("p");
-    content.textContent=post.text;
-
-    div.append(author,date,content);
-
-    if(post.fileData){
-      let media;
-      if(post.fileType.startsWith("image/")){
-        media=document.createElement("img");
-        media.src=post.fileData;
-      }else if(post.fileType.startsWith("video/")){
-        media=document.createElement("video");
-        media.src=post.fileData;
-        media.controls=true;
-      }else if(post.fileType.startsWith("audio/")){
-        media=document.createElement("audio");
-        media.src=post.fileData;
-        media.controls=true;
-      }else{
-        media=document.createElement("a");
-        media.href=post.fileData;
-        media.download=post.fileName;
-        media.textContent="Abrir ficheiro: "+post.fileName;
-      }
-      div.appendChild(media);
-    }
-
-    feed.appendChild(div);
-  });
-}
-
-function publish(){
-  const textValue=document.getElementById("postText").value.trim();
-  const file=document.getElementById("postFile").files[0];
-
-  if(!textValue && !file){
-    alert("Escreve algo ou escolhe um ficheiro.");
-    return;
-  }
-
-  if(file && file.size>3*1024*1024){
-    alert("O ficheiro deve ter no máximo 3 MB nesta versão.");
-    return;
-  }
-
-  const post={
-    id:Date.now().toString(),
-    author:currentUser.name,
-    text:textValue,
-    date:new Date().toLocaleString(),
-    fileData:null,
-    fileType:"",
-    fileName:""
-  };
-
-  if(file){
-    const reader=new FileReader();
-    reader.onload=function(){
-      post.fileData=reader.result;
-      post.fileType=file.type;
-      post.fileName=file.name;
-      db.posts.push(post);
-      saveDB();
-      document.getElementById("postText").value="";
-      document.getElementById("postFile").value="";
-      alert("Publicação criada.");
-      showPage("home");
-    };
-    reader.readAsDataURL(file);
-  }else{
-    db.posts.push(post);
-    saveDB();
-    document.getElementById("postText").value="";
-    alert("Publicação criada.");
-    showPage("home");
-  }
-}
-
-function renderWallet(){
-  if(currentUser.role==="owner"){
-    document.getElementById("balance").textContent="Conta do proprietário";
-    document.getElementById("earnings").textContent="—";
-    document.getElementById("history").textContent="A carteira do proprietário não está configurada.";
-    return;
-  }
-
-  const user=getUser(currentUser.phone);
-  if(!user)return;
-
-  document.getElementById("balance").textContent=user.balance+" MT";
-  document.getElementById("earnings").textContent=user.earnings+" MT";
-
-  const history=document.getElementById("history");
-  history.innerHTML="";
-
-  const requests=db.requests.filter(r=>r.phone===user.phone).reverse();
-
-  if(!requests.length){
-    history.textContent="Ainda não existem movimentos.";
-    return;
-  }
-
-  requests.forEach(r=>{
-    const p=document.createElement("p");
-    p.textContent=r.type+" — "+r.amount+" MT — "+r.method+" — "+r.status;
-    history.appendChild(p);
-  });
-}
-
-function deposit(){
-  const amount=Number(document.getElementById("depositAmount").value);
-  const method=document.getElementById("depositMethod").value;
-
-  if(!Number.isFinite(amount)||amount<=0){
-    alert("Introduz um valor válido.");
-    return;
-  }
-
-  db.requests.push({
-    id:Date.now().toString(),
-    type:"Depósito",
-    amount,
-    method,
-    phone:currentUser.phone,
-    status:"Pendente",
-    date:new Date().toLocaleString()
-  });
-
-  saveDB();
-  document.getElementById("depositAmount").value="";
-  renderAll();
-  alert("Pedido registado. O saldo só será alterado após confirmação do administrador.");
-}
-
-function withdraw(){
-  const amount=Number(document.getElementById("withdrawAmount").value);
-  const phone=cleanPhone(document.getElementById("withdrawPhone").value);
-  const user=getUser(currentUser.phone);
-
-  if(!Number.isFinite(amount)||amount<=0||!phone){
-    alert("Preenche o valor e o número de telefone.");
-    return;
-  }
-
-  if(amount>user.balance){
-    alert("Saldo insuficiente.");
-    return;
-  }
-
-  db.requests.push({
-    id:Date.now().toString(),
-    type:"Levantamento",
-    amount,
-    method:phone,
-    phone:currentUser.phone,
-    status:"Pendente",
-    date:new Date().toLocaleString()
-  });
-
-  saveDB();
-  document.getElementById("withdrawAmount").value="";
-  document.getElementById("withdrawPhone").value="";
-  renderAll();
-  alert("Pedido registado. Ainda não foi efectuado nenhum pagamento.");
-}
-
-function renderChat(){
-  const area=document.getElementById("messages");
-  area.innerHTML="";
-
-  db.messages.forEach(m=>{
-    const div=document.createElement("div");
-    div.className="msg"+(m.phone===currentUser.phone?" me":"");
-
-    const author=document.createElement("b");
-    author.textContent=m.name+": ";
-
-    const body=document.createElement("span");
-    body.textContent=m.text;
-
-    const date=document.createElement("div");
-    date.className="small";
-    date.textContent=m.date;
-
-    div.append(author,body,date);
-    area.appendChild(div);
-  });
-
-  area.scrollTop=area.scrollHeight;
-}
-
-function sendMessage(){
-  const input=document.getElementById("messageText");
-  const value=input.value.trim();
-
-  if(!value)return;
-
-  db.messages.push({
-    name:currentUser.name,
-    phone:currentUser.phone,
-    text:value,
-    date:new Date().toLocaleString()
-  });
-
-  saveDB();
-  input.value="";
-  renderChat();
-}
-
-function renderAdmin(){
-  if(currentUser.role!=="owner")return;
-
-  const members=document.getElementById("members");
-  members.innerHTML="";
-
-  db.users.forEach(user=>{
-    const div=document.createElement("div");
-    div.className="post";
-
-    const info=document.createElement("p");
-    info.textContent=user.name+" | "+user.phone+" | Saldo: "+user.balance+" MT";
-
-    const button=document.createElement("button");
-    button.textContent="Eliminar membro";
-    button.style.background="#c0392b";
-    button.onclick=()=>deleteMember(user.phone);
-
-    div.append(info,button);
-    members.appendChild(div);
-  });
-
-  if(!db.users.length)members.textContent="Ainda não existem membros.";
-
-  const requests=document.getElementById("requests");
-  requests.innerHTML="";
-
-  db.requests.forEach(req=>{
-    const div=document.createElement("div");
-    div.className="post";
-
-    const info=document.createElement("p");
-    info.textContent=req.type+" | "+req.phone+" | "+req.amount+" MT | "+req.method+" | "+req.status;
-
-    div.appendChild(info);
-
-    if(req.status==="Pendente"){
-      const approve=document.createElement("button");
-      approve.textContent="Aprovar";
-      approve.onclick=()=>approveRequest(req.id);
-
-      const reject=document.createElement("button");
-      reject.textContent="Rejeitar";
-      reject.style.background="#c0392b";
-      reject.style.marginLeft="5px";
-      reject.onclick=()=>rejectRequest(req.id);
-
-      div.append(approve,reject);
-    }
-
-    requests.appendChild(div);
-  });
-
-  if(!db.requests.length)requests.textContent="Não existem pedidos.";
-}
-
-function approveRequest(id){
-  if(currentUser.role!=="owner")return;
-
-  const req=db.requests.find(r=>r.id===id);
-  if(!req||req.status!=="Pendente")return;
-
-  const user=getUser(req.phone);
-  if(!user)return alert("Membro não encontrado.");
-
-  if(req.type==="Depósito"){
-    user.balance+=req.amount;
-  }else{
-    if(user.balance<req.amount){
-      alert("O membro já não tem saldo suficiente.");
-      return;
-    }
-    user.balance-=req.amount;
-  }
-
-  req.status="Aprovado";
-  saveDB();
-  renderAll();
-}
-
-function rejectRequest(id){
-  if(currentUser.role!=="owner")return;
-
-  const req=db.requests.find(r=>r.id===id);
-  if(!req||req.status!=="Pendente")return;
-
-  req.status="Rejeitado";
-  saveDB();
-  renderAll();
-}
-
-function deleteMember(phone){
-  if(currentUser.role!=="owner")return;
-  if(!confirm("Tens certeza que queres eliminar este membro?"))return;
-
-  db.users=db.users.filter(u=>u.phone!==phone);
-  db.requests=db.requests.filter(r=>r.phone!==phone);
-  saveDB();
-  renderAll();
-}
-
-function restoreSession(){
-  const saved=localStorage.getItem(SESSION_KEY);
-  if(!saved)return;
-
-  try{
-    const session=JSON.parse(saved);
-
-    if(session.role==="owner" &&
-       session.phone===OWNER_PHONE){
-      currentUser={
-        id:"owner",
-        name:"Proprietário Txilink",
-        phone:OWNER_PHONE,
-        role:"owner",
-        balance:0,
-        earnings:0
-      };
-      openApp();
-      return;
-    }
-
-    const user=getUser(session.phone);
-
-    if(user && user.id===session.id && user.role==="member"){
-      currentUser=user;
-      openApp();
-    }else{
-      localStorage.removeItem(SESSION_KEY);
-    }
-  }catch(e){
-    localStorage.removeItem(SESSION_KEY);
-  }
-}
-
-restoreSession();
 </script>
 </body>
 </html>
