@@ -1,231 +1,667 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Txilink – Rede Social & Monetização</title>
-  <style>
-    :root { --p:#D90429; --s:#EF233C; --bg:#F3F4F6; --c:#FFFFFF; --t:#18181B; --m:#71717A; --gold:#F59E0B; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
-    body { background:var(--bg); color:var(--t); padding-bottom:80px; position:relative; min-height:100vh; overflow-x:hidden; }
-    .bg-icons { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; opacity:0.045; font-size:38px; display:grid; grid-template-columns:repeat(5,1fr); gap:35px; padding:20px; transform:rotate(-12deg) scale(1.2); }
-    .bg-icons span { display:flex; align-items:center; justify-content:center; }
-    header { background:var(--c); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:20; box-shadow:0 2px 10px rgba(0,0,0,.06); }
-    .brand { display:flex; align-items:center; gap:10px; }
-    .logo { width:38px; height:38px; border-radius:12px; background:linear-gradient(135deg,var(--p),var(--s)); color:#fff; font-weight:900; font-size:19px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(217,4,41,.3); }
-    .brand h1 { font-size:21px; color:var(--p); font-weight:900; letter-spacing:-0.5px; }
-    .bal-pill { background:#FFF1F2; color:var(--p); border:1px solid #FECDD3; padding:5px 10px; border-radius:20px; font-weight:800; font-size:13px; cursor:pointer; }
-    nav { display:flex; background:var(--c); border-bottom:1px solid #E4E4E7; position:sticky; top:62px; z-index:19; overflow-x:auto; }
-    nav button { flex:1; min-width:72px; padding:12px 4px; border:none; background:none; font-weight:700; color:var(--m); cursor:pointer; font-size:13px; border-bottom:3px solid transparent; }
-    nav button.active { color:var(--p); border-bottom-color:var(--p); }
-    .box { max-width:600px; margin:14px auto; padding:0 12px; position:relative; z-index:10; }
-    .sec { display:none; }
-    .sec.active { display:block; }
-    .card { background:var(--c); border-radius:16px; padding:16px; margin-bottom:14px; box-shadow:0 2px 8px rgba(0,0,0,.04); border:1px solid #F4F4F5; }
-    input, textarea, select { width:100%; padding:11px 12px; border:1px solid #D4D4D8; border-radius:10px; font-size:14px; margin-bottom:10px; outline:none; background:#FAFAFA; }
-    input:focus, textarea:focus, select:focus { border-color:var(--p); background:#fff; }
-    .btn { background:linear-gradient(135deg,var(--p),var(--s)); color:#fff; border:none; padding:11px 16px; border-radius:10px; font-weight:700; cursor:pointer; width:100%; font-size:14px; }
-    .btn-sm { width:auto; padding:7px 12px; font-size:12px; }
-    .btn-out { background:#F4F4F5; color:var(--t); }
-    .btn-gold { background:linear-gradient(135deg,#D97706,#F59E0B); color:#fff; }
-    .ph { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
-    .ph-left { display:flex; align-items:center; gap:10px; }
-    .av { width:40px; height:40px; border-radius:50%; background:var(--p); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; flex-shrink:0; }
-    .tag { font-size:11px; font-weight:800; padding:3px 8px; border-radius:6px; background:#FFF1F2; color:var(--p); text-transform:uppercase; }
-    .media-box { background:#18181B; color:#fff; border-radius:12px; padding:22px 16px; text-align:center; margin:10px 0; }
-    .media-unlocked { background:#F8FAFC; color:var(--t); border:1px solid #E2E8F0; border-radius:12px; padding:14px; margin:10px 0; }
-    .act { display:flex; gap:6px; margin-top:12px; padding-top:10px; border-top:1px solid #F4F4F5; flex-wrap:wrap; }
-    .act button { flex:1; min-width:90px; background:#FAFAFA; border:1px solid #E4E4E7; border-radius:8px; padding:8px 6px; color:var(--t); font-weight:700; font-size:12px; cursor:pointer; }
-    .act button.liked { background:#FFF1F2; color:var(--p); border-color:#FECDD3; }
-    @keyframes floatGift { 0%{transform:translateY(30px) scale(.5);opacity:0} 30%{transform:translateY(-10px) scale(1.2);opacity:1} 70%{transform:translateY(-40px) scale(1.1);opacity:1} 100%{transform:translateY(-90px) scale(.9);opacity:0} }
-    .gift-toast { position:fixed; bottom:90px; left:50%; transform:translateX(-50%); background:rgba(24,24,27,.92); color:#fff; padding:12px 20px; border-radius:30px; font-weight:800; font-size:15px; z-index:999; display:flex; align-items:center; gap:10px; animation:floatGift 2.6s ease-out forwards; pointer-events:none; }
-    .gift-icon-anim { display:inline-block; animation:bounce .6s infinite alternate; font-size:24px; }
-    @keyframes bounce { from{transform:translateY(0)} to{transform:translateY(-6px)} }
-    .cm { margin-top:6px; font-size:13px; background:var(--bg); padding:8px 10px; border-radius:8px; }
-    .row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-    .msgs { height:250px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:10px; padding:6px; background:#FAFAFA; border-radius:10px; }
-    .msg { padding:9px 13px; border-radius:14px; max-width:78%; font-size:14px; }
-    .msg.me { background:var(--p); color:#fff; align-self:flex-end; }
-    .msg.them { background:#E4E4E7; align-self:flex-start; }
-    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
-    .stat-box { background:#FAFAFA; border:1px solid #E4E4E7; padding:12px; border-radius:12px; text-align:center; }
-    .stat-box h4 { font-size:12px; color:var(--m); margin-bottom:4px; }
-    .stat-box p { font-size:18px; font-weight:900; color:var(--p); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Txilink - Rede Social</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f4f9;color:#172033}
+header{background:#142b50;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0;color:#43d9a3}
+button{border:0;border-radius:8px;padding:11px 15px;background:#176bce;color:white;font-weight:bold;cursor:pointer}
+button:hover{opacity:.88}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd4df;border-radius:8px;font-size:15px}
+.hidden{display:none!important}
+.auth{max-width:420px;margin:45px auto;background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px #0001}
+.auth h2{text-align:center;color:#176bce}
+.auth button{width:100%;margin-top:10px}
+#app{max-width:1000px;margin:auto;padding:15px}
+nav{display:flex;gap:7px;overflow-x:auto;margin-bottom:15px}
+nav button{white-space:nowrap;background:#142b50}
+.card{background:white;border-radius:12px;padding:17px;margin-bottom:14px;box-shadow:0 2px 8px #0000000c}
+.card h3{margin-top:0}
+.post{border-bottom:1px solid #eee;padding:12px 0}
+.post img,.post video{max-width:100%;border-radius:10px;margin-top:8px}
+.small{font-size:12px;color:#718096}
+.balance{font-size:27px;font-weight:bold;color:#15966a}
+.admin{background:#fff1f1;border-left:5px solid #d83232}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{font-size:12px}
+#messages{height:260px;overflow-y:auto;background:#f5f7fa;padding:10px;border-radius:8px;margin-bottom:10px}
+.msg{background:#dcecff;padding:9px;border-radius:8px;margin:6px 0;max-width:85%}
+.msg.me{background:#d9f7e8;margin-left:auto}
+footer{text-align:center;padding:20px;color:#718096;font-size:12px}
+</style>
 </head>
 <body>
-  <div class="bg-icons"><span>🎬</span><span>🎵</span><span>📸</span><span>💬</span><span>🎁</span><span>💎</span><span>⚡</span><span>🔥</span><span>🎧</span><span>📱</span><span>💳</span><span>🚀</span><span>🎬</span><span>🎵</span><span>📸</span></div>
 
-  <div id="auth" class="box" style="margin-top:40px">
-    <div class="card" style="text-align:center;padding:30px 20px">
-      <div class="logo" style="width:68px;height:68px;font-size:30px;margin:0 auto 14px">Tx</div>
-      <h2 style="color:var(--p);margin-bottom:4px;font-weight:900">Txilink</h2>
-      <p style="color:var(--m);font-size:13px;margin-bottom:20px">Partilha conteúdos, interage e ganha em MZN</p>
-      <input id="lName" placeholder="Teu nome completo">
-      <input id="lPhone" type="tel" placeholder="Número M-Pesa / e-Mola (ex: 841234567)">
-      <input id="lPin" type="password" maxlength="4" inputmode="numeric" placeholder="Cria um PIN de 4 dígitos (ex: 1234)">
-      <div style="text-align:left;margin-bottom:14px;font-size:13px;color:var(--m)">
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
-          <input type="checkbox" id="isAdminCheck" style="width:auto;margin:0">
-          <span>Entrar como <strong>Dono da Plataforma (Admin)</strong></span>
-        </label>
-      </div>
-      <button class="btn" onclick="login()">Entrar na Txilink</button>
+<header>
+  <h2>Txilink</h2>
+  <span id="headerUser">Bem-vindo</span>
+</header>
+
+<section id="authSection" class="auth">
+  <h2>Bem-vindo à Txilink</h2>
+  <p>Cria a tua conta ou entra na plataforma.</p>
+
+  <input id="name" placeholder="Nome completo">
+  <input id="phone" placeholder="Número de telefone" inputmode="tel">
+  <input id="pin" placeholder="PIN de 4 a 8 números" type="password" inputmode="numeric">
+
+  <button onclick="register()">Criar conta</button>
+  <button onclick="login()" style="background:#15966a">Entrar</button>
+
+  <p id="authMessage" class="small"></p>
+</section>
+
+<main id="app" class="hidden">
+  <nav>
+    <button onclick="showPage('home')">Início</button>
+    <button onclick="showPage('wallet')">Carteira</button>
+    <button onclick="showPage('publish')">Publicar</button>
+    <button onclick="showPage('chat')">Chat</button>
+    <button id="adminNav" class="hidden" onclick="showPage('admin')">Admin</button>
+    <button onclick="logout()" style="background:#c0392b">Sair</button>
+  </nav>
+
+  <section id="homePage">
+    <div class="card">
+      <h3>Olá, <span id="welcomeName"></span>!</h3>
+      <p>Partilha momentos, conversa e acompanha as tuas atividades na Txilink.</p>
     </div>
-  </div>
-
-  <div id="app" style="display:none">
-    <header>
-      <div class="brand"><div class="logo">Tx</div><h1>Txilink</h1></div>
-      <div class="row">
-        <div class="bal-pill" onclick="tab('wallet',document.getElementById('navWallet'))">💰 <span id="topBal">0.00</span> MT</div>
-        <button class="btn btn-sm btn-out" onclick="logout()">Sair</button>
-      </div>
-    </header>
-    <nav>
-      <button class="active" onclick="tab('feed',this)">Início</button>
-      <button onclick="tab('chat',this)">Chat (5 MT/h)</button>
-      <button id="navWallet" onclick="tab('wallet',this)">Carteira</button>
-      <button id="navAdmin" style="display:none;color:var(--gold)" onclick="tab('admin',this)">👑 Admin</button>
-    </nav>
-    <div class="box">
-      <div id="feed" class="sec active">
-        <div class="card">
-          <h3 style="font-size:15px;margin-bottom:10px">Publicar Conteúdo Monetizado</h3>
-          <select id="pType">
-            <option value="video">🎬 Vídeo (Preço: 5 MT | Ganhas: 3,5 MT)</option>
-            <option value="music">🎵 Música / Áudio (Preço: 4 MT | Ganhas: 2,5 MT)</option>
-            <option value="photo">📸 Foto Exclusiva (Preço: 2 MT | Ganhas: 1 MT)</option>
-            <option value="file">📁 Arquivo para Download (Preço: 5 MT | Ganhas: 2 MT)</option>
-          </select>
-          <input id="pTitle" placeholder="Título ou nome da faixa / arquivo...">
-          <textarea id="pTxt" rows="2" placeholder="Descrição ou link do ficheiro..."></textarea>
-          <button class="btn" onclick="addPost()">Publicar na Txilink</button>
-        </div>
-        <div id="pList"></div>
-      </div>
- <div id="chat" class="sec">
-        <div class="card">
-          <div class="row" style="margin-bottom:10px">
-            <div><h3 style="font-size:15px">Chat Privado (1 Hora)</h3><small style="color:var(--m)">5 MT/hora (3,5 MT criador • 1,5 MT plataforma)</small></div>
-            <button class="btn btn-sm btn-gold" onclick="sendGift('chat','Parceiro de Chat')">🎁 Presente (25 MT)</button>
-          </div>
-          <div id="chatLocked" class="media-box">
-            <div style="font-size:32px;margin-bottom:8px">⏱️🔒</div>
-            <p style="font-weight:700;margin-bottom:6px">Sessão de Conversa Bloqueada</p>
-            <p style="font-size:12px;color:#A1A1AA;margin-bottom:14px">Desbloqueia 1 hora de conversa ilimitada agora.</p>
-            <button class="btn btn-sm" onclick="unlockChat()">Desbloquear 1 Hora (5 MT)</button>
-          </div>
-          <div id="chatActive" style="display:none">
-            <div style="background:#DCFCE7;color:#166534;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:8px;text-align:center">✅ Sessão de 1 Hora Ativa</div>
-            <div class="msgs" id="cBox"></div>
-            <div class="row">
-              <input id="cIn" placeholder="Escreve a tua mensagem..." style="margin:0" onkeypress="if(event.key==='Enter')send()">
-              <button class="btn btn-sm" onclick="send()">Enviar</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="wallet" class="sec">
-        <div class="card">
-          <h3 style="font-size:16px;margin-bottom:12px">Minha Carteira Digital</h3>
-          <div class="grid-2">
-            <div class="stat-box"><h4>Saldo Disponível</h4><p><span id="wBal">0.00</span> MT</p></div>
-            <div class="stat-box"><h4>Ganhos como Criador</h4><p style="color:#16A34A"><span id="wEarned">0.00</span> MT</p></div>
-          </div>
-          <p style="font-size:13px;font-weight:700;margin-bottom:6px">Carregar Saldo (M-Pesa / e-Mola)</p>
-          <div class="row" style="margin-bottom:14px">
-            <button class="btn btn-sm btn-out" onclick="deposit(50)">+ 50 MT</button>
-            <button class="btn btn-sm btn-out" onclick="deposit(100)">+ 100 MT</button>
-            <button class="btn btn-sm btn-out" onclick="deposit(250)">+ 250 MT</button>
-          </div>
-          <p style="font-size:13px;font-weight:700;margin-bottom:6px">Levantar Ganhos</p>
-          <div class="row">
-            <input id="wAmount" type="number" placeholder="Valor em MT" style="margin:0">
-            <select id="wMethod" style="margin:0;width:auto"><option>M-Pesa</option><option>e-Mola</option></select>
-            <button class="btn btn-sm" onclick="withdraw()">Sacar</button>
-          </div>
-        </div>
-        <div class="card"><h4 style="font-size:14px;margin-bottom:8px">Histórico de Movimentos</h4><div id="txList" style="font-size:12px;color:var(--m)"></div></div>
-      </div>
-
-      <div id="admin" class="sec">
-        <div class="card" style="border:2px solid var(--gold)">
-          <div class="row" style="margin-bottom:10px"><h3 style="color:#B45309;font-size:16px">👑 Receita da Plataforma (Teu Lucro)</h3><span class="tag" style="background:#FEF3C7;color:#B45309">Admin</span></div>
-          <div class="stat-box" style="background:#FFFBEB;border-color:#FDE68A;margin-bottom:12px"><h4>Lucro Total Acumulado (Taxas Txilink)</h4><p style="color:#B45309;font-size:24px"><span id="admProfit">0.00</span> MT</p></div>
-          <h4 style="font-size:13px;margin-bottom:6px">Tabela de Partilha Ativa:</h4>
-          <ul style="font-size:12px;color:var(--m);padding-left:16px;line-height:1.7;margin-bottom:12px">
-            <li><strong>Vídeo (5 MT):</strong> 3,5 MT Criador | <strong>1,5 MT Plataforma</strong></li>
-            <li><strong>Música (4 MT):</strong> 2,5 MT Criador | <strong>1,5 MT Plataforma</strong></li>
-            <li><strong>Foto (2 MT):</strong> 1,0 MT Criador | <strong>1,0 MT Plataforma</strong></li>
-            <li><strong>Download Arquivo (5 MT):</strong> 2,0 MT Criador | <strong>3,0 MT Plataforma</strong></li>
-            <li><strong>Chat 1 Hora (5 MT):</strong> 3,5 MT Criador | <strong>1,5 MT Plataforma</strong></li>
-            <li><strong>Like / Comentário (1,5 MT):</strong> 1,0 MT Criador | <strong>0,5 MT Plataforma</strong></li>
-            <li><strong>Presentes (10 a 25 MT):</strong> 5 a 10 MT Plataforma</li>
-          </ul>
-          <h4 style="font-size:13px;margin-bottom:6px">Registo de Taxas Recebidas:</h4>
-          <div id="admLogs" style="font-size:12px;color:var(--t);max-height:180px;overflow-y:auto"></div>
-        </div>
-      </div>
+    <div class="card">
+      <h3>Publicações</h3>
+      <div id="feed"></div>
     </div>
-  </div>
+  </section>
 
-  <script>
-    const RATES = {
-      video:{label:'🎬 Vídeo',total:5,owner:3.5,plat:1.5,giftTotal:20,giftOwner:15,giftPlat:5},
-      music:{label:'🎵 Música',total:4,owner:2.5,plat:1.5,giftTotal:15,giftOwner:10,giftPlat:5},
-      photo:{label:'📸 Foto',total:2,owner:1,plat:1,giftTotal:10,giftOwner:5,giftPlat:5},
-      file:{label:'📁 Arquivo',total:5,owner:2,plat:3,giftTotal:20,giftOwner:15,giftPlat:5},
-      chat:{label:'💬 Chat 1h',total:5,owner:3.5,plat:1.5,giftTotal:25,giftOwner:15,giftPlat:10},
-      like:{label:'👍 Like',total:1.5,owner:1,plat:0.5},
-      comment:{label:'💬 Coment.',total:1.5,owner:1,plat:0.5}
+  <section id="walletPage" class="hidden">
+    <div class="card">
+      <h3>Minha carteira</h3>
+      <p>Saldo disponível</p>
+      <div class="balance" id="balance">0 MT</div>
+      <p>Ganhos: <b id="earnings">0 MT</b></p>
+    </div>
+    <div class="card">
+      <h3>Solicitar depósito</h3>
+      <input id="depositAmount" type="number" min="1" placeholder="Valor em MT">
+      <select id="depositMethod">
+        <option value="M-Pesa">M-Pesa</option>
+        <option value="e-Mola">e-Mola</option>
+        <option value="Outro">Outro</option>
+      </select>
+      <button onclick="deposit()">Registar pedido</button>
+    </div>
+    <div class="card">
+      <h3>Solicitar levantamento</h3>
+      <input id="withdrawAmount" type="number" min="1" placeholder="Valor em MT">
+      <input id="withdrawPhone" placeholder="Número para receber">
+      <button onclick="withdraw()">Solicitar levantamento</button>
+    </div>
+    <div class="card">
+      <h3>Histórico</h3>
+      <div id="history"></div>
+    </div>
+  </section>
+
+  <section id="publishPage" class="hidden">
+    <div class="card">
+      <h3>Criar publicação</h3>
+      <textarea id="postText" placeholder="O que queres partilhar?"></textarea>
+      <label>Escolher fotografia, vídeo ou ficheiro</label>
+      <input type="file" id="postFile" accept="image/*,video/*,audio/*,.pdf">
+      <button onclick="publish()">Publicar</button>
+    </div>
+  </section>
+
+  <section id="chatPage" class="hidden">
+    <div class="card">
+      <h3>Chat Txilink</h3>
+      <div id="messages"></div>
+      <input id="messageText" placeholder="Escreve uma mensagem">
+      <button onclick="sendMessage()">Enviar</button>
+    </div>
+  </section>
+
+  <section id="adminPage" class="hidden">
+    <div class="card admin">
+      <h3>Painel do Administrador</h3>
+      <p>Área exclusiva do proprietário da plataforma.</p>
+      <h3>Membros registados</h3>
+      <div id="members"></div>
+    </div>
+    <div class="card admin">
+      <h3>Pedidos de depósito e levantamento</h3>
+      <div id="requests"></div>
+    </div>
+  </section>
+</main>
+
+<footer>Txilink © 2026 — Conecta pessoas.</footer>
+
+<script>
+/*
+  CONFIGURAÇÃO DO PROPRIETÁRIO
+
+  Altera os dois valores abaixo antes de usar.
+  Esta autenticação é apenas demonstrativa: um segredo guardado
+  no navegador não protege uma plataforma pública.
+*/
+const OWNER_PHONE = "856606840";
+const OWNER_PIN = "657492";
+
+const DB_KEY = "txilink_demo_database_v1";
+const SESSION_KEY = "txilink_demo_session_v1";
+
+let db = loadDB();
+let currentUser = null;
+
+function loadDB(){
+  try{
+    const saved = localStorage.getItem(DB_KEY);
+    if(saved) return JSON.parse(saved);
+  }catch(e){}
+  return {users:[],posts:[],messages:[],requests:[]};
+}
+
+function saveDB(){
+  localStorage.setItem(DB_KEY,JSON.stringify(db));
+}
+
+function cleanPhone(value){
+  return String(value || "").replace(/\s+/g,"").trim();
+}
+
+function getUser(phone){
+  return db.users.find(u=>u.phone===phone);
+}
+
+function register(){
+  const name = document.getElementById("name").value.trim();
+  const phone = cleanPhone(document.getElementById("phone").value);
+  const pin = document.getElementById("pin").value.trim();
+
+  if(!name || !phone || !pin){
+    return authNotice("Preenche todos os campos.");
+  }
+  if(pin.length<4 || pin.length>8 || !/^\d+$/.test(pin)){
+    return authNotice("O PIN deve ter entre 4 e 8 números.");
+  }
+  if(phone===OWNER_PHONE){
+    return authNotice("Este número está reservado ao proprietário.");
+  }
+  if(getUser(phone)){
+    return authNotice("Este número já tem uma conta. Entra na tua conta.");
+  }
+
+  db.users.push({
+    id:Date.now().toString(),
+    name,
+    phone,
+    pin,
+    role:"member",
+    balance:0,
+    earnings:0,
+    created:new Date().toLocaleString()
+  });
+
+  saveDB();
+  authNotice("Conta criada. Agora podes entrar.");
+}
+
+function login(){
+  const phone = cleanPhone(document.getElementById("phone").value);
+  const pin = document.getElementById("pin").value.trim();
+
+  if(!phone || !pin) return authNotice("Introduz o telefone e o PIN.");
+
+  let user;
+
+  if(phone===OWNER_PHONE && pin===OWNER_PIN){
+    user={
+      id:"owner",
+      name:"Proprietário Txilink",
+      phone:OWNER_PHONE,
+      role:"owner",
+      balance:0,
+      earnings:0
     };
-    let u = JSON.parse(localStorage.getItem('tx2_u')) || null;
-    let state = JSON.parse(localStorage.getItem('tx2_state')) || {
-      platProfit:12.50, chatUnlocked:false, txs:['Bónus inicial: +50.00 MT'], admLogs:['Sistema Txilink iniciado.'],
-      posts:[
-        {id:101,author:'Kelvin Beats',type:'music',title:'Beat Afrobeat 2026',desc:'Faixa instrumental exclusiva. Desbloqueia para ouvir!',unlocked:false,likes:4,liked:false,comments:['Top!']},
-        {id:102,author:'Studio Pro',type:'video',title:'Vídeo Exclusivo HD',desc:'Conteúdo completo desbloqueado.',unlocked:false,likes:7,liked:false,comments:[]},
-        {id:103,author:'Sara Design',type:'file',title:'Pacote 50 Logos (.ZIP)',desc:'Ficheiro pronto para baixar.',unlocked:false,likes:2,liked:false,comments:[]}
-      ],
-      msgs:[{s:'them',t:'Olá! Sessão ativa. Em que posso ajudar?'}]
+  }else{
+    user=getUser(phone);
+    if(!user || user.pin!==pin){
+      return authNotice("Telefone ou PIN incorreto.");
+    }
+  }
+
+  currentUser=user;
+  localStorage.setItem(SESSION_KEY,JSON.stringify({
+    id:user.id,
+    phone:user.phone,
+    role:user.role
+  }));
+
+  openApp();
+}
+
+function authNotice(message){
+  document.getElementById("authMessage").textContent=message;
+}
+
+function openApp(){
+  document.getElementById("authSection").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+
+  document.getElementById("headerUser").textContent=currentUser.name;
+  document.getElementById("welcomeName").textContent=currentUser.name;
+
+  document.getElementById("adminNav").classList.toggle(
+    "hidden",currentUser.role!=="owner"
+  );
+
+  showPage("home");
+  renderAll();
+}
+
+function logout(){
+  currentUser=null;
+  localStorage.removeItem(SESSION_KEY);
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("authSection").classList.remove("hidden");
+  document.getElementById("pin").value="";
+}
+
+function showPage(page){
+  const pages=["home","wallet","publish","chat","admin"];
+  pages.forEach(p=>{
+    document.getElementById(p+"Page").classList.add("hidden");
+  });
+
+  if(page==="admin" && currentUser.role!=="owner"){
+    alert("Acesso reservado ao proprietário.");
+    return;
+  }
+
+  document.getElementById(page+"Page").classList.remove("hidden");
+  renderAll();
+}
+
+function renderAll(){
+  renderFeed();
+  renderWallet();
+  renderChat();
+  if(currentUser.role==="owner"){
+    renderAdmin();
+  }
+}
+
+function renderFeed(){
+  const feed=document.getElementById("feed");
+  feed.innerHTML="";
+
+  const posts=[...db.posts].reverse();
+
+  if(posts.length===0){
+    feed.innerHTML="<p>Ainda não existem publicações.</p>";
+    return;
+  }
+
+  posts.forEach(post=>{
+    const div=document.createElement("div");
+    div.className="post";
+
+    const author=document.createElement("b");
+    author.textContent=post.author+" ";
+
+    const date=document.createElement("span");
+    date.className="small";
+    date.textContent=post.date;
+
+    const content=document.createElement("p");
+    content.textContent=post.text;
+
+    div.append(author,date,content);
+
+    if(post.fileData){
+      let media;
+      if(post.fileType.startsWith("image/")){
+        media=document.createElement("img");
+        media.src=post.fileData;
+      }else if(post.fileType.startsWith("video/")){
+        media=document.createElement("video");
+        media.src=post.fileData;
+        media.controls=true;
+      }else if(post.fileType.startsWith("audio/")){
+        media=document.createElement("audio");
+        media.src=post.fileData;
+        media.controls=true;
+      }else{
+        media=document.createElement("a");
+        media.href=post.fileData;
+        media.download=post.fileName;
+        media.textContent="Abrir ficheiro: "+post.fileName;
+      }
+      div.appendChild(media);
+    }
+
+    feed.appendChild(div);
+  });
+}
+
+function publish(){
+  const textValue=document.getElementById("postText").value.trim();
+  const file=document.getElementById("postFile").files[0];
+
+  if(!textValue && !file){
+    alert("Escreve algo ou escolhe um ficheiro.");
+    return;
+  }
+
+  if(file && file.size>3*1024*1024){
+    alert("O ficheiro deve ter no máximo 3 MB nesta versão.");
+    return;
+  }
+
+  const post={
+    id:Date.now().toString(),
+    author:currentUser.name,
+    text:textValue,
+    date:new Date().toLocaleString(),
+    fileData:null,
+    fileType:"",
+    fileName:""
+  };
+
+  if(file){
+    const reader=new FileReader();
+    reader.onload=function(){
+      post.fileData=reader.result;
+      post.fileType=file.type;
+      post.fileName=file.name;
+      db.posts.push(post);
+      saveDB();
+      document.getElementById("postText").value="";
+      document.getElementById("postFile").value="";
+      alert("Publicação criada.");
+      showPage("home");
     };
-    function save(){ localStorage.setItem('tx2_u',JSON.stringify(u)); localStorage.setItem('tx2_state',JSON.stringify(state)); render(); }
-    function login(){
-      const n=lName.value.trim(), ph=lPhone.value.trim(), pin=lPin.value.trim(), isAdmin=isAdminCheck.checked;
-      if(!n||!ph||pin.length<4) return alert('Preenche o nome, telemóvel e PIN de 4 dígitos.');
-      u={n,ph,pin,isAdmin,bal:50,earned:0}; save(); init();
+    reader.readAsDataURL(file);
+  }else{
+    db.posts.push(post);
+    saveDB();
+    document.getElementById("postText").value="";
+    alert("Publicação criada.");
+    showPage("home");
+  }
+}
+
+function renderWallet(){
+  if(currentUser.role==="owner"){
+    document.getElementById("balance").textContent="Conta do proprietário";
+    document.getElementById("earnings").textContent="—";
+    document.getElementById("history").textContent="A carteira do proprietário não está configurada.";
+    return;
+  }
+
+  const user=getUser(currentUser.phone);
+  if(!user)return;
+
+  document.getElementById("balance").textContent=user.balance+" MT";
+  document.getElementById("earnings").textContent=user.earnings+" MT";
+
+  const history=document.getElementById("history");
+  history.innerHTML="";
+
+  const requests=db.requests.filter(r=>r.phone===user.phone).reverse();
+
+  if(!requests.length){
+    history.textContent="Ainda não existem movimentos.";
+    return;
+  }
+
+  requests.forEach(r=>{
+    const p=document.createElement("p");
+    p.textContent=r.type+" — "+r.amount+" MT — "+r.method+" — "+r.status;
+    history.appendChild(p);
+  });
+}
+
+function deposit(){
+  const amount=Number(document.getElementById("depositAmount").value);
+  const method=document.getElementById("depositMethod").value;
+
+  if(!Number.isFinite(amount)||amount<=0){
+    alert("Introduz um valor válido.");
+    return;
+  }
+
+  db.requests.push({
+    id:Date.now().toString(),
+    type:"Depósito",
+    amount,
+    method,
+    phone:currentUser.phone,
+    status:"Pendente",
+    date:new Date().toLocaleString()
+  });
+
+  saveDB();
+  document.getElementById("depositAmount").value="";
+  renderAll();
+  alert("Pedido registado. O saldo só será alterado após confirmação do administrador.");
+}
+
+function withdraw(){
+  const amount=Number(document.getElementById("withdrawAmount").value);
+  const phone=cleanPhone(document.getElementById("withdrawPhone").value);
+  const user=getUser(currentUser.phone);
+
+  if(!Number.isFinite(amount)||amount<=0||!phone){
+    alert("Preenche o valor e o número de telefone.");
+    return;
+  }
+
+  if(amount>user.balance){
+    alert("Saldo insuficiente.");
+    return;
+  }
+
+  db.requests.push({
+    id:Date.now().toString(),
+    type:"Levantamento",
+    amount,
+    method:phone,
+    phone:currentUser.phone,
+    status:"Pendente",
+    date:new Date().toLocaleString()
+  });
+
+  saveDB();
+  document.getElementById("withdrawAmount").value="";
+  document.getElementById("withdrawPhone").value="";
+  renderAll();
+  alert("Pedido registado. Ainda não foi efectuado nenhum pagamento.");
+}
+
+function renderChat(){
+  const area=document.getElementById("messages");
+  area.innerHTML="";
+
+  db.messages.forEach(m=>{
+    const div=document.createElement("div");
+    div.className="msg"+(m.phone===currentUser.phone?" me":"");
+
+    const author=document.createElement("b");
+    author.textContent=m.name+": ";
+
+    const body=document.createElement("span");
+    body.textContent=m.text;
+
+    const date=document.createElement("div");
+    date.className="small";
+    date.textContent=m.date;
+
+    div.append(author,body,date);
+    area.appendChild(div);
+  });
+
+  area.scrollTop=area.scrollHeight;
+}
+
+function sendMessage(){
+  const input=document.getElementById("messageText");
+  const value=input.value.trim();
+
+  if(!value)return;
+
+  db.messages.push({
+    name:currentUser.name,
+    phone:currentUser.phone,
+    text:value,
+    date:new Date().toLocaleString()
+  });
+
+  saveDB();
+  input.value="";
+  renderChat();
+}
+
+function renderAdmin(){
+  if(currentUser.role!=="owner")return;
+
+  const members=document.getElementById("members");
+  members.innerHTML="";
+
+  db.users.forEach(user=>{
+    const div=document.createElement("div");
+    div.className="post";
+
+    const info=document.createElement("p");
+    info.textContent=user.name+" | "+user.phone+" | Saldo: "+user.balance+" MT";
+
+    const button=document.createElement("button");
+    button.textContent="Eliminar membro";
+    button.style.background="#c0392b";
+    button.onclick=()=>deleteMember(user.phone);
+
+    div.append(info,button);
+    members.appendChild(div);
+  });
+
+  if(!db.users.length)members.textContent="Ainda não existem membros.";
+
+  const requests=document.getElementById("requests");
+  requests.innerHTML="";
+
+  db.requests.forEach(req=>{
+    const div=document.createElement("div");
+    div.className="post";
+
+    const info=document.createElement("p");
+    info.textContent=req.type+" | "+req.phone+" | "+req.amount+" MT | "+req.method+" | "+req.status;
+
+    div.appendChild(info);
+
+    if(req.status==="Pendente"){
+      const approve=document.createElement("button");
+      approve.textContent="Aprovar";
+      approve.onclick=()=>approveRequest(req.id);
+
+      const reject=document.createElement("button");
+      reject.textContent="Rejeitar";
+      reject.style.background="#c0392b";
+      reject.style.marginLeft="5px";
+      reject.onclick=()=>rejectRequest(req.id);
+
+      div.append(approve,reject);
     }
-    function logout(){ localStorage.removeItem('tx2_u'); location.reload(); }
-    function init(){ if(!u)return; auth.style.display='none'; app.style.display='block'; if(u.isAdmin)navAdmin.style.display='block'; render(); }
-    function tab(id,btn){ document.querySelectorAll('.sec').forEach(x=>x.classList.remove('active')); document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active')); document.getElementById(id).classList.add('active'); if(btn)btn.classList.add('active'); }
-    function charge(tot,own,pl,desc,isOwn){
-      if(u.bal<tot){ alert(`Saldo insuficiente! Precisas de ${tot.toFixed(2)} MT.`); return false; }
-      u.bal-=tot; if(isOwn)u.earned+=own; state.platProfit+=pl;
-      state.txs.unshift(`-${tot.toFixed(2)} MT • ${desc}`);
-      state.admLogs.unshift(`+${pl.toFixed(2)} MT (Taxa) | ${desc}`);
-      return true;
+
+    requests.appendChild(div);
+  });
+
+  if(!db.requests.length)requests.textContent="Não existem pedidos.";
+}
+
+function approveRequest(id){
+  if(currentUser.role!=="owner")return;
+
+  const req=db.requests.find(r=>r.id===id);
+  if(!req||req.status!=="Pendente")return;
+
+  const user=getUser(req.phone);
+  if(!user)return alert("Membro não encontrado.");
+
+  if(req.type==="Depósito"){
+    user.balance+=req.amount;
+  }else{
+    if(user.balance<req.amount){
+      alert("O membro já não tem saldo suficiente.");
+      return;
     }
-    function showGiftAnim(ic,txt){ const d=document.createElement('div'); d.className='gift-toast'; d.innerHTML=`<span class="gift-icon-anim">${ic}</span><span>${txt}</span>`; document.body.appendChild(d); setTimeout(()=>d.remove(),2700); }
-    function addPost(){
-      const type=pType.value, title=pTitle.value.trim(), desc=pTxt.value.trim();
-      if(!title) return alert('Escreve um título.');
-      state.posts.unshift({id:Date.now(),author:u.n,type,title,desc:desc||'Conteúdo exclusivo.',unlocked:true,likes:0,liked:false,comments:[]});
-      pTitle.value=''; pTxt.value=''; save();
+    user.balance-=req.amount;
+  }
+
+  req.status="Aprovado";
+  saveDB();
+  renderAll();
+}
+
+function rejectRequest(id){
+  if(currentUser.role!=="owner")return;
+
+  const req=db.requests.find(r=>r.id===id);
+  if(!req||req.status!=="Pendente")return;
+
+  req.status="Rejeitado";
+  saveDB();
+  renderAll();
+}
+
+function deleteMember(phone){
+  if(currentUser.role!=="owner")return;
+  if(!confirm("Tens certeza que queres eliminar este membro?"))return;
+
+  db.users=db.users.filter(u=>u.phone!==phone);
+  db.requests=db.requests.filter(r=>r.phone!==phone);
+  saveDB();
+  renderAll();
+}
+
+function restoreSession(){
+  const saved=localStorage.getItem(SESSION_KEY);
+  if(!saved)return;
+
+  try{
+    const session=JSON.parse(saved);
+
+    if(session.role==="owner" &&
+       session.phone===OWNER_PHONE){
+      currentUser={
+        id:"owner",
+        name:"Proprietário Txilink",
+        phone:OWNER_PHONE,
+        role:"owner",
+        balance:0,
+        earnings:0
+      };
+      openApp();
+      return;
     }
-    function unlockPost(id){ const p=state.posts.find(x=>x.id===id), r=RATES[p.type]; if(!charge(r.total,r.owner,r.plat,`Desbloqueio: ${p.title}`,p.author===u.n))return; p.unlocked=true; save(); }
-    function likePost(id){ const p=state.posts.find(x=>x.id===id); if(p.liked)return alert('Já deste Like pago!'); const r=RATES.like; if(!charge(r.total,r.owner,r.plat,`Like: ${p.title}`,p.author===u.n))return; p.liked=true; p.likes++; save(); }
-    function commentPost(id){ const inp=document.getElementById('cm-'+id), txt=inp.value.trim(); if(!txt)return; const p=state.posts.find(x=>x.id===id), r=RATES.comment; if(!charge(r.total,r.owner,r.plat,`Comentário: ${p.title}`,p.author===u.n))return; p.comments.push(`${u.n}: ${txt}`); save(); }
-    function sendGift(type,target){ const r=RATES[type], ic={video:'🎬✨',music:'🎧🔥',photo:'📸💎',file:'🎁🚀',chat:'👑💬'}; if(!charge(r.giftTotal,r.giftOwner,r.giftPlat,`Presente (${r.giftTotal} MT) para ${target}`,false))return; showGiftAnim(ic[type]||'🎁',`Enviaste Presente de ${r.giftTotal} MT!`); save(); }
-    function unlockChat(){ const r=RATES.chat; if(!charge(r.total,r.owner,r.plat,'Chat 1 Hora',false))return; state.chatUnlocked=true; save(); }
-    function send(){ const t=cIn.value.trim(); if(!t)return; state.msgs.push({s:'me',t}); cIn.value=''; save(); }
-    function deposit(v){ u.bal+=v; state.txs.unshift(`+${v.toFixed(2)} MT • Depósito M-Pesa/e-Mola`); save(); }
-    function withdraw(){ const v=parseFloat(wAmount.value), m=wMethod.value; if(!v||v<=0||v>u.bal)return alert('Valor inválido.'); u.bal-=v; state.txs.unshift(`-${v.toFixed(2)} MT • Saque ${m} (${u.ph})`); wAmount.value=''; alert(`Saque de ${v.toFixed(2)} MT enviado para ${m} (${u.ph})!`); save(); }
-    function render(){
-      topBal.textContent=u.bal.toFixed(2); wBal.textContent=u.bal.toFixed(2); wEarned.textContent=u.earned.toFixed(2);
- if(u.isAdmin)admProfit.textContent=state.platProfit.toFixed(2);
-      pList.innerHTML=state.posts.map(p=>{
-        const r=RATES[p.type], btnTxt=p.type==='file'?`📥 Baixar Arquivo (${r.total} MT)`:`🔓 Desbloquear ${r.label} (${r.total} MT)`;
-        return `<div class="card"><div class="ph"><div class="ph-left"><div class="av">${p.author[0].toUpperCase()}</div><div><strong>${p.author}</strong><br><small style="color:var(--m)">Criador ${r.owner} MT • Taxa ${r.plat} MT</small></div></div><span class="tag">${r.label}</span></div><h4 style="font-size:15px;margin-bottom:6px">${p.title}</h4>${p.unlocked?`<div class="media-unlocked"><p style="font-size:14px;margin-bottom:4px">${p.desc}</p><span style="font-size:12px;color:#16A34A;font-weight:700">✅ Desbloqueado</span></div>`:`<div class="media-box"><p style="font-size:22px;margin-bottom:6px">🔒</p><p style="font-size:12px;color:#A1A1AA;margin-bottom:10px">Conteúdo pago</p><button class="btn btn-sm" onclick="unlockPost(${p.id})">${btnTxt}</button></div>`}<small style="color:var(--m)">${p.likes} likes • ${p.comments.length} comentários</small><div class="act"><button class="${p.liked?'liked':''}" onclick="likePost(${p.id})">👍 Like (1,5 MT)</button><button onclick="
-      
+
+    const user=getUser(session.phone);
+
+    if(user && user.id===session.id && user.role==="member"){
+      currentUser=user;
+      openApp();
+    }else{
+      localStorage.removeItem(SESSION_KEY);
+    }
+  }catch(e){
+    localStorage.removeItem(SESSION_KEY);
+  }
+}
+
+restoreSession();
+</script>
+</body>
+</html>
