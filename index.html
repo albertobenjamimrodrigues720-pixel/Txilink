@@ -27,7 +27,6 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 </head>
 <body>
 <header><h2>Txilink</h2><span id="headerUser">Bem-vindo</span></header>
-
 <section id="authSection" class="auth">
 <h2>Bem-vindo à Txilink</h2><p>Cria a tua conta ou entra na plataforma.</p>
 <input id="name" placeholder="Nome completo">
@@ -37,7 +36,6 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 <button onclick="login()" style="background:#15966a">Entrar</button>
 <p id="authMessage" class="small"></p>
 </section>
-
 <main id="app" class="hidden">
 <nav>
 <button onclick="showPage('home')">Início</button><button onclick="showPage('wallet')">Carteira</button>
@@ -46,16 +44,13 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 </nav>
 <section id="homePage"><div class="card"><h3>Olá, <span id="welcomeName"></span>!</h3></div>
 <div class="card"><h3>Publicações</h3><div id="feed">A carregar...</div></div></section>
-
 <section id="walletPage" class="hidden"><div class="card"><h3>Minha carteira</h3>
 <div class="balance" id="balance">0 MT</div><p class="small">Carteira ainda em construção.</p></div></section>
-
 <section id="publishPage" class="hidden"><div class="card"><h3>Criar publicação</h3>
 <textarea id="postText" placeholder="O que queres partilhar?"></textarea>
 <label>Fotografia pequena, até 700 KB</label>
 <input type="file" id="postFile" accept="image/*">
 <button onclick="publish()">Publicar</button></div></section>
-
 <section id="chatPage" class="hidden">
 <div class="card"><h3>Conversar com</h3><div id="userList">A carregar utilizadores...</div></div>
 <div class="card hidden" id="chatBox"><h3 id="chatWith"></h3>
@@ -65,7 +60,6 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 </section>
 </main>
 <footer>Txilink © 2026 — Conecta pessoas.</footer>
-
 <script>
 const firebaseConfig={apiKey:"AIzaSyA0qc4uG23bF0l_3kMwJuN-5VbcNQJyL58",authDomain:"txilink-7b022.firebaseapp.com",projectId:"txilink-7b022",storageBucket:"txilink-7b022.firebasestorage.app",messagingSenderId:"698502549063",appId:"1:698502549063:web:f00afd0104dbe4fdde2b62",measurementId:"G-20KDJQ3L2N"};
 firebase.initializeApp(firebaseConfig);
@@ -76,7 +70,6 @@ const cleanPhone=v=>String(v||"").replace(/\D/g,"");
 const emailFor=phone=>phone+"@txilink.app";
 const passFor=pin=>pin+"txilink";
 function authNotice(m){$("authMessage").textContent=m}
-
 async function register(){
  const name=$("name").value.trim(), phone=cleanPhone($("phone").value), pin=$("pin").value.trim();
  if(!name||!phone||!pin)return authNotice("Preenche todos os campos.");
@@ -94,7 +87,6 @@ async function login(){
  catch(e){authNotice("Telefone ou PIN incorreto.")}
 }
 async function logout(){await auth.signOut()}
-
 auth.onAuthStateChanged(async user=>{
  if(!user){currentUser=null;
   [unsubscribe,unsubUsers,unsubMsgs].forEach(u=>u&&u());
@@ -107,9 +99,7 @@ auth.onAuthStateChanged(async user=>{
  $("balance").textContent=(currentUser.balance||0)+" MT";
  listenFeed();listenUsers();showPage("home");
 });
-
 function showPage(p){["home","wallet","publish","chat"].forEach(x=>$(x+"Page").classList.toggle("hidden",x!==p))}
-
 function listenFeed(){
  if(unsubscribe)unsubscribe();
  unsubscribe=fs.collection("posts").orderBy("createdAt","desc").limit(50).onSnapshot(snap=>{
@@ -126,7 +116,6 @@ function listenFeed(){
    feed.appendChild(div)});
  },e=>{$("feed").textContent="Erro ao carregar: "+e.message});
 }
-
 async function publish(){
  const text=$("postText").value.trim(), file=$("postFile").files[0];
  if(!text&&!file)return alert("Escreve algo ou escolhe uma foto.");
@@ -140,15 +129,12 @@ async function publish(){
   else await save(null);
  }catch(e){alert("Erro: "+e.message)}
 }
-
 function listenUsers(){
  if(unsubUsers)unsubUsers();
  unsubUsers=fs.collection("users").onSnapshot(snap=>{
-  const list=$("userList");list.innerHTML="";
-  let count=0;
+  const list=$("userList");list.innerHTML="";let count=0;
   snap.forEach(doc=>{
-   if(doc.id===currentUser.uid)return;
-   count++;
+   if(doc.id===currentUser.uid)return;count++;
    const u=doc.data(),row=document.createElement("div");row.className="userRow";
    const n=document.createElement("span");n.textContent=u.name||"Utilizador";
    const b=document.createElement("button");b.textContent="Conversar";
@@ -158,15 +144,17 @@ function listenUsers(){
   if(!count)list.textContent="Ainda não há outros utilizadores. Convida alguém para criar conta.";
  },e=>{$("userList").textContent="Erro: "+e.message});
 }
-
 async function openChat(otherUid,otherName){
  chatOther={uid:otherUid,name:otherName};
  chatId=[currentUser.uid,otherUid].sort().join("_");
  $("chatBox").classList.remove("hidden");
  $("chatWith").textContent="Chat com "+otherName;
- await fs.collection("conversations").doc(chatId).set(
-  {participants:[currentUser.uid,otherUid],updatedAt:firebase.firestore.FieldValue.serverTimestamp()},
-  {merge:true});
+ try{
+  const ref=fs.collection("conversations").doc(chatId);
+  const snap=await ref.get();
+  if(!snap.exists)await ref.set({members:[currentUser.uid,otherUid],
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ }catch(e){alert("Erro ao abrir conversa: "+e.message);return}
  if(unsubMsgs)unsubMsgs();
  unsubMsgs=fs.collection("conversations").doc(chatId).collection("messages")
   .orderBy("createdAt","asc").limit(100).onSnapshot(snap=>{
@@ -177,14 +165,13 @@ async function openChat(otherUid,otherName){
    box.scrollTop=box.scrollHeight;
   },e=>{alert("Erro no chat: "+e.message)});
 }
-
 async function sendMsg(){
  const text=$("msgText").value.trim();
  if(!text||!chatId)return;
  $("msgText").value="";
  try{
   await fs.collection("conversations").doc(chatId).collection("messages").add({
-   senderId:currentUser.uid,senderName:currentUser.name,text,
+   senderId:currentUser.uid,text,
    createdAt:firebase.firestore.FieldValue.serverTimestamp()});
  }catch(e){alert("Erro ao enviar: "+e.message)}
 }
