@@ -317,6 +317,71 @@ function setLang(l){
  document.getElementById('langSelect').value=l;
 }
 setLang(localStorage.getItem('idioma')||'pt');
-if(localStorage.getItem('tema')==='escuro')document.body.style.filter='invert(0.92) hue-rotate(180deg)';</script>
+if(localStorage.getItem('tema')==='escuro')document.body.style.filter='invert(0.92) hue-rotate(180deg)';function publishPost(){
+ const value=document.getElementById('postText').value.trim();
+ const file=document.getElementById('postFile').files[0];
+ if(!value&&!file){alert('Escreve alguma coisa ou escolhe uma foto.');return;}
+ const article=document.createElement('article');
+ article.className='card';
+ article.innerHTML='<div class="post-head"><div class="avatar">T</div><b>A minha publicação</b></div>';
+ if(value){
+  const p=document.createElement('p');
+  p.className='post-text';p.textContent=value;
+  article.appendChild(p);
+ }
+ if(file&&file.type.startsWith('image/')){
+  const img=document.createElement('img');
+  img.className='post-image';
+  img.src=URL.createObjectURL(file);
+  article.appendChild(img);
+ }
+ if(file&&file.type.startsWith('video/')){
+  const v=document.createElement('video');
+  v.className='post-image';v.controls=true;
+  v.src=URL.createObjectURL(file);
+  article.appendChild(v);
+ }
+ const actions=document.createElement('div');
+ actions.className='post-actions';
+ const like=document.createElement('button');
+ let likes=0,liked=false;
+ like.textContent='♡ Gosto';
+ like.onclick=function(){
+  liked=!liked;likes+=liked?1:-1;
+  like.textContent=(liked?'♥':'♡')+' Gosto '+likes;
+ };
+ const comment=document.createElement('button');
+ comment.textContent='💬 Comentar';
+ comment.onclick=function(){
+  const c=prompt('Escreve o comentário:');
+  if(c&&c.trim()){
+   const p=document.createElement('p');
+   p.className='muted';p.textContent='💬 '+c.trim();
+   article.appendChild(p);
+  }
+ };
+ const edit=document.createElement('button');
+ edit.textContent='Editar';
+ edit.onclick=function(){
+  const p=article.querySelector('.post-text');
+  if(!p)return;
+  const novo=prompt('Editar publicação:',p.textContent);
+  if(novo!==null&&novo.trim())p.textContent=novo.trim();
+ };
+ const del=document.createElement('button');
+ del.textContent='Apagar';
+ del.onclick=function(){
+  if(confirm('Apagar esta publicação?'))article.remove();
+ };
+ actions.appendChild(like);
+ actions.appendChild(comment);
+ actions.appendChild(edit);
+ actions.appendChild(del);
+ article.appendChild(actions);
+ document.getElementById('feed').prepend(article);
+ document.getElementById('postText').value='';
+ document.getElementById('postFile').value='';
+ openPage('home');
+}</script>
 </body>
 </html>
