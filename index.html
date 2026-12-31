@@ -203,7 +203,29 @@ button{cursor:pointer;border:0}
  </div>
 </section>
 
-</main>
+<section id="settings" class="page">
+ <div class="card"><h2 id="setTitle">Definições</h2>
+  <p class="muted" id="langLabel">Idioma</p>
+  <select id="langSelect" class="field" onchange="setLang(this.value)">
+   <option value="pt">Português</option>
+   <option value="en">English</option>
+   <option value="fr">Français</option>
+  </select>
+  <p class="muted">Tema</p>
+  <button class="secondary" onclick="document.body.style.filter='';localStorage.setItem('tema','claro')">Claro</button>
+  <button class="secondary" onclick="document.body.style.filter='invert(0.92) hue-rotate(180deg)';localStorage.setItem('tema','escuro')">Escuro</button>
+  <h3>Privacidade e segurança</h3>
+  <p class="muted">Quem pode ver as tuas publicações</p>
+  <select class="field" id="privacySelect" onchange="localStorage.setItem('privacidade',this.value)">
+   <option value="publico">Público</option>
+   <option value="seguidores">Só seguidores</option>
+   <option value="privado">Só eu</option>
+  </select>
+  <h3>Ajuda</h3>
+  <p class="muted">Respeita os outros. Conteúdo adulto, ilegal, ameaças e abusos são proibidos e podem ser denunciados.</p>
+  <button class="secondary" onclick="alert('Denúncia registada. A administração vai analisar.')">Denunciar problema</button>
+ </div>
+</section></main>
 
 <aside class="sidebar">
  <div class="wallet card">
