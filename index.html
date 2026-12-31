@@ -1,181 +1,298 @@
 <!DOCTYPE html>
-<html lang="pt">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Txilink - Rede Social</title>
+<html lang="pt"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Txilink</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f1f4f9;color:#172033}
-header{background:#142b50;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center}
-header h2{margin:0;color:#43d9a3}button{border:0;border-radius:8px;padding:11px 15px;background:#176bce;color:white;font-weight:bold;cursor:pointer}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd4df;border-radius:8px;font-size:15px}
-.hidden{display:none!important}.auth{max-width:420px;margin:45px auto;background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px #0001}
-.auth h2{text-align:center;color:#176bce}.auth button{width:100%;margin-top:10px}
-#app{max-width:1000px;margin:auto;padding:15px}nav{display:flex;gap:7px;overflow-x:auto;margin-bottom:15px}
-nav button{white-space:nowrap;background:#142b50}.card{background:white;border-radius:12px;padding:17px;margin-bottom:14px;box-shadow:0 2px 8px #0000000c}
-.post{border-bottom:1px solid #eee;padding:12px 0}.post img,.post video{max-width:100%;border-radius:10px;margin-top:8px}
-.small{font-size:12px;color:#718096}.balance{font-size:27px;font-weight:bold;color:#15966a}
-#messages{height:300px;overflow-y:auto;background:#f5f7fa;padding:10px;border-radius:8px;margin-bottom:10px}
-.msg{background:#dcecff;padding:9px;border-radius:8px;margin:6px 0;max-width:85%;width:fit-content}
-.msg.me{background:#d9f7e8;margin-left:auto}
-.userRow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
-footer{text-align:center;padding:20px;color:#718096;font-size:12px}
-</style>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-</head>
-<body>
-<header><h2>Txilink</h2><span id="headerUser">Bem-vindo</span></header>
-<section id="authSection" class="auth">
-<h2>Bem-vindo à Txilink</h2><p>Cria a tua conta ou entra na plataforma.</p>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f4f6f8;color:#172033}
+header{background:#141d30;color:#fff;padding:14px;text-align:center;font-size:22px;font-weight:bold}
+header span{display:block;font-size:13px;color:#ffd166;font-weight:normal}
+nav{display:flex;gap:6px;padding:10px;overflow-x:auto;background:#fff;position:sticky;top:0;z-index:5}
+button{background:#f59e0b;color:#fff;border:0;padding:11px 13px;border-radius:10px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.alt{background:#2563eb}.dark{background:#141d30}.red{background:#dc2626}.green{background:#16a34a}
+main{max-width:620px;margin:auto;padding:12px}
+.card{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd3dd;border-radius:10px;font-size:16px}
+.hidden{display:none!important}.small{font-size:13px;color:#667085}
+.post img,.post video{width:100%;border-radius:12px;margin-top:8px}
+.lockwrap{position:relative;min-height:180px;background:#222;border-radius:12px;overflow:hidden}
+.blur{filter:blur(18px)}
+.lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:42px;color:#fff;text-shadow:0 2px 8px #000}
+.lock button{font-size:15px;margin-top:8px}
+.row{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.row button{flex:1}
+.msg{padding:9px 12px;border-radius:14px;margin:6px 0;max-width:82%;background:#e8edf5}
+.mine{background:#fde68a;margin-left:auto}
+.useritem{padding:12px;border-bottom:1px solid #eee;cursor:pointer}
+#giftFloat{position:fixed;right:16px;bottom:20px;width:62px;height:62px;border-radius:50%;font-size:30px;z-index:99;box-shadow:0 4px 14px #0005}
+.avatar{width:70px;height:70px;border-radius:50%;object-fit:cover}
+</style></head><body>
+<header>Txilink<span id="headerUser">Bem-vindo</span></header>
+
+<section id="authSection" class="card" style="max-width:430px;margin:18px auto">
+<h2>Entrar na Txilink</h2>
 <input id="name" placeholder="Nome completo">
 <input id="phone" placeholder="Número de telefone" inputmode="tel">
 <input id="pin" placeholder="PIN de 4 a 8 números" type="password" inputmode="numeric">
-<button onclick="register()">Criar conta</button>
-<button onclick="login()" style="background:#15966a">Entrar</button>
-<p id="authMessage" class="small"></p>
+<button onclick="register()" style="width:100%">Criar conta</button>
+<button onclick="login()" class="alt" style="width:100%;margin-top:9px">Entrar</button>
+<p id="authMessage"></p>
+<p class="small">Proibido conteúdo adulto, ilegal ou de menores. Aviso na 1ª vez, suspensão na reincidência.</p>
 </section>
-<main id="app" class="hidden">
+
+<div id="app" class="hidden">
 <nav>
-<button onclick="showPage('home')">Início</button><button onclick="showPage('wallet')">Carteira</button>
-<button onclick="showPage('publish')">Publicar</button><button onclick="showPage('chat')">Chat</button>
-<button onclick="logout()" style="background:#c0392b">Sair</button>
+<button onclick="showPage('home')">Início</button>
+<button onclick="showPage('publish')">Publicar</button>
+<button onclick="showPage('chat')">Chat 5 MT/h</button>
+<button onclick="showPage('groups')">Grupos</button>
+<button onclick="showPage('wallet')">Carteira</button>
+<button onclick="showPage('search')">Pesquisar</button>
+<button onclick="showPage('profile')">Perfil</button>
+<button id="adminBtn" class="dark hidden" onclick="showPage('admin')">Dono</button>
+<button class="red" onclick="logout()">Sair</button>
 </nav>
-<section id="homePage"><div class="card"><h3>Olá, <span id="welcomeName"></span>!</h3></div>
-<div class="card"><h3>Publicações</h3><div id="feed">A carregar...</div></div></section>
-<section id="walletPage" class="hidden"><div class="card"><h3>Minha carteira</h3>
-<div class="balance" id="balance">0 MT</div><p class="small">Carteira ainda em construção.</p></div></section>
-<section id="publishPage" class="hidden"><div class="card"><h3>Criar publicação</h3>
-<textarea id="postText" placeholder="O que queres partilhar?"></textarea>
-<label>Fotografia pequena, até 700 KB</label>
-<input type="file" id="postFile" accept="image/*">
-<button onclick="publish()">Publicar</button></div></section>
+<main>
+<section id="homePage"><div class="card"><h3>Olá, <span id="welcomeName"></span></h3>
+<div id="notifs" class="small"></div><div id="feed">A carregar...</div></div></section>
+
+<section id="publishPage" class="hidden"><div class="card">
+<h3>Criar publicação</h3>
+<textarea id="postText" placeholder="Texto, frase, emojis 😀🔥"></textarea>
+<label class="small">Foto 2 MT (desfocada) • Vídeo 5 MT • Música 4 MT • Ficheiro 5 MT. Máx. 700 KB.</label>
+<input type="file" id="postFile">
+<button onclick="publish()" style="width:100%">Publicar com cadeado</button><p id="pubMsg"></p>
+</div></section>
+
 <section id="chatPage" class="hidden">
-<div class="card"><h3>Conversar com</h3><div id="userList">A carregar utilizadores...</div></div>
-<div class="card hidden" id="chatBox"><h3 id="chatWith"></h3>
-<div id="messages"></div>
-<input id="msgText" placeholder="Escreve a mensagem">
-<button onclick="sendMsg()">Enviar</button></div>
+<div class="card"><h3>Chat privado, 5 MT por 1 hora</h3><div id="userList"></div></div>
+<div class="card hidden" id="chatBox"><h3 id="chatWith"></h3><p id="chatAccess" class="small"></p>
+<div id="messages"></div><input id="msgText" placeholder="Mensagem">
+<button onclick="sendMsg()" style="width:100%">Enviar</button></div>
 </section>
+
+<section id="groupsPage" class="hidden">
+<div class="card"><h3>Grupos, 2,50 MT por 48 horas</h3>
+<input id="groupName" placeholder="Nome do grupo">
+<button onclick="createGroup()" style="width:100%">Criar grupo</button><div id="groupList"></div></div>
+<div class="card hidden" id="groupBox"><h3 id="groupTitle"></h3><div id="groupMsgs"></div>
+<input id="groupText" placeholder="Mensagem do grupo">
+<button onclick="sendGroupMsg()" style="width:100%">Enviar</button></div>
+</section>
+
+<section id="walletPage" class="hidden"><div class="card">
+<h3>Minha carteira</h3><div id="balance"></div>
+<input id="amount" type="number" min="1" placeholder="Valor MT, de 20 a 20000">
+<div class="row"><button class="green" onclick="walletRequest('deposito')">Pedir depósito</button>
+<button class="dark" onclick="walletRequest('levantamento')">Pedir saque</button></div>
+<p class="small">Depósito e saque só com aprovação do dono. Pagamentos dentro da Txilink são automáticos.</p>
+<div id="myRequests"></div><h4>Histórico</h4><div id="history" class="small"></div>
+</div></section>
+
+<section id="searchPage" class="hidden"><div class="card">
+<h3>Pesquisar membros</h3><input id="searchText" placeholder="Nome ou telefone" oninput="renderUsers()">
+<div id="searchList"></div></div></section>
+
+<section id="profilePage" class="hidden"><div class="card">
+<h3>Meu perfil</h3><div id="profileInfo"></div>
+<input id="newName" placeholder="Nome"><input id="newBio" placeholder="Biografia">
+<label class="small">Foto de perfil</label><input type="file" id="avatarFile" accept="image/*">
+<button onclick="saveProfile()" style="width:100%">Guardar perfil</button>
+<h3>Políticas</h3><p class="small">Foto 2 MT (1+1), vídeo 5 (3,50+1,50), música 4 (2,50+1,50), ficheiro 5 (2+3), chat 1h 5 (3,50+1,50), grupo 48h 2,50 (1,50+1). Presentes metade/metade. Likes e comentários grátis.</p>
+</div></section>
+
+<section id="adminPage" class="hidden"><div class="card">
+<h3>Painel do dono</h3><div id="platformMoney"></div>
+<h4>Depósitos e saques</h4><div id="adminRequests"></div>
+<h4>Membros</h4><div id="adminUsers"></div>
+<h4>Denúncias</h4><div id="adminReports"></div>
+</div></section>
 </main>
-<footer>Txilink © 2026 — Conecta pessoas.</footer>
+<button id="giftFloat" onclick="floatingGift()">🎁</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig={apiKey:"AIzaSyA0qc4uG23bF0l_3kMwJuN-5VbcNQJyL58",authDomain:"txilink-7b022.firebaseapp.com",projectId:"txilink-7b022",storageBucket:"txilink-7b022.firebasestorage.app",messagingSenderId:"698502549063",appId:"1:698502549063:web:f00afd0104dbe4fdde2b62",measurementId:"G-20KDJQ3L2N"};
+const firebaseConfig={apiKey:"AIzaSyA0qc4uG23bF01_3kMwJuN-5VbcNQJyL58",authDomain:"txilink-7b022.firebaseapp.com",projectId:"txilink-7b022",storageBucket:"txilink-7b022.firebasestorage.app",messagingSenderId:"698502549063",appId:"1:698502549063:web:f00afd0104dbe4fdde2b62",measurementId:"G-20KDJQ3LZN"};
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(), fs=firebase.firestore();
-let currentUser=null, unsubscribe=null, unsubUsers=null, unsubMsgs=null, chatId=null, chatOther=null;
-const $=id=>document.getElementById(id);
-const cleanPhone=v=>String(v||"").replace(/\D/g,"");
-const emailFor=phone=>phone+"@txilink.app";
-const passFor=pin=>pin+"txilink";
-function authNotice(m){$("authMessage").textContent=m}
-async function register(){
- const name=$("name").value.trim(), phone=cleanPhone($("phone").value), pin=$("pin").value.trim();
- if(!name||!phone||!pin)return authNotice("Preenche todos os campos.");
- if(!/^\d{4,8}$/.test(pin))return authNotice("O PIN deve ter entre 4 e 8 números.");
- try{
-  const cred=await auth.createUserWithEmailAndPassword(emailFor(phone),passFor(pin));
-  await fs.collection("users").doc(cred.user.uid).set({name,phone,balance:0,earnings:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-  authNotice("Conta criada.");
- }catch(e){authNotice(e.code==="auth/email-already-in-use"?"Este número já tem conta. Toca Entrar.":"Erro: "+e.message)}
-}
-async function login(){
- const phone=cleanPhone($("phone").value), pin=$("pin").value.trim();
- if(!phone||!pin)return authNotice("Introduz o telefone e o PIN.");
- try{await auth.signInWithEmailAndPassword(emailFor(phone),passFor(pin))}
- catch(e){authNotice("Telefone ou PIN incorreto.")}
-}
+const auth=firebase.auth(),fs=firebase.firestore(),FV=firebase.firestore.FieldValue;
+const PRICES={foto:{total:2,creator:1},video:{total:5,creator:3.5},musica:{total:4,creator:2.5},ficheiro:{total:5,creator:2},chat:{total:5,creator:3.5},grupo:{total:2.5,creator:1.5}};
+const GIFTS={foto:10,video:20,musica:15,ficheiro:20,texto:10};
+let me=null,myData=null,users=[],posts=[],groups=[],unsubs=[],chatId=null,chatOther=null,chatName="",chatExpiry=0,groupId=null;
+const $=id=>document.getElementById(id),clean=v=>String(v||"").replace(/\D/g,"");
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const emailFor=p=>p+"@txilink.app",passFor=pin=>pin+"txilink";
+function notice(m){$("authMessage").textContent=m}
+function showPage(p){["home","publish","chat","groups","wallet","search","profile","admin"].forEach(x=>$(x+"Page").classList.toggle("hidden",x!==p));window.scrollTo(0,0)}
+
+async function register(){const name=$("name").value.trim(),phone=clean($("phone").value),pin=$("pin").value.trim();
+ if(!name||!phone||!/^\d{4,8}$/.test(pin))return notice("Preenche nome, telefone e PIN de 4 a 8 números.");
+ try{const c=await auth.createUserWithEmailAndPassword(emailFor(phone),passFor(pin));
+ await fs.collection("users").doc(c.user.uid).set({name,phone,bio:"",avatar:"",balance:0,earnings:0,admin:false,followers:[],following:[],blocked:[],createdAt:FV.serverTimestamp()});}
+ catch(e){notice(e.code==="auth/email-already-in-use"?"Este número já tem conta. Toca Entrar.":"Erro: "+e.message)}}
+async function login(){const phone=clean($("phone").value),pin=$("pin").value.trim();
+ try{await auth.signInWithEmailAndPassword(emailFor(phone),passFor(pin))}catch(e){notice("Telefone ou PIN incorreto.")}}
 async function logout(){await auth.signOut()}
-auth.onAuthStateChanged(async user=>{
- if(!user){currentUser=null;
-  [unsubscribe,unsubUsers,unsubMsgs].forEach(u=>u&&u());
-  $("app").classList.add("hidden");$("authSection").classList.remove("hidden");
-  $("headerUser").textContent="Bem-vindo";return}
- const doc=await fs.collection("users").doc(user.uid).get();
- currentUser={uid:user.uid,...(doc.exists?doc.data():{name:"Utilizador",phone:"",balance:0})};
- $("authSection").classList.add("hidden");$("app").classList.remove("hidden");
- $("headerUser").textContent=currentUser.name;$("welcomeName").textContent=currentUser.name;
- $("balance").textContent=(currentUser.balance||0)+" MT";
- listenFeed();listenUsers();showPage("home");
+
+auth.onAuthStateChanged(user=>{unsubs.forEach(u=>u&&u());unsubs=[];
+ if(!user){me=null;$("app").classList.add("hidden");$("authSection").classList.remove("hidden");return}
+ me=user;$("authSection").classList.add("hidden");$("app").classList.remove("hidden");
+ unsubs.push(fs.collection("users").doc(me.uid).onSnapshot(d=>{myData=d.data()||{};
+  $("welcomeName").textContent=myData.name||"";$("headerUser").textContent=myData.name||"";
+  $("balance").innerHTML="<b>Saldo:</b> "+(myData.balance||0)+" MT<br><b>Ganhos:</b> "+(myData.earnings||0)+" MT<br><b>Seguidores:</b> "+((myData.followers||[]).length);
+  $("profileInfo").innerHTML=(myData.avatar?"<img class='avatar' src='"+myData.avatar+"'>":"")+"<br><b>"+esc(myData.name)+"</b><br>"+esc(myData.phone)+"<br>"+esc(myData.bio);
+  $("adminBtn").classList.toggle("hidden",myData.admin!==true);renderFeed()}));
+ unsubs.push(fs.collection("users").onSnapshot(s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));renderUsers();renderAdmin()}));
+ unsubs.push(fs.collection("posts").orderBy("createdAt","desc").limit(50).onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));renderFeed()},e=>$("feed").textContent="Erro: "+e.message));
+ unsubs.push(fs.collection("groups").orderBy("createdAt","desc").onSnapshot(s=>{groups=s.docs.map(d=>({id:d.id,...d.data()}));renderGroups()},e=>$("groupList").textContent="Erro grupos: "+e.message));
+ unsubs.push(fs.collection("walletRequests").where("uid","==",me.uid).onSnapshot(s=>{
+  $("myRequests").innerHTML="<h4>Meus pedidos</h4>"+s.docs.map(d=>{const r=d.data();return "<p>"+esc(r.type)+" "+r.amount+" MT, <b>"+esc(r.status)+"</b></p>"}).join("")}));
+ unsubs.push(fs.collection("walletRequests").where("status","==","pendente").onSnapshot(s=>{
+  $("adminRequests").innerHTML=s.empty?"Sem pedidos.":s.docs.map(d=>{const r=d.data();
+  return "<div class='card'>"+esc(r.name)+" "+esc(r.phone)+"<br>"+esc(r.type)+": <b>"+r.amount+" MT</b><div class='row'><button class='green' onclick=\"decide('"+d.id+"',true)\">Aprovar</button><button class='red' onclick=\"decide('"+d.id+"',false)\">Rejeitar</button></div></div>"}).join("")}));
+ unsubs.push(fs.collection("notifications").where("to","==",me.uid).onSnapshot(s=>{
+  $("notifs").innerHTML=s.docs.slice(-5).map(d=>"<p>🔔 "+esc(d.data().text)+"</p>").join("")}));
+ unsubs.push(fs.collection("transactions").where("uid","==",me.uid).onSnapshot(s=>{
+  $("history").innerHTML=s.docs.slice(-10).map(d=>{const t=d.data();return "<p>"+esc(t.label)+": "+t.amount+" MT</p>"}).join("")}));
+ unsubs.push(fs.collection("platform").doc("main").onSnapshot(d=>{
+  $("platformMoney").innerHTML="<b>Receita Txilink:</b> "+((d.data()||{}).revenue||0)+" MT"}));
+ unsubs.push(fs.collection("reports").onSnapshot(s=>{
+  $("adminReports").innerHTML=s.docs.map(d=>"<p>"+esc(d.data().text)+"</p>").join("")||"Sem denúncias."}));
 });
-function showPage(p){["home","wallet","publish","chat"].forEach(x=>$(x+"Page").classList.toggle("hidden",x!==p))}
-function listenFeed(){
- if(unsubscribe)unsubscribe();
- unsubscribe=fs.collection("posts").orderBy("createdAt","desc").limit(50).onSnapshot(snap=>{
-  const feed=$("feed");feed.innerHTML=snap.empty?"<p>Ainda não existem publicações.</p>":"";
-  snap.forEach(doc=>{const post=doc.data(),div=document.createElement("div");div.className="post";
-   const a=document.createElement("b");a.textContent=post.authorName+" ";
-   const d=document.createElement("span");d.className="small";
-   d.textContent=post.createdAt?post.createdAt.toDate().toLocaleString():"agora";
-   const t=document.createElement("p");t.textContent=post.text||"";div.append(a,d,t);
-   if(post.fileData){const img=document.createElement("img");img.src=post.fileData;div.appendChild(img)}
-   if(post.authorId===currentUser.uid){const b=document.createElement("button");
-    b.textContent="Apagar";b.style.background="#c0392b";
-    b.onclick=()=>doc.ref.delete();div.appendChild(b)}
-   feed.appendChild(div)});
- },e=>{$("feed").textContent="Erro ao carregar: "+e.message});
+
+async function notify(to,text){if(to!==me.uid)await fs.collection("notifications").add({to,text,createdAt:FV.serverTimestamp()})}
+async function paySplit(toUid,kind,label){
+ const p=typeof kind==="object"?kind:PRICES[kind];
+ if(toUid===me.uid)return true;
+ if((myData.balance||0)<p.total){alert("Saldo insuficiente: precisas "+p.total+" MT. Pede depósito na Carteira.");showPage("wallet");return false}
+ const commission=+(p.total-p.creator).toFixed(2);
+ await fs.collection("users").doc(me.uid).update({balance:FV.increment(-p.total)});
+ await fs.collection("users").doc(toUid).update({balance:FV.increment(p.creator),earnings:FV.increment(p.creator)});
+ await fs.collection("platform").doc("main").set({revenue:FV.increment(commission)},{merge:true});
+ await fs.collection("transactions").add({uid:me.uid,label,amount:-p.total,createdAt:FV.serverTimestamp()});
+ await fs.collection("transactions").add({uid:toUid,label:label+" (recebido)",amount:p.creator,createdAt:FV.serverTimestamp()});
+ await notify(toUid,myData.name+": "+label+", ganhaste "+p.creator+" MT");
+ alert("Pago "+p.total+" MT. Criador "+p.creator+" MT, Txilink "+commission+" MT.");
+ return true;
 }
-async function publish(){
- const text=$("postText").value.trim(), file=$("postFile").files[0];
- if(!text&&!file)return alert("Escreve algo ou escolhe uma foto.");
- if(file&&file.size>700*1024)return alert("Foto muito grande. Máximo 700 KB nesta fase.");
- const save=async fileData=>{
-  await fs.collection("posts").add({authorId:currentUser.uid,authorName:currentUser.name,
-   text,fileData:fileData||null,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-  $("postText").value="";$("postFile").value="";alert("Publicação criada.");showPage("home")};
- try{
-  if(file){const r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(file)}
-  else await save(null);
- }catch(e){alert("Erro: "+e.message)}
+
+function mediaHtml(p,unlocked){
+ if(!p.data)return "";
+ if(!unlocked){
+  const inner=p.type==="foto"?"<img class='blur' src='"+p.data+"'>":"<div style='height:200px;background:#333'></div>";
+  return "<div class='lockwrap'>"+inner+"<div class='lock'>🔒<button onclick=\"unlock('"+p.id+"')\">Desbloquear "+PRICES[p.type].total+" MT</button></div></div>";
+ }
+ if(p.type==="foto")return "<img src='"+p.data+"'>";
+ if(p.type==="video")return "<video controls src='"+p.data+"'></video>";
+ if(p.type==="musica")return "<audio controls style='width:100%' src='"+p.data+"'></audio>";
+ return "<p><a href='"+p.data+"' download='"+esc(p.fileName)+"'>⬇ Descarregar "+esc(p.fileName)+"</a></p>";
 }
-function listenUsers(){
- if(unsubUsers)unsubUsers();
- unsubUsers=fs.collection("users").onSnapshot(snap=>{
-  const list=$("userList");list.innerHTML="";let count=0;
-  snap.forEach(doc=>{
-   if(doc.id===currentUser.uid)return;count++;
-   const u=doc.data(),row=document.createElement("div");row.className="userRow";
-   const n=document.createElement("span");n.textContent=u.name||"Utilizador";
-   const b=document.createElement("button");b.textContent="Conversar";
-   b.onclick=()=>openChat(doc.id,u.name||"Utilizador");
-   row.append(n,b);list.appendChild(row);
-  });
-  if(!count)list.textContent="Ainda não há outros utilizadores. Convida alguém para criar conta.";
- },e=>{$("userList").textContent="Erro: "+e.message});
+function renderFeed(){if(!me||!myData)return;
+ if(!posts.length){$("feed").innerHTML="Ainda sem publicações.";return}
+ $("feed").innerHTML=posts.filter(p=>!(myData.blocked||[]).includes(p.uid)).map(p=>{
+  const unlocked=p.uid===me.uid||!p.data||(p.unlockedBy||[]).includes(me.uid);
+  return "<div class='post card'><b>"+esc(p.name)+"</b> <span class='small'>"+esc(p.type)+"</span><p>"+esc(p.text)+"</p>"+mediaHtml(p,unlocked)+
+  "<div class='row'><button class='alt' onclick=\"likePost('"+p.id+"')\">❤️ "+((p.likes||[]).length)+"</button>"+
+  "<button onclick=\"commentPost('"+p.id+"')\">💬 Comentar</button>"+
+  "<button class='green' onclick=\"gift('"+p.uid+"','"+p.type+"')\">🎁 "+(GIFTS[p.type]||10)+" MT</button>"+
+  "<button class='dark' onclick=\"sharePost()\">Partilhar</button></div>"+
+  "<div class='row'><button onclick=\"followUser('"+p.uid+"')\">Seguir</button>"+
+  "<button class='red' onclick=\"reportPost('"+p.id+"')\">Denunciar</button>"+
+  "<button class='dark' onclick=\"blockUser('"+p.uid+"')\">Bloquear</button></div>"+
+  "<div class='small'>"+(p.comments||[]).map(c=>"<p><b>"+esc(c.name)+":</b> "+esc(c.text)+"</p>").join("")+"</div></div>"}).join("");
 }
-async function openChat(otherUid,otherName){
- chatOther={uid:otherUid,name:otherName};
- chatId=[currentUser.uid,otherUid].sort().join("_");
- $("chatBox").classList.remove("hidden");
- $("chatWith").textContent="Chat com "+otherName;
- try{
-  const ref=fs.collection("conversations").doc(chatId);
-  const snap=await ref.get();
-  if(!snap.exists)await ref.set({members:[currentUser.uid,otherUid],
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()});
- }catch(e){alert("Erro ao abrir conversa: "+e.message);return}
+async function publish(){const text=$("postText").value.trim(),file=$("postFile").files[0];
+ if(!text&&!file)return $("pubMsg").textContent="Escreve algo ou escolhe ficheiro.";
+ let data="",type="texto",fileName="";
+ if(file){if(file.size>700000)return $("pubMsg").textContent="Ficheiro maior que 700 KB.";
+  type=file.type.startsWith("image/")?"foto":file.type.startsWith("video/")?"video":file.type.startsWith("audio/")?"musica":"ficheiro";
+  fileName=file.name;
+  data=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file)})}
+ await fs.collection("posts").add({uid:me.uid,name:myData.name,text,data,type,fileName,likes:[],comments:[],unlockedBy:[],createdAt:FV.serverTimestamp()});
+ $("postText").value="";$("postFile").value="";$("pubMsg").textContent="Publicado com cadeado.";showPage("home");}
+async function unlock(id){const p=posts.find(x=>x.id===id);
+ if(await paySplit(p.uid,p.type,"Desbloqueio "+p.type))
+ await fs.collection("posts").doc(id).update({unlockedBy:FV.arrayUnion(me.uid)})}
+async function likePost(id){const p=posts.find(x=>x.id===id);
+ await fs.collection("posts").doc(id).update({likes:FV.arrayUnion(me.uid)});await notify(p.uid,myData.name+" gostou da tua publicação")}
+async function commentPost(id){const t=prompt("Comentário grátis:");if(!t)return;const p=posts.find(x=>x.id===id);
+ await fs.collection("posts").doc(id).update({comments:FV.arrayUnion({uid:me.uid,name:myData.name,text:t})});
+ await notify(p.uid,myData.name+" comentou: "+t)}
+async function gift(uid,type){const total=GIFTS[type]||10;
+ await paySplit(uid,{total,creator:total/2},"Presente "+type)}
+async function floatingGift(){const list=users.filter(u=>u.id!==me.uid);
+ if(!list.length)return alert("Sem membros ainda.");
+ const n=Number(prompt("Presente 🎁 para quem?\n"+list.map((u,i)=>(i+1)+". "+u.name).join("\n")));
+ const u=list[n-1];if(!u)return;
+ const v=Number(prompt("Valor do presente MT:","10"));if(v>0)await paySplit(u.id,{total:v,creator:v/2},"Presente")}
+function sharePost(){navigator.clipboard&&navigator.clipboard.writeText(location.href);alert("Link copiado.")}
+async function followUser(uid){if(uid===me.uid)return;
+ await fs.collection("users").doc(me.uid).update({following:FV.arrayUnion(uid)});
+ await fs.collection("users").doc(uid).update({followers:FV.arrayUnion(me.uid)});
+ await notify(uid,myData.name+" começou a seguir-te");alert("A seguir.")}
+async function reportPost(id){await fs.collection("reports").add({postId:id,by:me.uid,text:myData.name+" denunciou publicação "+id,createdAt:FV.serverTimestamp()});alert("Denúncia enviada ao dono.")}
+async function blockUser(uid){await fs.collection("users").doc(me.uid).update({blocked:FV.arrayUnion(uid)});alert("Utilizador bloqueado.")}
+
+function renderUsers(){if(!me)return;const q=($("searchText").value||"").toLowerCase();
+ const list=users.filter(u=>u.id!==me.uid);
+ const item=u=>"<div class='useritem' onclick=\"openChat('"+u.id+"','"+esc(u.name)+"');showPage('chat')\"><b>"+esc(u.name)+"</b><br><span class='small'>"+esc(u.phone)+" • "+esc(u.bio)+"</span></div>";
+ $("userList").innerHTML=list.map(item).join("")||"Sem membros.";
+ $("searchList").innerHTML=list.filter(u=>(u.name+" "+u.phone).toLowerCase().includes(q)).map(item).join("");}
+let unsubMsgs=null;
+async function openChat(uid,name){chatOther=uid;chatName=name;chatId=[me.uid,uid].sort().join("_");
+ const ref=fs.collection("conversations").doc(chatId),d=await ref.get();
+ chatExpiry=((d.data()||{}).access||{})[me.uid]||0;
+ if(Date.now()>chatExpiry){
+  if(!confirm("Chat com "+name+": 5 MT por 1 hora. Pagar?"))return;
+  if(!await paySplit(uid,"chat","Chat 1 hora"))return;
+  chatExpiry=Date.now()+3600000;
+  await ref.set({users:[me.uid,uid],access:{[me.uid]:chatExpiry}},{merge:true});
+ }
+ $("chatBox").classList.remove("hidden");$("chatWith").textContent=name;
+ $("chatAccess").textContent="Acesso até "+new Date(chatExpiry).toLocaleTimeString();
  if(unsubMsgs)unsubMsgs();
- unsubMsgs=fs.collection("conversations").doc(chatId).collection("messages")
-  .orderBy("createdAt","asc").limit(100).onSnapshot(snap=>{
-   const box=$("messages");box.innerHTML=snap.empty?"<p class='small'>Sem mensagens ainda. Diz olá.</p>":"";
-   snap.forEach(doc=>{const m=doc.data(),div=document.createElement("div");
-    div.className="msg"+(m.senderId===currentUser.uid?" me":"");
-    div.textContent=m.text||"";box.appendChild(div)});
-   box.scrollTop=box.scrollHeight;
-  },e=>{alert("Erro no chat: "+e.message)});
-}
-async function sendMsg(){
- const text=$("msgText").value.trim();
- if(!text||!chatId)return;
- $("msgText").value="";
- try{
-  await fs.collection("conversations").doc(chatId).collection("messages").add({
-   senderId:currentUser.uid,text,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()});
- }catch(e){alert("Erro ao enviar: "+e.message)}
-}
-$("msgText").addEventListener("keydown",e=>{if(e.key==="Enter")sendMsg()});
-</script>
-</body>
-</html>
+ unsubMsgs=ref.collection("messages").orderBy("createdAt").onSnapshot(s=>{
+  $("messages").innerHTML=s.docs.map(x=>{const m=x.data();return "<div class='msg "+(m.from===me.uid?"mine":"")+"'>"+esc(m.text)+"</div>"}).join("")});}
+async function sendMsg(){const t=$("msgText").value.trim();if(!t||!chatId)return;
+ if(Date.now()>chatExpiry)return alert("Hora terminou. Toca no nome para pagar outra hora.");
+ await fs.collection("conversations").doc(chatId).collection("messages").add({from:me.uid,to:chatOther,text:t,createdAt:FV.serverTimestamp()});
+ await notify(chatOther,myData.name+" enviou mensagem");$("msgText").value=""}
+
+async function createGroup(){const name=$("groupName").value.trim();if(!name)return;
+ await fs.collection("groups").add({name,owner:me.uid,ownerName:myData.name,access:{[me.uid]:Date.now()+172800000},createdAt:FV.serverTimestamp()});
+ $("groupName").value="";alert("Grupo criado.")}
+function renderGroups(){$("groupList").innerHTML=groups.map(g=>
+ "<div class='useritem' onclick=\"openGroup('"+g.id+"')\"><b>"+esc(g.name)+"</b><br><span class='small'>Dono: "+esc(g.ownerName)+"</span></div>").join("")||"Sem grupos."}
+let unsubGroup=null;
+async function openGroup(id){const g=groups.find(x=>x.id===id);groupId=id;
+ const expiry=(g.access||{})[me.uid]||0;
+ if(Date.now()>expiry&&g.owner!==me.uid){
+  if(!confirm("Entrar no grupo: 2,50 MT por 48 horas. Pagar?"))return;
+  if(!await paySplit(g.owner,"grupo","Grupo "+g.name))return;
+  await fs.collection("groups").doc(id).update({["access."+me.uid]:Date.now()+172800000});
+ }
+ $("groupBox").classList.remove("hidden");$("groupTitle").textContent=g.name;
+ if(unsubGroup)unsubGroup();
+ unsubGroup=fs.collection("groups").doc(id).collection("messages").orderBy("createdAt").onSnapshot(s=>{
+  $("groupMsgs").innerHTML=s.docs.map(x=>{const m=x.data();return "<div class='msg "+(m.from===me.uid?"mine":"")+"'><b>"+esc(m.name)+":</b> "+esc(m.text)+"</div>"}).join("")});}
+async function sendGroupMsg(){const t=$("groupText").value.trim();if(!t||!groupId)return;
+ await fs.collection("groups").doc(groupId).collection("messages").add({from:me.uid,name:myData.name,text:t,createdAt:FV.serverTimestamp()});
+ $("groupText").value=""}
+
+async function walletRequest(type){const amount=Number($("amount").value);
+ if(!amount||amount<20||amount>20000)return alert("Valor entre 20 e 20000 MT.");
+ if(type==="levantamento"&&(myData.balance||0)<amount)return alert("Saldo insuficiente.");
+ await fs.collection("walletRequests").add({uid:me.uid,name:myData.name,phone:myData.phone,type,amount,status:"pendente",createdAt:FV.serverTimestamp()});
+ alert("Pedido enviado. O dono aprova.");$("amount").value=""}
+async function decide(id,ok){const ref=fs.collection("walletRequests").doc(id),r=(await ref.get()).data();
+ if(ok)await fs.collection("users").doc(r.uid).update({balance:FV.increment(r.type==="deposito"?r.amount:-r.amount)});
+ await ref.update({status:ok?"aprovado":"rejeitado"});await notify(r.uid,"Pedido "+r.type+" "+r.amount+" MT: "+(ok?"aprovado":"rejeitado"))}
+function renderAdmin(){$("adminUsers").innerHTML=users.map(u=>"<p><b>"+esc(u.name)+"</b> "+esc(u.phone)+" saldo "+(u.balance||0)+" MT</p>").join("")}
+async function saveProfile(){const data={};
+ if($("newName").value.trim())data.name=$("newName").value.trim();
+ if($("newBio").value.trim())data.bio=$("newBio").value.trim();
+ const f=$("avatarFile").files[0];
+ if(f){if(f.size>300000)return alert("Foto de perfil maior que 300 KB.");
+  data.avatar=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)})}
+ await fs.collection("users").doc(me.uid).update(data);alert("Perfil guardado.")}
+</script></body></html>
