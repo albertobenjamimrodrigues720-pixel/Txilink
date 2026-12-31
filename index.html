@@ -15,8 +15,10 @@ input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd
 nav button{white-space:nowrap;background:#142b50}.card{background:white;border-radius:12px;padding:17px;margin-bottom:14px;box-shadow:0 2px 8px #0000000c}
 .post{border-bottom:1px solid #eee;padding:12px 0}.post img,.post video{max-width:100%;border-radius:10px;margin-top:8px}
 .small{font-size:12px;color:#718096}.balance{font-size:27px;font-weight:bold;color:#15966a}
-#messages{height:260px;overflow-y:auto;background:#f5f7fa;padding:10px;border-radius:8px;margin-bottom:10px}
-.msg{background:#dcecff;padding:9px;border-radius:8px;margin:6px 0;max-width:85%}.msg.me{background:#d9f7e8;margin-left:auto}
+#messages{height:300px;overflow-y:auto;background:#f5f7fa;padding:10px;border-radius:8px;margin-bottom:10px}
+.msg{background:#dcecff;padding:9px;border-radius:8px;margin:6px 0;max-width:85%;width:fit-content}
+.msg.me{background:#d9f7e8;margin-left:auto}
+.userRow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
 footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -54,8 +56,13 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 <input type="file" id="postFile" accept="image/*">
 <button onclick="publish()">Publicar</button></div></section>
 
-<section id="chatPage" class="hidden"><div class="card"><h3>Chat Txilink</h3>
-<p class="small">Chat real vem na próxima fase.</p></div></section>
+<section id="chatPage" class="hidden">
+<div class="card"><h3>Conversar com</h3><div id="userList">A carregar utilizadores...</div></div>
+<div class="card hidden" id="chatBox"><h3 id="chatWith"></h3>
+<div id="messages"></div>
+<input id="msgText" placeholder="Escreve a mensagem">
+<button onclick="sendMsg()">Enviar</button></div>
+</section>
 </main>
 <footer>Txilink © 2026 — Conecta pessoas.</footer>
 
@@ -63,7 +70,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 const firebaseConfig={apiKey:"AIzaSyA0qc4uG23bF0l_3kMwJuN-5VbcNQJyL58",authDomain:"txilink-7b022.firebaseapp.com",projectId:"txilink-7b022",storageBucket:"txilink-7b022.firebasestorage.app",messagingSenderId:"698502549063",appId:"1:698502549063:web:f00afd0104dbe4fdde2b62",measurementId:"G-20KDJQ3L2N"};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(), fs=firebase.firestore();
-let currentUser=null, unsubscribe=null;
+let currentUser=null, unsubscribe=null, unsubUsers=null, unsubMsgs=null, chatId=null, chatOther=null;
 const $=id=>document.getElementById(id);
 const cleanPhone=v=>String(v||"").replace(/\D/g,"");
 const emailFor=phone=>phone+"@txilink.app";
@@ -89,7 +96,8 @@ async function login(){
 async function logout(){await auth.signOut()}
 
 auth.onAuthStateChanged(async user=>{
- if(!user){currentUser=null;if(unsubscribe)unsubscribe();
+ if(!user){currentUser=null;
+  [unsubscribe,unsubUsers,unsubMsgs].forEach(u=>u&&u());
   $("app").classList.add("hidden");$("authSection").classList.remove("hidden");
   $("headerUser").textContent="Bem-vindo";return}
  const doc=await fs.collection("users").doc(user.uid).get();
@@ -97,7 +105,7 @@ auth.onAuthStateChanged(async user=>{
  $("authSection").classList.add("hidden");$("app").classList.remove("hidden");
  $("headerUser").textContent=currentUser.name;$("welcomeName").textContent=currentUser.name;
  $("balance").textContent=(currentUser.balance||0)+" MT";
- listenFeed();showPage("home");
+ listenFeed();listenUsers();showPage("home");
 });
 
 function showPage(p){["home","wallet","publish","chat"].forEach(x=>$(x+"Page").classList.toggle("hidden",x!==p))}
@@ -132,6 +140,55 @@ async function publish(){
   else await save(null);
  }catch(e){alert("Erro: "+e.message)}
 }
+
+function listenUsers(){
+ if(unsubUsers)unsubUsers();
+ unsubUsers=fs.collection("users").onSnapshot(snap=>{
+  const list=$("userList");list.innerHTML="";
+  let count=0;
+  snap.forEach(doc=>{
+   if(doc.id===currentUser.uid)return;
+   count++;
+   const u=doc.data(),row=document.createElement("div");row.className="userRow";
+   const n=document.createElement("span");n.textContent=u.name||"Utilizador";
+   const b=document.createElement("button");b.textContent="Conversar";
+   b.onclick=()=>openChat(doc.id,u.name||"Utilizador");
+   row.append(n,b);list.appendChild(row);
+  });
+  if(!count)list.textContent="Ainda não há outros utilizadores. Convida alguém para criar conta.";
+ },e=>{$("userList").textContent="Erro: "+e.message});
+}
+
+async function openChat(otherUid,otherName){
+ chatOther={uid:otherUid,name:otherName};
+ chatId=[currentUser.uid,otherUid].sort().join("_");
+ $("chatBox").classList.remove("hidden");
+ $("chatWith").textContent="Chat com "+otherName;
+ await fs.collection("conversations").doc(chatId).set(
+  {participants:[currentUser.uid,otherUid],updatedAt:firebase.firestore.FieldValue.serverTimestamp()},
+  {merge:true});
+ if(unsubMsgs)unsubMsgs();
+ unsubMsgs=fs.collection("conversations").doc(chatId).collection("messages")
+  .orderBy("createdAt","asc").limit(100).onSnapshot(snap=>{
+   const box=$("messages");box.innerHTML=snap.empty?"<p class='small'>Sem mensagens ainda. Diz olá.</p>":"";
+   snap.forEach(doc=>{const m=doc.data(),div=document.createElement("div");
+    div.className="msg"+(m.senderId===currentUser.uid?" me":"");
+    div.textContent=m.text||"";box.appendChild(div)});
+   box.scrollTop=box.scrollHeight;
+  },e=>{alert("Erro no chat: "+e.message)});
+}
+
+async function sendMsg(){
+ const text=$("msgText").value.trim();
+ if(!text||!chatId)return;
+ $("msgText").value="";
+ try{
+  await fs.collection("conversations").doc(chatId).collection("messages").add({
+   senderId:currentUser.uid,senderName:currentUser.name,text,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ }catch(e){alert("Erro ao enviar: "+e.message)}
+}
+$("msgText").addEventListener("keydown",e=>{if(e.key==="Enter")sendMsg()});
 </script>
 </body>
 </html>
