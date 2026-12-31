@@ -304,6 +304,19 @@ function publishPost(){
  document.getElementById('postText').value='';
  openPage('home');
 }
-</script>
+const LANG={
+ pt:{nav:['Início','Publicar','Vídeos','Músicas','Grupos','Carteira','Perfil'],set:'Definições',lang:'Idioma'},
+ en:{nav:['Home','Post','Videos','Music','Groups','Wallet','Profile'],set:'Settings',lang:'Language'},
+ fr:{nav:['Accueil','Publier','Vidéos','Musiques','Groupes','Portefeuille','Profil'],set:'Paramètres',lang:'Langue'}
+};
+function setLang(l){
+ localStorage.setItem('idioma',l);
+ document.querySelectorAll('.nav button').forEach((b,i)=>{if(LANG[l].nav[i])b.textContent=LANG[l].nav[i]});
+ document.getElementById('setTitle').textContent=LANG[l].set;
+ document.getElementById('langLabel').textContent=LANG[l].lang;
+ document.getElementById('langSelect').value=l;
+}
+setLang(localStorage.getItem('idioma')||'pt');
+if(localStorage.getItem('tema')==='escuro')document.body.style.filter='invert(0.92) hue-rotate(180deg)';</script>
 </body>
 </html>
