@@ -3,73 +3,94 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Txilink</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#0e1420;color:#ece7db}
-header{background:#0e1420;padding:20px;text-align:center;font-size:28px;letter-spacing:3px;color:#d4af37}
-header span{display:block;font-size:12px;letter-spacing:2px;color:#9aa3b2;margin-top:4px;font-family:Arial}
-nav{display:flex;gap:4px;padding:8px;overflow-x:auto;background:#141d30;position:sticky;top:0;z-index:5;border-bottom:1px solid #d4af3744}
-nav button{background:none;color:#ece7db;border:1px solid #d4af3755;padding:8px 12px;border-radius:20px;font-size:13px;white-space:nowrap;cursor:pointer}
-button{background:#d4af37;color:#141d30;border:0;padding:12px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-family:Arial}
-main{max-width:600px;margin:auto;padding:14px}
-.card{background:#17223a;border:1px solid #ffffff14;border-radius:16px;padding:18px;margin-bottom:14px}
-input,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ffffff2a;border-radius:10px;font-size:16px;background:#0e1420;color:#ece7db}
-.hidden{display:none!important}.small{font-size:13px;color:#9aa3b2;font-family:Arial}
-.post img,.post video{width:100%;border-radius:12px;margin-top:10px}
-.lockwrap{position:relative;min-height:200px;background:#0a0f18;border-radius:12px;overflow:hidden;margin-top:10px}
+*{box-sizing:border-box}body{margin:0;font-family:Helvetica,Arial,sans-serif;background:#f0f2f5;color:#050505}
+.topbar{background:#fff;padding:8px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10;box-shadow:0 1px 4px #0002}
+.logo{font-size:28px;font-weight:bold;color:#1877f2;letter-spacing:-1px}
+.topbar input{flex:1;background:#f0f2f5;border:0;border-radius:20px;padding:10px 14px;font-size:15px;margin:0;width:auto}
+.iconbtn{width:40px;height:40px;border-radius:50%;background:#e4e6eb;display:flex;align-items:center;justify-content:center;font-size:19px;cursor:pointer;flex:none}
+nav{display:flex;background:#fff;border-bottom:1px solid #ddd;position:sticky;top:57px;z-index:9}
+nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:11px 2px;font-size:20px;cursor:pointer;color:#65676b}
+nav button:active{color:#1877f2;border-bottom-color:#1877f2}
+main{max-width:600px;margin:auto;padding:10px}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px #0002}
+button{background:#1877f2;color:#fff;border:0;padding:11px 14px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:15px}
+button.grey{background:#e4e6eb;color:#050505}
+input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
+.hidden{display:none!important}.small{font-size:13px;color:#65676b}
+.stories{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.story{flex:none;width:104px;height:170px;border-radius:12px;background:linear-gradient(#1877f2,#0d3f7d);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:9px;font-size:13px;font-weight:bold;position:relative;overflow:hidden}
+.story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story span{position:relative;text-shadow:0 1px 4px #000}
+.composer{display:flex;gap:9px;align-items:center}
+.composer .box{flex:1;background:#f0f2f5;border-radius:20px;padding:11px 14px;color:#65676b;cursor:pointer}
+.ava{width:42px;height:42px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;flex:none;overflow:hidden}
+.ava img{width:100%;height:100%;object-fit:cover}
+.posthead{display:flex;gap:9px;align-items:center}
+.post img.media,.post video{width:100%;border-radius:8px;margin-top:10px}
+.lockwrap{position:relative;min-height:220px;background:#111;border-radius:8px;overflow:hidden;margin-top:10px}
+.lockwrap img{width:100%}
 .blur{filter:blur(18px)}
-.lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:36px;color:#d4af37}
-.lock button{margin-top:10px;font-size:14px}
-.actions{display:flex;gap:18px;margin-top:12px;padding-top:12px;border-top:1px solid #ffffff14;font-family:Arial}
-.actions span{cursor:pointer;font-size:15px;color:#c9cfda}
-.actions span:active{color:#d4af37}
+.lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:38px;color:#fff;text-shadow:0 2px 8px #000}
+.lock button{margin-top:10px}
+.counts{display:flex;justify-content:space-between;padding:10px 2px;color:#65676b;font-size:14px}
+.actions{display:flex;border-top:1px solid #e4e6eb;border-bottom:1px solid #e4e6eb}
+.actions div{flex:1;text-align:center;padding:10px 2px;color:#65676b;font-weight:bold;font-size:14px;cursor:pointer;border-radius:6px}
+.actions div:active{background:#f0f2f5;color:#1877f2}
 .row{display:flex;gap:8px;margin-top:10px}.row button{flex:1}
-.msg{padding:10px 13px;border-radius:16px;margin:6px 0;max-width:82%;background:#232f4d;font-family:Arial;font-size:15px}
-.mine{background:#d4af37;color:#141d30;margin-left:auto}
-.useritem{padding:13px 4px;border-bottom:1px solid #ffffff14;cursor:pointer;font-family:Arial}
-#giftFloat{position:fixed;right:16px;bottom:20px;width:56px;height:56px;border-radius:50%;font-size:24px;z-index:99;background:#17223a;border:1px solid #d4af37;box-shadow:0 4px 14px #000a}
-.avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid #d4af37}
-h2,h3{font-weight:normal;letter-spacing:1px}
-a{color:#d4af37}
+.msg{padding:9px 13px;border-radius:18px;margin:5px 0;max-width:80%;background:#e4e6eb;width:fit-content}
+.mine{background:#1877f2;color:#fff;margin-left:auto}
+.useritem{display:flex;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid #eee;cursor:pointer}
+#giftFloat{position:fixed;right:16px;bottom:20px;width:56px;height:56px;border-radius:50%;font-size:25px;background:#1877f2;box-shadow:0 4px 14px #0004;z-index:99}
+.avatarBig{width:90px;height:90px;border-radius:50%;object-fit:cover}
 </style></head><body>
-<header>TXILINK<span id="headerUser">Bem-vindo</span></header>
 
-<section id="authSection" class="card" style="max-width:430px;margin:22px auto">
-<h2>Entrar</h2>
+<section id="authSection" style="max-width:430px;margin:30px auto;padding:14px">
+<div style="text-align:center"><div class="logo" style="font-size:44px">txilink</div>
+<p class="small">Conecta-te com pessoas e ganha com o teu conteúdo.</p></div>
+<div class="card">
 <input id="name" placeholder="Nome completo">
 <input id="phone" placeholder="Número de telefone" inputmode="tel">
 <input id="pin" placeholder="PIN de 4 a 8 números" type="password" inputmode="numeric">
-<button onclick="register()" style="width:100%">Criar conta</button>
-<button onclick="login()" style="width:100%;margin-top:9px;background:none;color:#d4af37;border:1px solid #d4af37">Entrar</button>
+<button onclick="login()" style="width:100%;font-size:17px;padding:13px">Entrar</button>
+<button onclick="register()" style="width:100%;margin-top:12px;background:#42b72a;padding:13px">Criar nova conta</button>
 <p id="authMessage" class="small"></p>
-<p class="small">Proibido conteúdo adulto, ilegal ou de menores. Aviso na 1ª vez, suspensão na reincidência.</p>
-</section>
+<p class="small">Proibido conteúdo adulto, ilegal ou de menores.</p>
+</div></section>
 
 <div id="app" class="hidden">
+<div class="topbar"><div class="logo">txilink</div>
+<input id="topSearch" placeholder="Pesquisar" onfocus="showPage('search')">
+<div class="iconbtn" onclick="showPage('chat')">💬</div>
+<div class="iconbtn" onclick="showPage('wallet')">👛</div></div>
 <nav>
-<button onclick="showPage('home')">Início</button>
-<button onclick="showPage('publish')">Publicar</button>
-<button onclick="showPage('chat')">Chat</button>
-<button onclick="showPage('groups')">Grupos</button>
-<button onclick="showPage('wallet')">Carteira</button>
-<button onclick="showPage('search')">Pesquisar</button>
-<button onclick="showPage('profile')">Perfil</button>
-<button id="adminBtn" class="hidden" onclick="showPage('admin')">Dono</button>
-<button onclick="logout()">Sair</button>
+<button onclick="showPage('home')">🏠</button>
+<button onclick="showPage('publish')">➕</button>
+<button onclick="showPage('chat')">💬</button>
+<button onclick="showPage('groups')">👥</button>
+<button onclick="showPage('wallet')">👛</button>
+<button onclick="showPage('profile')">👤</button>
+<button id="adminBtn" class="hidden" onclick="showPage('admin')">👑</button>
 </nav>
 <main>
-<section id="homePage"><div id="notifs" class="small"></div><div id="feed">A carregar...</div></section>
+<section id="homePage">
+<div class="stories" id="stories"></div>
+<div class="card"><div class="composer"><div class="ava" id="myAva">T</div>
+<div class="box" onclick="showPage('publish')">No que estás a pensar?</div></div></div>
+<div id="notifs" class="small"></div><div id="feed">A carregar...</div>
+</section>
 
 <section id="publishPage" class="hidden"><div class="card">
-<h3>Nova publicação</h3>
-<textarea id="postText" placeholder="Escreve algo..."></textarea>
-<p class="small">Foto 2 MT desfocada com cadeado • Vídeo 5 MT • Música 4 MT • Ficheiro 5 MT</p>
+<h3>Criar publicação</h3>
+<textarea id="postText" placeholder="No que estás a pensar?"></textarea>
+<p class="small">📷 Foto 2 MT, desfocada com cadeado<br>🎬 Vídeo 5 MT com cadeado<br>🎵 Música 4 MT com cadeado<br>📁 Ficheiro 5 MT com cadeado</p>
 <input type="file" id="postFile">
 <button onclick="publish()" style="width:100%">Publicar</button><p id="pubMsg" class="small"></p>
 </div></section>
 
 <section id="chatPage" class="hidden">
-<div class="card"><h3>Chat privado</h3><p class="small">5 MT por 1 hora</p><div id="userList"></div></div>
+<div class="card"><h3>Conversas</h3><p class="small">Chat privado 5 MT por 1 hora</p><div id="userList"></div></div>
 <div class="card hidden" id="chatBox"><h3 id="chatWith"></h3><p id="chatAccess" class="small"></p>
-<div id="messages"></div><input id="msgText" placeholder="Mensagem">
+<div id="messages"></div><input id="msgText" placeholder="Aa">
 <button onclick="sendMsg()" style="width:100%">Enviar</button></div>
 </section>
 
@@ -78,34 +99,36 @@ a{color:#d4af37}
 <input id="groupName" placeholder="Nome do grupo">
 <button onclick="createGroup()" style="width:100%">Criar grupo</button><div id="groupList"></div></div>
 <div class="card hidden" id="groupBox"><h3 id="groupTitle"></h3><div id="groupMsgs"></div>
-<input id="groupText" placeholder="Mensagem do grupo">
+<input id="groupText" placeholder="Mensagem">
 <button onclick="sendGroupMsg()" style="width:100%">Enviar</button></div>
 </section>
 
 <section id="walletPage" class="hidden"><div class="card">
 <h3>Carteira</h3><div id="balance"></div>
-<input id="amount" type="number" min="1" placeholder="Valor MT, de 20 a 20000">
-<div class="row"><button onclick="walletRequest('deposito')">Depósito</button>
-<button onclick="walletRequest('levantamento')" style="background:none;color:#d4af37;border:1px solid #d4af37">Saque</button></div>
-<p class="small">Depósito e saque só com aprovação do dono. Pagamentos internos são automáticos.</p>
+<input id="amount" type="number" placeholder="Valor MT, de 20 a 20000">
+<div class="row"><button onclick="walletRequest('deposito')">Depositar</button>
+<button class="grey" onclick="walletRequest('levantamento')">Levantar</button></div>
+<p class="small">Depósito e levantamento só com aprovação do dono. Pagamentos dentro da Txilink são automáticos.</p>
 <div id="myRequests"></div><h4>Histórico</h4><div id="history" class="small"></div>
 </div></section>
 
 <section id="searchPage" class="hidden"><div class="card">
-<h3>Membros</h3><input id="searchText" placeholder="Nome ou telefone" oninput="renderUsers()">
+<h3>Pesquisar</h3><input id="searchText" placeholder="Nome ou telefone" oninput="renderUsers()">
 <div id="searchList"></div></div></section>
 
 <section id="profilePage" class="hidden"><div class="card">
-<h3>Perfil</h3><div id="profileInfo"></div>
+<div id="profileInfo"></div>
 <input id="newName" placeholder="Nome"><input id="newBio" placeholder="Biografia">
 <p class="small">Foto de perfil</p><input type="file" id="avatarFile" accept="image/*">
-<button onclick="saveProfile()" style="width:100%">Guardar</button>
-<h3>Preços</h3><p class="small">Foto 2 MT (1+1) • Vídeo 5 (3,50+1,50) • Música 4 (2,50+1,50) • Ficheiro 5 (2+3) • Chat 1h 5 (3,50+1,50) • Grupo 48h 2,50 (1,50+1) • Presente metade/metade • Like e comentário grátis</p>
+<button onclick="saveProfile()" style="width:100%">Guardar perfil</button>
+<div class="row"><button class="grey" onclick="logout()">Terminar sessão</button></div>
+<h4>Preços Txilink</h4>
+<p class="small">Foto 2 MT (1 criador + 1 Txilink)<br>Vídeo 5 (3,50 + 1,50)<br>Música 4 (2,50 + 1,50)<br>Ficheiro 5 (2 + 3)<br>Chat 1h 5 (3,50 + 1,50)<br>Grupo 48h 2,50 (1,50 + 1)<br>Presente metade/metade<br>Gosto e comentário grátis</p>
 </div></section>
 
 <section id="adminPage" class="hidden"><div class="card">
 <h3>Painel do dono</h3><div id="platformMoney"></div>
-<h4>Depósitos e saques</h4><div id="adminRequests"></div>
+<h4>Depósitos e levantamentos</h4><div id="adminRequests"></div>
 <h4>Membros</h4><div id="adminUsers"></div>
 <h4>Denúncias</h4><div id="adminReports"></div>
 </div></section>
@@ -124,6 +147,7 @@ const GIFTS={foto:10,video:20,musica:15,ficheiro:20,texto:10};
 let me=null,myData=null,users=[],posts=[],groups=[],unsubs=[],chatId=null,chatOther=null,chatExpiry=0,groupId=null;
 const $=id=>document.getElementById(id),clean=v=>String(v||"").replace(/\D/g,"");
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const avaHtml=u=>"<div class='ava'>"+(u&&u.avatar?"<img src='"+u.avatar+"'>":esc((u&&u.name||"T")[0]))+"</div>";
 function notice(m){$("authMessage").textContent=m}
 function showPage(p){["home","publish","chat","groups","wallet","search","profile","admin"].forEach(x=>$(x+"Page").classList.toggle("hidden",x!==p));window.scrollTo(0,0)}
 
@@ -139,20 +163,20 @@ auth.onAuthStateChanged(user=>{unsubs.forEach(u=>u&&u());unsubs=[];
  if(!user){me=null;$("app").classList.add("hidden");$("authSection").classList.remove("hidden");return}
  me=user;$("authSection").classList.add("hidden");$("app").classList.remove("hidden");
  unsubs.push(fs.collection("users").doc(me.uid).onSnapshot(d=>{myData=d.data()||{};
-  $("headerUser").textContent=myData.name||"";
+  $("myAva").innerHTML=myData.avatar?"<img src='"+myData.avatar+"'>":esc((myData.name||"T")[0]);
   $("balance").innerHTML="<b>Saldo:</b> "+(myData.balance||0)+" MT<br><b>Ganhos:</b> "+(myData.earnings||0)+" MT<br><b>Seguidores:</b> "+((myData.followers||[]).length);
-  $("profileInfo").innerHTML=(myData.avatar?"<img class='avatar' src='"+myData.avatar+"'>":"")+"<br><b>"+esc(myData.name)+"</b><br><span class='small'>"+esc(myData.phone)+"<br>"+esc(myData.bio)+"</span>";
+  $("profileInfo").innerHTML=(myData.avatar?"<img class='avatarBig' src='"+myData.avatar+"'>":"")+"<h2>"+esc(myData.name)+"</h2><p class='small'>"+esc(myData.phone)+"<br>"+esc(myData.bio)+"</p>";
   $("adminBtn").classList.toggle("hidden",myData.admin!==true);renderFeed()}));
- unsubs.push(fs.collection("users").onSnapshot(s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));renderUsers();renderAdmin()}));
+ unsubs.push(fs.collection("users").onSnapshot(s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));renderUsers();renderStories();renderAdmin()}));
  unsubs.push(fs.collection("posts").orderBy("createdAt","desc").limit(50).onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));renderFeed()},e=>$("feed").textContent="Erro: "+e.message));
- unsubs.push(fs.collection("groups").orderBy("createdAt","desc").onSnapshot(s=>{groups=s.docs.map(d=>({id:d.id,...d.data()}));renderGroups()},e=>$("groupList").innerHTML="<p class='small'>Grupos ainda bloqueados nas regras.</p>"));
+ unsubs.push(fs.collection("groups").orderBy("createdAt","desc").onSnapshot(s=>{groups=s.docs.map(d=>({id:d.id,...d.data()}));renderGroups()},e=>$("groupList").innerHTML="<p class='small'>Erro: "+e.message+"</p>"));
  unsubs.push(fs.collection("walletRequests").where("uid","==",me.uid).onSnapshot(s=>{
   $("myRequests").innerHTML=s.docs.map(d=>{const r=d.data();return "<p class='small'>"+esc(r.type)+" "+r.amount+" MT, <b>"+esc(r.status)+"</b></p>"}).join("")},()=>{}));
  unsubs.push(fs.collection("walletRequests").where("status","==","pendente").onSnapshot(s=>{
   $("adminRequests").innerHTML=s.empty?"<p class='small'>Sem pedidos.</p>":s.docs.map(d=>{const r=d.data();
-  return "<div class='card'>"+esc(r.name)+" "+esc(r.phone)+"<br>"+esc(r.type)+": <b>"+r.amount+" MT</b><div class='row'><button onclick=\"decide('"+d.id+"',true)\">Aprovar</button><button onclick=\"decide('"+d.id+"',false)\">Rejeitar</button></div></div>"}).join("")},()=>{}));
+  return "<div class='card'>"+esc(r.name)+" "+esc(r.phone)+"<br>"+esc(r.type)+": <b>"+r.amount+" MT</b><div class='row'><button onclick=\"decide('"+d.id+"',true)\">Aprovar</button><button class='grey' onclick=\"decide('"+d.id+"',false)\">Rejeitar</button></div></div>"}).join("")},()=>{}));
  unsubs.push(fs.collection("notifications").where("to","==",me.uid).onSnapshot(s=>{
-  $("notifs").innerHTML=s.docs.slice(-3).map(d=>"<p>🔔 "+esc(d.data().text)+"</p>").join("")},()=>{}));
+  $("notifs").innerHTML=s.docs.slice(-3).map(d=>"<div class='card'>🔔 "+esc(d.data().text)+"</div>").join("")},()=>{}));
  unsubs.push(fs.collection("transactions").where("uid","==",me.uid).onSnapshot(s=>{
   $("history").innerHTML=s.docs.slice(-10).map(d=>{const t=d.data();return "<p>"+esc(t.label)+": "+t.amount+" MT</p>"}).join("")},()=>{}));
  unsubs.push(fs.collection("platform").doc("main").onSnapshot(d=>{
@@ -161,6 +185,8 @@ auth.onAuthStateChanged(user=>{unsubs.forEach(u=>u&&u());unsubs=[];
   $("adminReports").innerHTML=s.docs.map(d=>"<p class='small'>"+esc(d.data().text)+"</p>").join("")||"<p class='small'>Sem denúncias.</p>"},()=>{}));
 });
 
+function renderStories(){$("stories").innerHTML=users.map(u=>
+ "<div class='story' onclick=\"openChat('"+u.id+"','"+esc(u.name)+"');showPage('chat')\">"+(u.avatar?"<img src='"+u.avatar+"'>":"")+"<span>"+esc(u.name)+"</span></div>").join("")}
 async function notify(to,text){try{if(to!==me.uid)await fs.collection("notifications").add({to,text,createdAt:FV.serverTimestamp()})}catch(e){}}
 async function paySplit(toUid,kind,label){
  const p=typeof kind==="object"?kind:PRICES[kind];
@@ -170,20 +196,19 @@ async function paySplit(toUid,kind,label){
  try{
  await fs.collection("users").doc(me.uid).update({balance:FV.increment(-p.total)});
  await fs.collection("users").doc(toUid).update({balance:FV.increment(p.creator),earnings:FV.increment(p.creator)});
- try{await fs.collection("platform").doc("main").set({revenue:FV.increment(commission)},{merge:true})}catch(e){}
- try{await fs.collection("transactions").add({uid:me.uid,label,amount:-p.total,createdAt:FV.serverTimestamp()})}catch(e){}
+ await fs.collection("platform").doc("main").set({revenue:FV.increment(commission)},{merge:true});
+ await fs.collection("transactions").add({uid:me.uid,label,amount:-p.total,createdAt:FV.serverTimestamp()});
  await notify(toUid,myData.name+": "+label+", ganhaste "+p.creator+" MT");
  alert("Pago "+p.total+" MT. Criador "+p.creator+", Txilink "+commission+".");
- return true}catch(e){alert("Erro pagamento: "+e.message);return false}
+ return true}catch(e){alert("Erro: "+e.message);return false}
 }
-
 function mediaHtml(p,unlocked){
  if(!p.data)return "";
  if(!unlocked){
-  const inner=p.type==="foto"?"<img class='blur' src='"+p.data+"'>":"<div style='height:200px'></div>";
+  const inner=p.type==="foto"?"<img class='blur' src='"+p.data+"'>":"<div style='height:220px'></div>";
   return "<div class='lockwrap'>"+inner+"<div class='lock'>🔒<button onclick=\"unlock('"+p.id+"')\">Desbloquear "+PRICES[p.type].total+" MT</button></div></div>";
  }
- if(p.type==="foto")return "<img src='"+p.data+"'>";
+ if(p.type==="foto")return "<img class='media' src='"+p.data+"'>";
  if(p.type==="video")return "<video controls src='"+p.data+"'></video>";
  if(p.type==="musica")return "<audio controls style='width:100%' src='"+p.data+"'></audio>";
  return "<p><a href='"+p.data+"' download='"+esc(p.fileName)+"'>Descarregar "+esc(p.fileName)+"</a></p>";
@@ -192,34 +217,32 @@ function renderFeed(){if(!me||!myData)return;
  if(!posts.length){$("feed").innerHTML="<div class='card'>Ainda sem publicações.</div>";return}
  $("feed").innerHTML=posts.filter(p=>!(myData.blocked||[]).includes(p.uid)).map(p=>{
   const unlocked=p.uid===me.uid||!p.data||(p.unlockedBy||[]).includes(me.uid);
-  return "<div class='post card'><b>"+esc(p.name)+"</b> <span class='small'>"+esc(p.type)+"</span><p>"+esc(p.text)+"</p>"+mediaHtml(p,unlocked)+
-  "<div class='actions'><span onclick=\"likePost('"+p.id+"')\">♡ "+((p.likes||[]).length)+"</span>"+
-  "<span onclick=\"commentPost('"+p.id+"')\">💬</span>"+
-  "<span onclick=\"gift('"+p.uid+"','"+p.type+"')\">🎁 "+(GIFTS[p.type]||10)+"</span>"+
-  "<span onclick=\"followUser('"+p.uid+"')\">Seguir</span>"+
-  "<span onclick=\"reportPost('"+p.id+"')\">⚑</span></div>"+
-  "<div class='small'>"+(p.comments||[]).map(c=>"<p><b>"+esc(c.name)+":</b> "+esc(c.text)+"</p>").join("")+"</div></div>"}).join("");
+  const author=users.find(u=>u.id===p.uid)||{name:p.name};
+  return "<div class='post card'><div class='posthead'>"+avaHtml(author)+
+  "<div><b>"+esc(p.name)+"</b><div class='small'>"+esc(p.type)+" • 🌍</div></div></div>"+
+  "<p>"+esc(p.text)+"</p>"+mediaHtml(p,unlocked)+
+  "<div class='counts'><span>👍❤️ "+((p.likes||[]).length)+"</span><span>"+((p.comments||[]).length)+" comentários</span></div>"+
+  "<div class='actions'><div onclick=\"likePost('"+p.id+"')\">👍 Gosto</div>"+
+  "<div onclick=\"commentPost('"+p.id+"')\">💬 Comentar</div>"+
+  "<div onclick=\"gift('"+p.uid+"','"+p.type+"')\">🎁 "+(GIFTS[p.type]||10)+" MT</div>"+
+  "<div onclick=\"followUser('"+p.uid+"')\">➕ Seguir</div></div>"+
+  (p.comments||[]).map(c=>"<p class='small'><b>"+esc(c.name)+"</b> "+esc(c.text)+"</p>").join("")+
+  "<p class='small' onclick=\"reportPost('"+p.id+"')\">Denunciar publicação</p></div>"}).join("");
 }
 function readFile(file){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file)})}
-async function compressImage(file){
- const url=await readFile(file);
+async function compressImage(file){const url=await readFile(file);
  return new Promise(res=>{const img=new Image();img.onload=()=>{
   const scale=Math.min(1,800/img.width),c=document.createElement("canvas");
   c.width=img.width*scale;c.height=img.height*scale;
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-  res(c.toDataURL("image/jpeg",0.72))};img.src=url});
-}
+  res(c.toDataURL("image/jpeg",0.72))};img.src=url})}
 async function publish(){const text=$("postText").value.trim(),file=$("postFile").files[0];
  if(!text&&!file)return $("pubMsg").textContent="Escreve algo ou escolhe ficheiro.";
  $("pubMsg").textContent="A publicar...";
- try{
- let data="",type="texto",fileName="";
- if(file){
-  type=file.type.startsWith("image/")?"foto":file.type.startsWith("video/")?"video":file.type.startsWith("audio/")?"musica":"ficheiro";
-  fileName=file.name;
-  data=type==="foto"?await compressImage(file):await readFile(file);
-  if(data.length>900000)return $("pubMsg").textContent="Ficheiro grande demais. Vídeo/música até cerca de 650 KB.";
- }
+ try{let data="",type="texto",fileName="";
+ if(file){type=file.type.startsWith("image/")?"foto":file.type.startsWith("video/")?"video":file.type.startsWith("audio/")?"musica":"ficheiro";
+  fileName=file.name;data=type==="foto"?await compressImage(file):await readFile(file);
+  if(data.length>900000)return $("pubMsg").textContent="Ficheiro grande demais.";}
  await fs.collection("posts").add({uid:me.uid,name:myData.name,text,data,type,fileName,likes:[],comments:[],unlockedBy:[],createdAt:FV.serverTimestamp()});
  $("postText").value="";$("postFile").value="";$("pubMsg").textContent="Publicado.";showPage("home");
  }catch(e){$("pubMsg").textContent="Erro: "+e.message}}
@@ -241,15 +264,15 @@ async function followUser(uid){if(uid===me.uid)return;
  await fs.collection("users").doc(me.uid).update({following:FV.arrayUnion(uid)});
  await fs.collection("users").doc(uid).update({followers:FV.arrayUnion(me.uid)});
  await notify(uid,myData.name+" começou a seguir-te");alert("A seguir.")}
-async function reportPost(id){try{await fs.collection("reports").add({postId:id,by:me.uid,text:myData.name+" denunciou "+id,createdAt:FV.serverTimestamp()});alert("Denúncia enviada.")}catch(e){alert("Denúncias bloqueadas nas regras.")}}
+async function reportPost(id){try{await fs.collection("reports").add({postId:id,by:me.uid,text:myData.name+" denunciou "+id,createdAt:FV.serverTimestamp()});alert("Denúncia enviada.")}catch(e){alert("Erro: "+e.message)}}
 
 function renderUsers(){if(!me)return;const q=($("searchText").value||"").toLowerCase();
  const list=users.filter(u=>u.id!==me.uid);
- const item=u=>"<div class='useritem' onclick=\"openChat('"+u.id+"','"+esc(u.name)+"');showPage('chat')\"><b>"+esc(u.name)+"</b><br><span class='small'>"+esc(u.phone)+" "+esc(u.bio)+"</span></div>";
+ const item=u=>"<div class='useritem' onclick=\"openChat('"+u.id+"','"+esc(u.name)+"');showPage('chat')\">"+avaHtml(u)+"<div><b>"+esc(u.name)+"</b><div class='small'>"+esc(u.phone)+" "+esc(u.bio)+"</div></div></div>";
  $("userList").innerHTML=list.map(item).join("")||"Sem membros.";
  $("searchList").innerHTML=list.filter(u=>(u.name+" "+u.phone).toLowerCase().includes(q)).map(item).join("");}
 let unsubMsgs=null;
-async function openChat(uid,name){chatOther=uid;chatId=[me.uid,uid].sort().join("_");
+async function openChat(uid,name){if(uid===me.uid)return;chatOther=uid;chatId=[me.uid,uid].sort().join("_");
  const ref=fs.collection("conversations").doc(chatId),d=await ref.get();
  chatExpiry=((d.data()||{}).access||{})[me.uid]||0;
  if(Date.now()>chatExpiry){
@@ -272,7 +295,7 @@ async function createGroup(){const name=$("groupName").value.trim();if(!name)ret
  try{await fs.collection("groups").add({name,owner:me.uid,ownerName:myData.name,access:{[me.uid]:Date.now()+172800000},createdAt:FV.serverTimestamp()});
  $("groupName").value="";alert("Grupo criado.")}catch(e){alert("Erro: "+e.message)}}
 function renderGroups(){$("groupList").innerHTML=groups.map(g=>
- "<div class='useritem' onclick=\"openGroup('"+g.id+"')\"><b>"+esc(g.name)+"</b><br><span class='small'>"+esc(g.ownerName)+"</span></div>").join("")||"<p class='small'>Sem grupos.</p>"}
+ "<div class='useritem' onclick=\"openGroup('"+g.id+"')\"><div class='ava'>👥</div><div><b>"+esc(g.name)+"</b><div class='small'>"+esc(g.ownerName)+"</div></div></div>").join("")||"<p class='small'>Sem grupos.</p>"}
 let unsubGroup=null;
 async function openGroup(id){const g=groups.find(x=>x.id===id);groupId=id;
  if(Date.now()>((g.access||{})[me.uid]||0)&&g.owner!==me.uid){
