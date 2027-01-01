@@ -523,7 +523,7 @@ function reportUser(){
  localStorage.setItem('denuncias',JSON.stringify(d));alert('Denúncia enviada ao dono. Obrigado.');
 }
 function renderAdmin(){
- let users=JSON.parse(localStorage.getItem('users')||'[]');
+ let users=localStorage.getItem('conta')?[1]:[];
  let d=JSON.parse(localStorage.getItem('denuncias')||'[]');
  document.getElementById('adminStats').innerHTML='<p>👥 Contas neste telemóvel: <b>'+users.length+'</b></p><p>🚩 Denúncias: <b>'+d.length+'</b></p>';
  document.getElementById('adminDenuncias').innerHTML=d.length?d.map(x=>'<p><b>'+x.de+'</b> denunciou <b>'+x.contra+'</b><br>'+x.motivo+'<br><small>'+x.data+'</small></p>').join('<hr>'):'<p class="muted">Nenhuma denúncia ainda.</p>';
