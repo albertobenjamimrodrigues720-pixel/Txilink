@@ -456,7 +456,43 @@ function authRecover(){
  c.pin=novo;localStorage.setItem('conta',JSON.stringify(c));
  alert('PIN trocado. Agora entra com o novo PIN.');
 }
+function setIdioma(l){
+ localStorage.setItem('idioma',l);
+ document.documentElement.lang=l;
+ alert('Idioma guardado. A tradução completa vem no passo do Tradutor.');
+}
+function saveLoc(){
+ var loc={pais:document.getElementById('setPais').value.trim(),
+  prov:document.getElementById('setProv').value.trim(),
+  mostrar:document.getElementById('setLocOn').checked};
+ localStorage.setItem('localizacao',JSON.stringify(loc));
+ renderLoc();renderProfile();
+ alert('Localização guardada.');
+}
+function renderLoc(){
+ var loc=JSON.parse(localStorage.getItem('localizacao')||'{}');
+ document.getElementById('setPais').value=loc.pais||'';
+ document.getElementById('setProv').value=loc.prov||'';
+ document.getElementById('setLocOn').checked=!!loc.mostrar;
+ document.getElementById('locPreview').textContent=loc.mostrar&&loc.pais?
+  'Os outros veem: 📍 '+loc.pais+(loc.prov?', '+loc.prov:''):
+  'Localização escondida. Ninguém vê onde estás.';
+}
+function trocarPin(){
+ var c=conta();if(!c){alert('Sem conta neste telemóvel.');return;}
+ var atual=prompt('Escreve o PIN atual:');
+ if(atual!==c.pin){alert('PIN atual errado.');return;}
+ var novo=prompt('Escreve o novo PIN (4 a 6 números):');
+ if(!/^\d{4,6}$/.test(novo||'')){alert('PIN inválido.');return;}
+ var conf=prompt('Confirma o novo PIN:');
+ if(novo!==conf){alert('Os PINs não são iguais.');return;}
+ c.pin=novo;localStorage.setItem('conta',JSON.stringify(c));
+ alert('PIN trocado com sucesso.');
+}
 renderStories();renderSaldo();renderProfile();openPage('home');
+document.getElementById('setLang').value=localStorage.getItem('idioma')||'pt';
+document.getElementById('setPriv').value=localStorage.getItem('privacidade')||'publico';
+renderLoc();
 if(!localStorage.getItem('sessao')){
  document.getElementById('auth').style.display='block';
  if(conta())authToggle();
