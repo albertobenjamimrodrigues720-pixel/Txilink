@@ -554,6 +554,78 @@ if(localStorage.getItem('tema')==='escuro')document.body.style.filter='invert(0.
   const card=wallet.closest('.card')||wallet.parentElement.parentElement;
   stories.parentElement.after(card);
  }
+})();(function(){
+ const tabs=document.querySelector('.fb-tabs');
+ if(!tabs)return;
+ const view=document.createElement('div');
+ view.id='fbTabView';view.style.textAlign='left';view.style.padding='12px 4px';
+ tabs.after(view);
+ const people=['Maria Tembe','João Mário','Ana Lúcia','Carlos Nhaca','Lúcia Fernando','Pedro Sitoe'];
+ function seg(){return JSON.parse(localStorage.getItem('aSeguir')||'[]');}
+ function render(tab){
+  tabs.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+  if(tab==='todos'){
+   view.innerHTML='<p class="muted">As tuas publicações aparecem aqui.</p>'+photosHTML();
+  }
+  if(tab==='fotos')view.innerHTML='<h3>Fotos</h3>'+photosHTML();
+  if(tab==='reels'){
+   const vids=Array.from(document.querySelectorAll('#feed video'));
+   view.innerHTML='<h3>Reels</h3>'+(vids.length?vids.map(v=>'<video src="'+v.src+'" controls style="width:48%;border-radius:12px;margin:1%"></video>').join(''):'<p class="muted">Ainda sem vídeos. Publica um vídeo no feed e ele aparece aqui.</p>');
+  }
+  if(tab==='seguidores')view.innerHTML='<h3>Seguidores</h3>'+people.slice(0,3).map(p=>'<p>👤 '+p+'</p>').join('')+'<p class="muted">Exemplo, fica real com o Firebase.</p>';
+  if(tab==='aseguir'){const s=seg();view.innerHTML='<h3>A seguir</h3>'+(s.length?s.map(p=>'<p>👤 '+p+'</p>').join(''):'<p class="muted">Ainda não segues ninguém.</p>');}
+  if(tab==='descobrir'){
+   const s=seg();
+   view.innerHTML='<h3>Descobrir pessoas</h3>'+people.map(p=>'<p>👤 '+p+' <button class="secondary" onclick="followPerson(\''+p+'\',this);setTimeout(()=>document.querySelector(\'[data-tab=descobrir]\').click(),50)">'+(s.includes(p)?'A seguir':'Seguir')+'</button></p>').join('');
+  }
+  if(tab==='eventos'){
+   const evs=JSON.parse(localStorage.getItem('eventos')||'[]');
+   view.innerHTML='<h3>📅 Eventos</h3>'+
+   '<input id="ev2Name" class="field" placeholder="Nome do evento">'+
+   '<input id="ev2Date" type="date" class="field">'+
+   '<input id="ev2Place" class="field" placeholder="Local">'+
+   '<button class="primary" id="ev2Create">Criar evento</button>'+
+   evs.map(e=>'<p>📅 <b>'+e.name+'</b> · '+e.date+' · '+e.place+'</p>').join('');
+   document.getElementById('ev2Create').onclick=function(){
+    const name=document.getElementById('ev2Name').value.trim();
+    if(!name){alert('Escreve o nome do evento.');return;}
+    const list=JSON.parse(localStorage.getItem('eventos')||'[]');
+    list.push({name:name,date:document.getElementById('ev2Date').value,place:document.getElementById('ev2Place').value.trim()});
+    localStorage.setItem('eventos',JSON.stringify(list));render('eventos');
+   };
+  }
+  if(tab==='live'){
+   view.innerHTML='<h3>🔴 Live</h3><button class="primary" id="live2Btn">Começar live</button>'+
+   '<video id="live2Video" autoplay muted playsinline style="width:100%;border-radius:14px;margin-top:10px;display:none"></video>';
+   document.getElementById('live2Btn').onclick=async function(){
+    try{
+     const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+     const v=document.getElementById('live2Video');
+     v.srcObject=stream;v.style.display='block';
+     this.textContent='🔴 Em live, toca para parar';
+     this.onclick=function(){stream.getTracks().forEach(t=>t.stop());render('live');};
+    }catch(e){alert('Permite a câmara para fazer live.');}
+   };
+  }
+  view.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }
+ function photosHTML(){
+  const imgs=Array.from(document.querySelectorAll('#feed .post-image'));
+  return imgs.length?imgs.map(i=>'<img src="'+i.src+'" style="width:31%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin:1%">').join(''):'<p class="muted">Ainda sem fotos. Publica uma foto no feed.</p>';
+ }
+ // liga as abas Todos / Fotos / Reels
+ const btns=tabs.querySelectorAll('button');
+ btns[0].onclick=function(){this.classList.add('on');render('todos');};
+ btns[1].onclick=function(){this.classList.add('on');render('fotos');};
+ btns[2].onclick=function(){this.classList.add('on');render('reels');};
+ // fila nova de botões que abrem mesmo
+ const row=document.createElement('div');
+ row.style.cssText='display:flex;gap:6px;overflow-x:auto;padding:10px 0';
+ row.innerHTML=['seguidores:Seguidores','aseguir:A seguir','descobrir:Descobrir pessoas','eventos:📅 Eventos','live:🔴 Live']
+ .map(x=>{const p=x.split(':');return '<button class="secondary" data-tab="'+p[0]+'" style="white-space:nowrap">'+p[1]+'</button>';}).join('');
+ view.before(row);
+ row.querySelectorAll('button').forEach(b=>b.onclick=function(){render(b.dataset.tab);});
+ render('todos');
 })();</script>
 </body>
 </html>
