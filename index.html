@@ -925,6 +925,46 @@ if(localStorage.getItem('tema')==='escuro')document.body.style.filter='invert(0.
   });
  }
 })();
-</script>
+<script>
+(function(){
+ // esconde a caixa branca inteira da pesquisa
+ var box=document.querySelector('.search');
+ if(box&&!document.getElementById('searchIconBtn')){
+  box.style.display='none';
+  var btn=document.createElement('button');
+  btn.id='searchIconBtn';
+  btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  btn.style.cssText='background:none;border:0;padding:6px;margin-left:auto;flex:0 0 auto;cursor:pointer';
+  box.after(btn);
+  btn.onclick=function(){
+   var q=prompt('Pesquisar no TxiLink:');
+   if(q)alert('A pesquisar por: '+q);
+  };
+ }
+ // ícones do topo sem sufocar
+ document.querySelectorAll('.top-action').forEach(function(b){
+  b.style.flex='0 0 38px';b.style.width='38px';b.style.height='38px';
+ });
+ // o T do topo abre o perfil
+ var t=document.querySelector('.topbar .avatar');
+ if(t){t.style.cursor='pointer';t.onclick=function(){openPage('profile');};}
+ // campo do dinheiro desce para os movimentos
+ var amount=document.getElementById('walletAmount');
+ if(amount){
+  document.querySelectorAll('#wallet *').forEach(function(el){
+   if(el.children.length===0&&el.textContent.includes('Ainda não existem movimentos')){
+    el.before(amount);
+   }
+  });
+ }
+ // botão Seguir a funcionar
+ window.followPerson=function(name,btn){
+  var s=JSON.parse(localStorage.getItem('aSeguir')||'[]');
+  if(s.includes(name)){s=s.filter(x=>x!==name);btn.textContent='Seguir';}
+  else{s.push(name);btn.textContent='A seguir';}
+  localStorage.setItem('aSeguir',JSON.stringify(s));
+ };
+})();
+</script></script>
 </body>
 </html>
