@@ -898,6 +898,33 @@ if(localStorage.getItem('tema')==='escuro')document.body.style.filter='invert(0.
    alert('Levantamento de '+v+' MT registado.');
   };
  }
-})();</script>
+})();</script><script>
+(function(){
+ var search=document.querySelector('input[placeholder*="Pesq"]');
+ if(search&&!document.getElementById('searchIconBtn')){
+  search.style.display='none';
+  var btn=document.createElement('button');
+  btn.id='searchIconBtn';
+  btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  btn.style.cssText='background:none;border:0;padding:6px;flex:0 0 auto;cursor:pointer';
+  search.after(btn);
+  btn.onclick=function(){
+   var q=prompt('Pesquisar no TxiLink:');
+   if(q)alert('A pesquisar por: '+q);
+  };
+ }
+ document.addEventListener('click',function(e){
+  if(e.target.textContent.trim()==='T'&&e.target.getBoundingClientRect().top<180){
+   openPage('profile');window.scrollTo(0,0);
+  }
+ },true);
+ var amount=document.getElementById('walletAmount');
+ if(amount){
+  document.querySelectorAll('#wallet *').forEach(function(el){
+   if(el.children.length===0&&el.textContent.includes('Ainda sem histórico'))el.before(amount);
+  });
+ }
+})();
+</script>
 </body>
 </html>
