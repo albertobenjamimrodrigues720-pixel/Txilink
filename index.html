@@ -508,11 +508,11 @@ if(!localStorage.getItem('sessao')){
 }
 </script><script>
 // ===== DONO =====
-const DONO={user:'856606840',pass:'657492',nome:'Dono'};
+const DONO={user:'856606840',pass:'119926',nome:'Dono'};
 function isDono(){return localStorage.getItem('sessao')===DONO.user;}
 function authSubmit2(){
- const u=document.getElementById('authUser').value.trim().toLowerCase();
- const p=document.getElementById('authPass').value;
+ const u=document.getElementById('authPhone').value.replace(/\s/g,'');
+const p=document.getElementById('authPin').value;
  if(u===DONO.user && p===DONO.pass){localStorage.setItem('sessao',DONO.user);location.reload();return;}
  authSubmit();
 }
