@@ -734,6 +734,54 @@ if(localStorage.getItem('tema')==='escuro')document.body.style.filter='invert(0.
    box.style.display='none';
   }
  });
+})();(function(){
+ // esconde a barra antiga
+ document.querySelectorAll('.nav,.bottom-nav,.tabbar').forEach(n=>n.style.display='none');
+ // menu do público
+ const menu=document.createElement('div');
+ menu.id='publicMenu';
+ menu.style.cssText='display:none;position:fixed;inset:0;background:#f0f2f5;z-index:900;padding:70px 16px 90px;overflow:auto';
+ menu.innerHTML='<h2>Menu</h2>'+
+ '<div class="card"><p>⚙️ <b>Definições</b></p><p class="muted">Nome, foto, cidade e estado civil no teu perfil.</p><button class="secondary" id="menuProfile">Abrir perfil</button></div>'+
+ '<div class="card"><p>❓ <b>Ajuda</b></p><p class="muted">Problemas com a conta ou com a carteira, fala connosco.</p></div>'+
+ '<div class="card"><p>🚪 <b>Sair</b></p><button class="secondary" id="menuLogout">Sair da conta</button></div>';
+ document.body.appendChild(menu);
+ document.getElementById('menuProfile').onclick=function(){menu.style.display='none';openPage('profile');};
+ document.getElementById('menuLogout').onclick=function(){
+  if(confirm('Queres sair da conta?')){localStorage.removeItem('currentUser');location.reload();}
+ };
+ // barra nova do público
+ const bar=document.createElement('div');
+ bar.style.cssText='position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:flex;z-index:1000;padding-bottom:env(safe-area-inset-bottom)';
+ const items=[
+  ['home','🏠','Início'],
+  ['messages','💬','Mensagens'],
+  ['wallet','👛','Carteira'],
+  ['profile','👤','Perfil'],
+  ['menu','☰','Menu']
+ ];
+ bar.innerHTML=items.map(i=>'<button data-page="'+i[0]+'" style="flex:1;background:none;border:0;padding:8px 0 6px;font-size:11px;color:#65676b"><div style="font-size:22px">'+i[1]+'</div>'+i[2]+'</button>').join('');
+ document.body.appendChild(bar);
+ document.body.style.paddingBottom='76px';
+ function mark(page){
+  bar.querySelectorAll('button').forEach(b=>b.style.color=b.dataset.page===page?'#1877f2':'#65676b');
+ }
+ bar.querySelectorAll('button').forEach(function(b){
+  b.onclick=function(){
+   const page=b.dataset.page;mark(page);
+   if(page==='menu'){menu.style.display='block';return;}
+   menu.style.display='none';
+   if(document.getElementById(page)){openPage(page);window.scrollTo(0,0);}
+   else alert('Esta página ainda não existe: '+page);
+  };
+ });
+ mark('home');
+})();(function(){
+ const st=document.createElement('style');
+ st.textContent=
+ '.post-image,video.post-video{width:calc(100% + 32px)!important;max-width:none!important;margin-left:-16px!important;margin-right:-16px!important;border-radius:0!important;display:block}'+
+ '.fb-cover img{width:100%!important}';
+ document.head.appendChild(st);
 })();</script>
 </body>
 </html>
