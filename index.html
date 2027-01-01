@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -7,964 +6,381 @@
 <title>TxiLink - Rede Social</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef2f8;color:#172033}
-button,input,textarea{font:inherit}
-button{cursor:pointer;border:0}
-.topbar{height:72px;background:#0755d9;color:white;display:flex;align-items:center;gap:18px;padding:0 4%;position:sticky;top:0;z-index:10}
-.logo{font-size:30px;font-weight:800;letter-spacing:-1.5px;white-space:nowrap}
-.search{background:#fff;color:#667085;border-radius:28px;padding:12px 18px;max-width:520px;flex:1;display:flex;gap:10px}
-.search input{border:0;outline:0;width:100%;background:transparent}
-.top-action{background:#164fc0;color:#fff;border-radius:50%;width:44px;height:44px;font-size:19px}
-.avatar{width:42px;height:42px;border-radius:50%;background:#dce8ff;color:#0755d9;display:grid;place-items:center;font-weight:bold}
-.nav{display:flex;justify-content:center;gap:0;background:#fff;box-shadow:0 2px 8px #17203312;position:sticky;top:72px;z-index:9}
-.nav button{background:white;color:#46536a;padding:16px 25px;font-weight:600;border-bottom:3px solid transparent}
-.nav button.active,.nav button:hover{color:#0755d9;border-color:#0755d9}
-.layout{max-width:1380px;margin:20px auto;padding:0 18px;display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,.8fr);gap:20px}
-.card{background:white;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 3px 14px #1720330b}
-.stories{display:flex;gap:12px;overflow-x:auto;padding-bottom:5px}
-.story{height:190px;min-width:125px;border-radius:14px;background:linear-gradient(145deg,#0755d9,#52a5ff);color:white;display:flex;align-items:end;padding:12px;font-weight:bold}
-.story.add{background:#e6efff;color:#0755d9;align-items:center;justify-content:center;text-align:center}
-.composer{display:flex;align-items:center;gap:14px}
-.composer input{flex:1;border:0;background:#f1f4f9;border-radius:30px;padding:16px;outline:0}
-.media-options{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-.media-options button{background:#f0f5ff;color:#0755d9;padding:11px 16px;border-radius:9px;font-weight:600}
-.post-head{display:flex;align-items:center;gap:12px}
-.post-head small,.muted{color:#718096}
-.post-image{width:100%;max-height:420px;object-fit:cover;border-radius:12px;margin-top:14px}
-.post-text{line-height:1.5;font-size:16px}
-.post-actions{display:flex;justify-content:space-around;border-top:1px solid #e8edf5;margin-top:14px;padding-top:12px}
-.post-actions button{background:transparent;color:#536176;font-weight:600;padding:8px}
-.post-actions button:hover{color:#0755d9}
-.side-title{font-weight:700;margin:0 0 12px}
-.wallet{background:linear-gradient(130deg,#0755d9,#267cf1);color:white;border-radius:16px;padding:22px}
-.wallet strong{font-size:30px;display:block;margin:10px 0}
-.wallet button{background:white;color:#0755d9;padding:10px 18px;border-radius:25px;font-weight:bold}
-.gain{font-size:25px;color:#087b3c;font-weight:bold}
-.side-link{padding:12px 0;border-bottom:1px solid #edf0f5;display:flex;justify-content:space-between;align-items:center}
-.side-link button{background:#0755d9;color:white;padding:8px 14px;border-radius:20px}
+body{margin:0;font-family:Arial,sans-serif;background:#f0f2f5;color:#172033;padding-bottom:72px}
+button{cursor:pointer;border:0;font:inherit}
+input,textarea,select{font:inherit}
+.topbar{height:60px;background:#0755d9;color:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;position:sticky;top:0;z-index:50}
+.logo{font-size:26px;font-weight:800;white-space:nowrap}
+.topbar .sp{flex:1}
+.icon-btn{background:none;color:#fff;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:0 0 40px}
+.avatar{width:40px;height:40px;border-radius:50%;background:#dce8ff;color:#0755d9;display:grid;place-items:center;font-weight:bold;flex:0 0 40px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px;box-shadow:0 2px 8px #0001}
 .page{display:none}.page.active{display:block}
-.field{width:100%;padding:13px;border:1px solid #dce3ed;border-radius:9px;margin:8px 0}
-.primary{background:#0755d9;color:white;padding:13px 18px;border-radius:9px;font-weight:bold}
-.secondary{background:#eaf1ff;color:#0755d9;padding:12px 18px;border-radius:9px;font-weight:bold}
-.locked{height:230px;background:#202b3d;color:white;border-radius:12px;display:grid;place-items:center;text-align:center;margin-top:12px}
-.locked button{background:#0755d9;color:white;padding:12px 20px;border-radius:8px;margin-top:12px}
-.bottom{display:none}
-@media(max-width:1024px){
- .layout{grid-template-columns:1fr}
- .sidebar{display:none}
- .topbar{padding:0 12px;gap:10px;height:62px}
- .logo{font-size:24px}
- .nav{top:62px;overflow-x:auto;justify-content:flex-start}
- .nav button{padding:13px 17px;white-space:nowrap}
- .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;z-index:20;justify-content:space-around;padding:9px 2px;border-top:1px solid #dce3ed}
- .bottom button{background:white;color:#26364f;font-size:12px;font-weight:600}
- .bottom span{display:block;font-size:20px;margin-bottom:3px}
- main{padding-bottom:75px}.topbar,.nav{width:100%}
-.layout{display:flex;flex-direction:column}
-.sidebar{display:block!important;order:-1}
-.sidebar .card:not(.wallet){display:none}
-}
+.muted{color:#718096}
+.field{width:100%;padding:13px;border:1px solid #dce3ed;border-radius:9px;margin:7px 0;background:#fff}
+.primary{background:#0755d9;color:#fff;padding:13px 18px;border-radius:9px;font-weight:bold}
+.secondary{background:#eaf1ff;color:#0755d9;padding:11px 16px;border-radius:9px;font-weight:bold}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:flex;z-index:60}
+.bottom button{flex:1;background:none;padding:7px 0 5px;font-size:11px;color:#65676b;min-width:0}
+.bottom button.on{color:#0755d9;font-weight:bold}
+.bottom svg{display:block;margin:0 auto 2px}
+.stories{display:flex;gap:10px;overflow-x:auto;padding:12px}
+.story{min-width:104px;height:170px;border-radius:14px;background:linear-gradient(160deg,#0755d9,#52a5ff);color:#fff;position:relative;overflow:hidden;flex-shrink:0}
+.story img{width:100%;height:100%;object-fit:cover}
+.story span{position:absolute;bottom:8px;left:8px;font-weight:bold;font-size:13px;text-shadow:0 1px 3px #000}
+.story .plus{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:#1877f2;width:38px;height:38px;border-radius:50%;font-size:26px;line-height:36px;text-align:center;border:3px solid #fff}
+.think{display:flex;align-items:center;gap:10px}
+.think input{flex:1;min-width:0;border:0;background:#f0f2f5;border-radius:22px;padding:13px}
+.post-head{display:flex;align-items:center;gap:11px}
+.post-img{width:calc(100% + 32px);max-width:none;margin:12px -16px 0;display:block;max-height:460px;object-fit:cover}
+.post-actions{display:flex;justify-content:space-around;border-top:1px solid #e8edf5;margin-top:12px;padding-top:10px}
+.post-actions button{background:none;color:#536176;font-weight:600}
+.wallet-box{background:linear-gradient(130deg,#0755d9,#267cf1);color:#fff;border-radius:16px;padding:22px}
+.wallet-box strong{font-size:32px;display:block;margin:8px 0}
+.cover{width:calc(100% + 32px);margin:-16px -16px 0;height:170px;object-fit:cover;display:block;background:#dfe6ee}
+.pf-photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #fff;margin:-70px auto 0;display:block;background:#cfd8e3}
+.tabs{display:flex;border-top:6px solid #f0f2f5;margin-top:14px;overflow-x:auto}
+.tabs button{flex:1;background:none;padding:13px 8px;color:#65676b;white-space:nowrap}
+.tabs button.on{color:#1877f2;font-weight:bold;border-bottom:3px solid #1877f2}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.chat-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee;cursor:pointer}
+.msg-me{text-align:right}.msg-me span{background:#1877f2;color:#fff;padding:8px 13px;border-radius:16px;display:inline-block;margin:3px 0}
+.grid img{width:31%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin:1%}
 </style>
 </head>
 <body>
 
 <header class="topbar">
  <div class="logo">TxiLink</div>
- <div class="search"><span>⌕</span><input placeholder="Pesquisar pessoas, publicações e grupos"></div>
- <button class="top-action" onclick="openPage('chat')">✉</button>
- <button class="top-action" onclick="openPage('wallet')">▣</button>
- <button class="top-action" onclick="openPage('settings')" title="Definições">⚙</button><div class="avatar">T</div>
+ <div class="sp"></div>
+ <button class="icon-btn" onclick="pesquisar()" aria-label="Pesquisar">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+ </button>
+ <button class="icon-btn" onclick="openPage('chat')" aria-label="Mensagens">✉</button>
+ <button class="icon-btn" onclick="openPage('settings')" aria-label="Definições">⚙</button>
+ <div class="avatar" id="topAvatar" onclick="openPage('profile')">T</div>
 </header>
 
-<nav class="nav">
- <button class="active" onclick="openPage('home',this)">Início</button>
- <button onclick="openPage('publish',this)">Publicar</button>
- <button onclick="openPage('videos',this)">Vídeos</button>
- <button onclick="openPage('music',this)">Músicas</button>
- <button onclick="openPage('groups',this)">Grupos</button>
- <button onclick="openPage('wallet',this)">Carteira</button>
- <button onclick="openPage('profile',this)">Perfil</button>
-</nav>
-
-<div class="layout">
 <main>
-
 <section id="home" class="page active">
+ <div class="stories" id="stories"></div>
  <div class="card">
-  <div class="stories">
-   <div class="story add">＋<br>Adicionar história</div>
-   <div class="story">Maria</div>
-   <div class="story">João</div>
-   <div class="story">Ana</div>
-   <div class="story">Carlos</div>
+  <div class="think">
+   <div class="avatar" id="thinkAvatar">T</div>
+   <input id="postText" placeholder="Em que estás a pensar?">
+   <label class="secondary" style="flex:0 0 auto">Foto<input type="file" id="postFile" accept="image/*,video/*" hidden></label>
   </div>
+  <p id="fileName" class="muted"></p>
+  <button class="primary" style="width:100%" onclick="publishPost()">Publicar</button>
  </div>
-
- <div class="card">
-  <div class="composer">
-   <div class="avatar">T</div>
-   <input placeholder="No que estás a pensar?" onclick="openPage('publish')">
-  </div>
-  <div class="media-options">
-   <button onclick="openPage('publish')">▧ Foto</button>
-   <button onclick="openPage('publish')">▶ Vídeo</button>
-   <button onclick="openPage('publish')">♫ Música</button>
-   <button onclick="openPage('publish')">▤ Ficheiro</button>
-  </div>
- </div>
-
- <div id="feed">
-  <article class="card">
-   <div class="post-head"><div class="avatar">JS</div>
-    <div><b>João Silva</b><br><small>Publicação recente · Público</small></div>
-   </div>
-   <p class="post-text">TxiLink é a rede social para conectar, partilhar e ganhar!</p>
-   <div style="background:linear-gradient(120deg,#0647c5,#1688ff);color:white;padding:55px 15px;text-align:center;border-radius:12px">
-    <h1 style="font-size:42px;margin:0">TxiLink</h1>
-    <h3>Conecta, Partilha e Ganha</h3>
-   </div>
-   <div class="muted" style="display:flex;justify-content:space-between;padding:13px 2px">
-    <span>👍 ❤️ 356 gostos</span><span>97 comentários · 48 partilhas</span>
-   </div>
-   <div class="post-actions">
-    <button onclick="like(this)">👍 Gostei</button>
-    <button onclick="comment()">▢ Comentar</button>
-    <button onclick="share()">↗ Partilhar</button>
-    <button onclick="alert('A área de presentes será ligada à carteira.')">Presente</button>
-   </div>
-  </article>
- </div>
-</section>
-
-<section id="publish" class="page">
- <div class="card">
-  <h2>Criar publicação</h2>
-  <textarea id="postText" class="field" rows="4" placeholder="Escreve a tua publicação..."></textarea>
-  <input id="postFile" class="field" type="file" accept="image/*,video/*,audio/*">
-  <p class="muted">Foto: 2 MT · Vídeo: 5 MT · Música: 4 MT · Ficheiro: 5 MT</p>
-  <button class="primary" onclick="publishPost()">Publicar</button>
- </div>
-</section>
-
-<section id="videos" class="page">
- <div class="card"><h2>Vídeos</h2><p class="muted">Descobre vídeos partilhados na TxiLink.</p>
-  <div class="locked">Conteúdo protegido<br><button onclick="alert('O desbloqueio será ligado ao pagamento seguro.')">Desbloquear · 5 MT</button></div>
- </div>
-</section>
-
-<section id="music" class="page">
- <div class="card"><h2>Músicas</h2><p class="muted">Ouve músicas partilhadas pelos criadores.</p>
-  <div class="locked">Conteúdo protegido<br><button onclick="alert('O desbloqueio será ligado ao pagamento seguro.')">Desbloquear · 4 MT</button></div>
- </div>
-</section>
-
-<section id="groups" class="page">
- <div class="card"><h2>Grupos</h2><p class="muted">Acede aos grupos e conversa com os membros.</p>
-  <input class="field" placeholder="Nome do grupo">
-  <button class="primary" onclick="alert('A criação de grupos será ligada ao Firebase.')">Criar grupo</button>
-  <div class="side-link"><b>Amigos da TxiLink</b><span>Entrar</span></div>
-  <div class="side-link"><b>Música e Vídeos</b><span>Entrar</span></div>
- </div>
+ <div id="feed"></div>
 </section>
 
 <section id="chat" class="page">
- <div class="card"><h2>Conversas</h2>
-  <input class="field" placeholder="Pesquisar membros">
-  <div class="side-link">Maria Silva <span>Mensagem</span></div>
-  <div class="side-link">João Manuel <span>Mensagem</span></div>
-  <div class="side-link">Ana Costa <span>Mensagem</span></div>
-  <p class="muted">Chat privado: 5 MT por hora.</p>
- </div>
+ <div class="card"><h2>Mensagens</h2><div id="chatList"></div><div id="chatBox"></div></div>
 </section>
 
 <section id="wallet" class="page">
- <div class="card"><h2>Carteira</h2>
-  <div class="wallet"><span>Saldo disponível</span><strong>0,00 MT</strong><span>O saldo real será carregado da tua conta.</span></div>
+ <div class="card">
+  <h2>Carteira</h2>
+  <div class="wallet-box"><span>Saldo disponível</span><strong id="saldo">0,00 MT</strong></div>
   <h3>Movimentos</h3>
-  <p class="muted">Ainda não existem movimentos.</p>
-  <button class="primary" onclick="alert('O depósito será ligado ao operador de pagamentos.')">Depositar</button>
-  <button class="secondary" onclick="alert('O levantamento será enviado para aprovação do administrador.')">Levantar</button>
+  <div id="movimentos"><p class="muted">Ainda não existem movimentos.</p></div>
+  <input id="walletAmount" type="number" min="1" class="field" placeholder="Valor em MT, ex: 100" style="font-size:18px;text-align:center">
+  <div class="row">
+   <button class="primary" onclick="mexerSaldo(1)">Depositar</button>
+   <button class="secondary" onclick="mexerSaldo(-1)">Levantar</button>
+  </div>
  </div>
 </section>
 
 <section id="profile" class="page">
- <div class="card"><div class="avatar" style="width:75px;height:75px">T</div>
-  <h2>O meu perfil</h2>
-  <input class="field" placeholder="Nome">
-  <textarea class="field" placeholder="Biografia"></textarea>
-  <button class="primary" onclick="alert('O perfil será ligado à tua conta Firebase.')">Guardar perfil</button>
+ <div class="card" style="text-align:center" id="pfHead"></div>
+ <div class="card" id="pfEdit" style="display:none">
+  <h3>Editar perfil</h3>
+  <p class="muted">Foto de perfil</p><input type="file" id="pfPhoto" accept="image/*" class="field">
+  <p class="muted">Foto de capa</p><input type="file" id="pfCover" accept="image/*" class="field">
+  <input id="pfName" class="field" placeholder="O teu nome">
+  <input id="pfCity" class="field" placeholder="Cidade (ex: Matola)">
+  <input id="pfHome" class="field" placeholder="Moradia">
+  <input id="pfRel" class="field" placeholder="Estado civil (ex: Solteiro)">
+  <input id="pfSchool" class="field" placeholder="Escola / Faculdade">
+  <input id="pfWork" class="field" placeholder="Trabalho">
+  <textarea id="pfBio" class="field" placeholder="Bio: fala de ti"></textarea>
+  <button class="primary" style="width:100%" onclick="saveProfile()">Guardar perfil</button>
  </div>
 </section>
 
-<section id="admin" class="page">
- <div class="card"><h2>Painel do proprietário</h2>
-  <p>Área reservada ao administrador oficial da TxiLink.</p>
-  <p class="muted">Acesso e operações financeiras protegidos no servidor.</p>
+<section id="menu" class="page">
+ <div class="card"><h2>Menu</h2>
+  <p>⚙️ <b>Definições</b></p><button class="secondary" onclick="openPage('settings')">Abrir definições</button>
+  <p>👤 <b>Perfil</b></p><button class="secondary" onclick="openPage('profile')">Abrir perfil</button>
+  <p>❓ <b>Ajuda</b></p><p class="muted">Respeita os outros. Conteúdo ilegal, ameaças e abusos são proibidos.</p>
+  <p>🚪 <b>Sair</b></p><button class="secondary" onclick="if(confirm('Queres sair?'))location.reload()">Sair da conta</button>
+  <p class="muted" style="margin-top:18px">TxiLink · criado por Alberto Benjamim Rodrigues</p>
  </div>
 </section>
 
 <section id="settings" class="page">
- <div class="card"><h2 id="setTitle">Definições</h2>
-  <p class="muted" id="langLabel">Idioma</p>
-  <select id="langSelect" class="field" onchange="setLang(this.value)">
-   <option value="pt">Português</option>
-   <option value="en">English</option>
-   <option value="fr">Français</option>
-  </select>
-  <p class="muted">Tema</p>
-  <button class="secondary" onclick="document.body.style.filter='';localStorage.setItem('tema','claro')">Claro</button>
-  <button class="secondary" onclick="document.body.style.filter='invert(0.92) hue-rotate(180deg)';localStorage.setItem('tema','escuro')">Escuro</button>
-  <h3>Privacidade e segurança</h3>
+ <div class="card"><h2>Definições</h2>
   <p class="muted">Quem pode ver as tuas publicações</p>
-  <select class="field" id="privacySelect" onchange="localStorage.setItem('privacidade',this.value)">
+  <select class="field" onchange="localStorage.setItem('privacidade',this.value)">
    <option value="publico">Público</option>
    <option value="seguidores">Só seguidores</option>
    <option value="privado">Só eu</option>
   </select>
-  <h3>Ajuda</h3>
-  <p class="muted">Respeita os outros. Conteúdo adulto, ilegal, ameaças e abusos são proibidos e podem ser denunciados.</p>
   <button class="secondary" onclick="alert('Denúncia registada. A administração vai analisar.')">Denunciar problema</button>
  </div>
-</section></main>
+</section>
+</main>
 
-<aside class="sidebar">
- <div class="wallet card">
-  <h3>▣ A minha carteira</h3>
-  <strong>0,00 MT</strong>
-  <button onclick="openPage('wallet')">Ver carteira →</button>
- </div>
- <div class="card">
-  <h3 class="side-title">Os meus ganhos</h3>
-  <div class="gain">+ 0,00 MT</div>
-  <p class="muted">Resumo dos teus ganhos</p>
-  <div style="height:8px;background:#e8eef8;border-radius:8px"></div>
- </div>
- <div class="card" style="background:linear-gradient(135deg,#152fc7,#5420c9);color:white">
-  <h3>TxiLink Premium</h3>
-  <p>Mais vantagens para os teus conteúdos.</p>
-  <button class="secondary">Conhecer Premium</button>
- </div>
- <div class="card">
-  <h3 class="side-title">Grupos populares</h3>
-  <div class="side-link"><b>Amigos da TxiLink</b><button>Entrar</button></div>
-  <div class="side-link"><b>Música e Vídeos</b><button>Entrar</button></div>
-  <div class="side-link"><b>Notícias</b><button>Entrar</button></div>
- </div>
- <div class="card">
-  <h3 class="side-title">Presentes</h3>
-  <p>Rosa · Coroa · Coração · Estrela</p>
- </div>
-</aside>
-</div>
-
-<nav class="bottom">
- <button onclick="openPage('home')"><span>⌂</span>Início</button>
- <button onclick="openPage('videos')"><span>▶</span>Vídeos</button>
- <button onclick="openPage('chat')"><span>✉</span>Chat</button>
- <button onclick="openPage('groups')"><span>♧</span>Grupos</button>
- <button onclick="openPage('wallet')"><span>▣</span>Carteira</button>
- <button onclick="openPage('profile')"><span>◉</span>Perfil</button>
-</nav>
+<nav class="bottom" id="bottomNav"></nav>
 
 <script>
-function openPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- const page=document.getElementById(id);
- if(page)page.classList.add('active');
- document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
- if(button)button.classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
+var people=['Maria Tembe','João Mário','Ana Lúcia','Carlos Nhaca','Lúcia Fernando','Pedro Sitoe'];
+function perfil(){return JSON.parse(localStorage.getItem('perfil')||'{}');}
+function seg(){return JSON.parse(localStorage.getItem('aSeguir')||'[]');}
+function openPage(id){
+ document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+ var page=document.getElementById(id);if(page)page.classList.add('active');
+ document.querySelectorAll('#bottomNav button').forEach(function(b){b.classList.toggle('on',b.dataset.page===id);});
+ window.scrollTo(0,0);
 }
-function like(button){
- button.textContent='✓ Gostaste';
- button.style.color='#0755d9';
+function pesquisar(){
+ var q=prompt('Pesquisar no TxiLink:');
+ if(q)alert('A pesquisar por: '+q);
 }
-function comment(){
- const value=prompt('Escreve o teu comentário:');
- if(value)alert('Comentário preparado: '+value);
+// barra de baixo
+var navItems=[
+ ['home','Início','<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>'],
+ ['chat','Mensagens','<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/>'],
+ ['wallet','Carteira','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>'],
+ ['profile','Perfil','<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'],
+ ['menu','Menu','<path d="M4 7h16M4 12h16M4 17h16"/>']
+];
+document.getElementById('bottomNav').innerHTML=navItems.map(function(i){
+ return '<button data-page="'+i[0]+'" onclick="openPage(\''+i[0]+'\')">'+
+ '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+i[2]+'</svg>'+i[1]+'</button>';
+}).join('');
+// histórias
+function renderStories(extra){
+ var d=perfil();
+ var h='<div class="story" onclick="addStory()">'+(d.Photo?'<img src="'+d.Photo+'">':'')+
+ '<div class="plus">+</div><span>Criar história</span></div>';
+ if(extra)h+=extra;
+ h+=people.slice(0,4).map(function(p){return '<div class="story"><span>'+p+'</span></div>';}).join('');
+ document.getElementById('stories').innerHTML=h;
 }
-function share(){
- if(navigator.share){
-  navigator.share({title:'TxiLink',text:'Vê esta publicação na TxiLink.'});
- }else{
-  alert('Partilha disponível quando o site estiver publicado.');
- }
+function addStory(){
+ var input=document.createElement('input');
+ input.type='file';input.accept='image/*,video/*';
+ input.onchange=function(){
+  var f=input.files[0];if(!f)return;
+  var url=URL.createObjectURL(f);
+  var media=f.type.startsWith('video')?'<video src="'+url+'" style="width:100%;height:100%;object-fit:cover" muted loop autoplay></video>':'<img src="'+url+'">';
+  renderStories('<div class="story">'+media+'<span>A tua história</span></div>');
+ };
+ input.click();
 }
-function publishPost(){
- const value=document.getElementById('postText').value.trim();
- if(!value){alert('Escreve alguma coisa primeiro.');return;}
- const article=document.createElement('article');
- article.className='card';
- const p=document.createElement('p');
- p.className='post-text';
- p.textContent=value;
- article.innerHTML='<div class="post-head"><div class="avatar">T</div><b>A minha publicação</b></div>';
- article.appendChild(p);
- document.getElementById('feed').prepend(article);
- document.getElementById('postText').value='';
- openPage('home');
-}
-const LANG={
- pt:{nav:['Início','Publicar','Vídeos','Músicas','Grupos','Carteira','Perfil'],set:'Definições',lang:'Idioma'},
- en:{nav:['Home','Post','Videos','Music','Groups','Wallet','Profile'],set:'Settings',lang:'Language'},
- fr:{nav:['Accueil','Publier','Vidéos','Musiques','Groupes','Portefeuille','Profil'],set:'Paramètres',lang:'Langue'}
+// publicar
+document.getElementById('postFile').onchange=function(){
+ document.getElementById('fileName').textContent=this.files[0]?this.files[0].name:'';
 };
-function setLang(l){
- localStorage.setItem('idioma',l);
- document.querySelectorAll('.nav button').forEach((b,i)=>{if(LANG[l].nav[i])b.textContent=LANG[l].nav[i]});
- document.getElementById('setTitle').textContent=LANG[l].set;
- document.getElementById('langLabel').textContent=LANG[l].lang;
- document.getElementById('langSelect').value=l;
-}
-setLang(localStorage.getItem('idioma')||'pt');
-if(localStorage.getItem('tema')==='escuro')document.body.style.filter='invert(0.92) hue-rotate(180deg)';function publishPost(){
- const value=document.getElementById('postText').value.trim();
- const file=document.getElementById('postFile').files[0];
- if(!value&&!file){alert('Escreve alguma coisa ou escolhe uma foto.');return;}
- const article=document.createElement('article');
- article.className='card';
- article.innerHTML='<div class="post-head"><div class="avatar">T</div><b>A minha publicação</b></div>';
- if(value){
-  const p=document.createElement('p');
-  p.className='post-text';p.textContent=value;
-  article.appendChild(p);
+function publishPost(){
+ var text=document.getElementById('postText').value.trim();
+ var file=document.getElementById('postFile').files[0];
+ if(!text&&!file){alert('Escreve alguma coisa ou escolhe uma foto.');return;}
+ var d=perfil();
+ var article=document.createElement('article');article.className='card';
+ article.innerHTML='<div class="post-head"><div class="avatar">'+(d.Photo?'<img src="'+d.Photo+'">':'T')+'</div><b>'+(d.Name||'A minha publicação')+'</b></div>';
+ if(text){var p=document.createElement('p');p.textContent=text;article.appendChild(p);}
+ if(file){
+  var url=URL.createObjectURL(file);
+  if(file.type.startsWith('image/')){var img=document.createElement('img');img.className='post-img';img.src=url;article.appendChild(img);}
+  if(file.type.startsWith('video/')){var v=document.createElement('video');v.className='post-img';v.controls=true;v.src=url;article.appendChild(v);}
  }
- if(file&&file.type.startsWith('image/')){
-  const img=document.createElement('img');
-  img.className='post-image';
-  img.src=URL.createObjectURL(file);
-  article.appendChild(img);
- }
- if(file&&file.type.startsWith('video/')){
-  const v=document.createElement('video');
-  v.className='post-image';v.controls=true;
-  v.src=URL.createObjectURL(file);
-  article.appendChild(v);
- }
- const actions=document.createElement('div');
- actions.className='post-actions';
- const like=document.createElement('button');
- let likes=0,liked=false;
- like.textContent='♡ Gosto';
- like.onclick=function(){
-  liked=!liked;likes+=liked?1:-1;
-  like.textContent=(liked?'♥':'♡')+' Gosto '+likes;
- };
- const comment=document.createElement('button');
- comment.textContent='💬 Comentar';
- comment.onclick=function(){
-  const c=prompt('Escreve o comentário:');
-  if(c&&c.trim()){
-   const p=document.createElement('p');
-   p.className='muted';p.textContent='💬 '+c.trim();
-   article.appendChild(p);
-  }
- };
- const edit=document.createElement('button');
- edit.textContent='Editar';
- edit.onclick=function(){
-  const p=article.querySelector('.post-text');
-  if(!p)return;
-  const novo=prompt('Editar publicação:',p.textContent);
-  if(novo!==null&&novo.trim())p.textContent=novo.trim();
- };
- const del=document.createElement('button');
- del.textContent='Apagar';
- del.onclick=function(){
-  if(confirm('Apagar esta publicação?'))article.remove();
- };
- actions.appendChild(like);
- actions.appendChild(comment);
- actions.appendChild(edit);
- actions.appendChild(del);
- article.appendChild(actions);
+ var actions=document.createElement('div');actions.className='post-actions';
+ var like=document.createElement('button');var n=0,on=false;like.textContent='♡ Gosto';
+ like.onclick=function(){on=!on;n+=on?1:-1;like.textContent=(on?'♥':'♡')+' Gosto '+n;};
+ var com=document.createElement('button');com.textContent='💬 Comentar';
+ com.onclick=function(){var c=prompt('Escreve o comentário:');if(c){var p=document.createElement('p');p.className='muted';p.textContent='💬 '+c;article.appendChild(p);}};
+ var del=document.createElement('button');del.textContent='Apagar';
+ del.onclick=function(){if(confirm('Apagar esta publicação?'))article.remove();renderProfile();};
+ actions.append(like,com,del);article.appendChild(actions);
  document.getElementById('feed').prepend(article);
  document.getElementById('postText').value='';
  document.getElementById('postFile').value='';
- openPage('home');
-}(function(){
- const profile=document.getElementById('profile');
- if(!profile)return;
- const box=document.createElement('div');
- box.className='card';
- box.innerHTML=
- '<h3>Editar perfil</h3>'+
- '<p class="muted">Foto de perfil</p><input type="file" id="pfPhoto" accept="image/*" class="field">'+
- '<p class="muted">Foto de capa</p><input type="file" id="pfCover" accept="image/*" class="field">'+
- '<input id="pfName" class="field" placeholder="O teu nome">'+
- '<input id="pfCity" class="field" placeholder="Localização (ex: Matola, Maputo)">'+
- '<input id="pfHome" class="field" placeholder="Moradia (ex: Bairro da Liberdade)">'+
- '<input id="pfSchool" class="field" placeholder="Escola / Faculdade">'+
- '<input id="pfWork" class="field" placeholder="Trabalho">'+
- '<textarea id="pfBio" class="field" placeholder="Bio: fala de ti"></textarea>'+
- '<button class="primary" id="pfSave">Guardar perfil</button>'+
- '<div id="pfView" style="margin-top:14px"></div>';
- profile.appendChild(box);
- function show(){
-  const d=JSON.parse(localStorage.getItem('perfil')||'{}');
-  ['Name','City','Home','School','Work','Bio'].forEach(k=>{
-   const el=document.getElementById('pf'+k);
-   if(el&&d[k])el.value=d[k];
-  });
-  let h='';
-  if(d.Cover)h+='<img src="'+d.Cover+'" class="post-image">';
-  if(d.Photo)h+='<img src="'+d.Photo+'" style="width:96px;height:96px;border-radius:50%;object-fit:cover;margin-top:-40px;border:4px solid #fff">';
-  if(d.Name)h+='<h3>'+d.Name+'</h3>';
-  if(d.Bio)h+='<p>'+d.Bio+'</p>';
-  if(d.City)h+='<p class="muted">📍 '+d.City+'</p>';
-  if(d.Home)h+='<p class="muted">🏠 Mora em '+d.Home+'</p>';
-  if(d.School)h+='<p class="muted">🎓 '+d.School+'</p>';
-  if(d.Work)h+='<p class="muted">💼 '+d.Work+'</p>';
-  document.getElementById('pfView').innerHTML=h;
+ document.getElementById('fileName').textContent='';
+ renderProfile();
+}
+// publicação de exemplo
+document.getElementById('feed').innerHTML=
+ '<article class="card"><div class="post-head"><div class="avatar">JS</div><div><b>João Silva</b><br><small class="muted">Público</small></div></div>'+
+ '<p>TxiLink é a rede social para conectar, partilhar e ganhar!</p>'+
+ '<div style="background:linear-gradient(120deg,#0647c5,#1688ff);color:#fff;padding:55px 15px;text-align:center;margin:0 -16px"><h1 style="margin:0">TxiLink</h1><h3>Conecta, Partilha e Ganha</h3></div>'+
+ '<div class="post-actions"><button onclick="this.textContent=\'♥ Gostaste\'">♡ Gosto</button>'+
+ '<button onclick="var c=prompt(\'Comentário:\');if(c)alert(c)">💬 Comentar</button>'+
+ '<button onclick="alert(\'Partilha em breve.\')">↗ Partilhar</button></div></article>';
+// mensagens
+document.getElementById('chatList').innerHTML=people.slice(0,4).map(function(p){
+ return '<div class="chat-item" onclick="openChat(\''+p+'\')"><div class="avatar">'+p[0]+'</div><div><b>'+p+'</b><br><small class="muted">Toca para conversar</small></div></div>';
+}).join('');
+function openChat(name){
+ var box=document.getElementById('chatBox');
+ box.innerHTML='<h3>'+name+'</h3><div id="chatMsgs"></div><div class="row">'+
+ '<input id="chatInput" class="field" placeholder="Escreve uma mensagem" style="flex:3">'+
+ '<button class="primary" onclick="sendChat()">Enviar</button></div>';
+ box.scrollIntoView({behavior:'smooth'});
+}
+function sendChat(){
+ var inp=document.getElementById('chatInput');
+ if(!inp.value.trim())return;
+ document.getElementById('chatMsgs').innerHTML+='<p class="msg-me"><span>'+inp.value+'</span></p>';
+ inp.value='';
+}
+// carteira
+function getSaldo(){return parseFloat(localStorage.getItem('saldo')||'0');}
+function renderSaldo(){
+ document.getElementById('saldo').textContent=getSaldo().toFixed(2).replace('.',',')+' MT';
+ var movs=JSON.parse(localStorage.getItem('movimentos')||'[]');
+ document.getElementById('movimentos').innerHTML=movs.length?
+  movs.map(function(m){return '<p>'+m+'</p>';}).join(''):
+  '<p class="muted">Ainda não existem movimentos.</p>';
+}
+function mexerSaldo(sinal){
+ var v=parseFloat(document.getElementById('walletAmount').value);
+ if(!v||v<=0){alert('Escreve primeiro o valor em MT.');return;}
+ if(sinal<0&&v>getSaldo()){alert('Saldo insuficiente.');return;}
+ localStorage.setItem('saldo',getSaldo()+sinal*v);
+ var movs=JSON.parse(localStorage.getItem('movimentos')||'[]');
+ movs.unshift((sinal>0?'⬇ Depósito +':'⬆ Levantamento -')+v+' MT');
+ localStorage.setItem('movimentos',JSON.stringify(movs));
+ document.getElementById('walletAmount').value='';
+ renderSaldo();
+ alert(sinal>0?'Depósito registado.':'Levantamento registado.');
+}
+// perfil
+function followPerson(name,btn){
+ var s=seg();
+ if(s.includes(name)){s=s.filter(function(x){return x!==name;});btn.textContent='Seguir';}
+ else{s.push(name);btn.textContent='A seguir';}
+ localStorage.setItem('aSeguir',JSON.stringify(s));
+}
+function pfView(tab){
+ var view=document.getElementById('pfView');
+ document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab);});
+ if(tab==='fotos'||tab==='todos'){
+  var imgs=Array.from(document.querySelectorAll('#feed img.post-img'));
+  view.innerHTML='<div class="grid">'+(imgs.length?imgs.map(function(i){return '<img src="'+i.src+'">';}).join(''):'<p class="muted">Ainda sem fotos. Publica uma foto no feed.</p>')+'</div>';
  }
- function readFile(id,cb){
-  const f=document.getElementById(id).files[0];
-  if(!f){cb(null);return;}
-  const img=new Image();
-  img.onload=function(){
-   const c=document.createElement('canvas');
-   const max=800,scale=Math.min(1,max/Math.max(img.width,img.height));
-   c.width=img.width*scale;c.height=img.height*scale;
-   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-   cb(c.toDataURL('image/jpeg',0.82));
-  };
-  img.src=URL.createObjectURL(f);
+ if(tab==='reels'){
+  var vids=Array.from(document.querySelectorAll('#feed video'));
+  view.innerHTML=vids.length?vids.map(function(v){return '<video src="'+v.src+'" controls style="width:48%;border-radius:12px;margin:1%"></video>';}).join(''):'<p class="muted">Ainda sem vídeos.</p>';
  }
- document.getElementById('pfSave').onclick=function(){
-  const d=JSON.parse(localStorage.getItem('perfil')||'{}');
-  ['Name','City','Home','School','Work','Bio'].forEach(k=>{
-   d[k]=document.getElementById('pf'+k).value.trim();
-  });
-  readFile('pfPhoto',function(photo){
-   if(photo)d.Photo=photo;
-   readFile('pfCover',function(cover){
-    if(cover)d.Cover=cover;
-    localStorage.setItem('perfil',JSON.stringify(d));
-    show();
-    alert('Perfil guardado.');
-   });
-  });
- };
- show();
-})();(function(){
- const d=JSON.parse(localStorage.getItem('perfil')||'{}');
- const photo=d.Photo||'';
- const name=d.Name||'O meu perfil';
- // estilos
- const st=document.createElement('style');
- st.textContent=
- '.fb-nav{display:flex;justify-content:space-around;background:#fff;padding:8px 0;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:50}'+
- '.fb-nav button{background:none;border:none;font-size:24px;position:relative;cursor:pointer}'+
- '.fb-badge{position:absolute;top:-6px;right:-14px;background:red;color:#fff;border-radius:12px;font-size:11px;font-weight:bold;padding:1px 6px}'+
- '.fb-stories{display:flex;gap:10px;overflow-x:auto;padding:10px 2px}'+
- '.fb-story{min-width:104px;height:170px;border-radius:14px;background:#dfe6ee;position:relative;overflow:hidden;flex-shrink:0}'+
- '.fb-story img{width:100%;height:100%;object-fit:cover}'+
- '.fb-story span{position:absolute;bottom:8px;left:8px;color:#fff;font-weight:bold;font-size:13px;text-shadow:0 1px 3px #000}'+
- '.fb-plus{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);background:#1877f2;color:#fff;width:38px;height:38px;border-radius:50%;font-size:26px;line-height:36px;text-align:center;border:3px solid #fff}'+
- '.fb-think{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px;margin:8px 0}'+
- '.fb-think img{width:42px;height:42px;border-radius:50%;object-fit:cover}'+
- '.fb-think input{flex:1;border:none;background:#f0f2f5;border-radius:22px;padding:12px;font-size:15px}'+
- '.fb-blue{width:100%;background:#1877f2;color:#fff;border:none;border-radius:9px;padding:13px;font-size:16px;font-weight:bold;margin:6px 0}'+
- '.fb-grey{width:100%;background:#e4e6eb;color:#111;border:none;border-radius:9px;padding:13px;font-size:16px;font-weight:bold;margin:6px 0}'+
- '.fb-tabs{display:flex;border-top:6px solid #f0f2f5;margin-top:14px}'+
- '.fb-tabs button{flex:1;background:none;border:none;padding:13px;font-size:16px;color:#65676b}'+
- '.fb-tabs button.on{color:#1877f2;font-weight:bold;border-bottom:3px solid #1877f2}'+
- '.fb-friends{display:flex;gap:12px;overflow-x:auto}'+
- '.fb-friend{text-align:center;min-width:82px;font-size:13px}'+
- '.fb-friend .circ{width:78px;height:78px;border-radius:50%;background:#cfd8e3;display:flex;align-items:center;justify-content:center;font-size:30px;margin:auto;position:relative}'+
- '.fb-dot{position:absolute;bottom:2px;right:2px;width:16px;height:16px;background:#31a24c;border-radius:50%;border:2px solid #fff}';
- document.head.appendChild(st);
- // barra de ícones com números vermelhos
- const nav=document.createElement('div');nav.className='fb-nav';
- nav.innerHTML=
- '<button onclick="openPage(\'home\')">🏠<span class="fb-badge">15+</span></button>'+
- '<button onclick="openPage(\'profile\')">👥<span class="fb-badge">1</span></button>'+
- '<button onclick="openPage(\'chat\')">💬<span class="fb-badge" id="fbMsgBadge">2</span></button>'+
- '<button onclick="openPage(\'home\')">📺<span class="fb-badge">15+</span></button>'+
- '<button onclick="openPage(\'notifs\')">🔔<span class="fb-badge">3</span></button>'+
- '<button onclick="openPage(\'profile\')">👤<span class="fb-badge">15+</span></button>';
- const topbar=document.querySelector('.topbar');
- topbar.after(nav);
- nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-  const badge=b.querySelector('.fb-badge');if(badge)badge.style.display='none';
- }));
- // histórias + em que estás a pensar, no topo do feed
- const home=document.getElementById('home');
- const top=document.createElement('div');
- const people=['Branco José','Albertina Afonso','Maria Tembe','João Mário'];
- top.innerHTML=
- '<div class="fb-think">'+(photo?'<img src="'+photo+'">':'<div class="avatar">T</div>')+
- '<input placeholder="Em que estás a pensar?" onclick="document.getElementById(\'postText\').focus();window.scrollTo(0,400)">'+
- '<span style="text-align:center">🖼️<br><small>Foto</small></span></div>'+
- '<div class="fb-stories">'+
- '<div class="fb-story">'+(photo?'<img src="'+photo+'">':'')+'<div class="fb-plus">+</div><span style="color:#111;text-shadow:none;bottom:4px">Criar história</span></div>'+
- people.map((p,i)=>'<div class="fb-story"><span style="top:8px;bottom:auto;background:#1877f2;border-radius:6px;padding:2px 8px">'+(i+1)+'</span><span>'+p+'</span></div>').join('')+
- '</div>';
- home.insertBefore(top,home.firstChild);
- // perfil estilo Facebook
- const profile=document.getElementById('profile');
- const head=document.createElement('div');head.className='card';head.style.textAlign='center';
- head.innerHTML=
- (d.Cover?'<img src="'+d.Cover+'" style="width:100%;height:170px;object-fit:cover;border-radius:12px">':'<div style="height:120px;background:#dfe6ee;border-radius:12px"></div>')+
- '<div style="position:relative;width:150px;margin:-70px auto 0">'+
- (photo?'<img src="'+photo+'" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #fff">':'<div style="width:150px;height:150px;border-radius:50%;background:#cfd8e3;font-size:60px;line-height:150px;border:5px solid #fff">👤</div>')+
- '<span style="position:absolute;bottom:8px;right:4px;background:#e4e6eb;border-radius:50%;padding:8px">📷</span></div>'+
- '<h2 style="margin:6px 0">'+name+'</h2>'+
- '<p><b>1,3 mil</b> amigos · <b>'+document.querySelectorAll('#feed article').length+'</b> publicações</p>'+
- '<p class="muted">📍 '+(d.City||'Quelimane')+' · 💞 '+(d.Rel||'Solteiro')+'</p>'+
- '<button class="fb-blue">➕ Adicionar à história</button>'+
- '<button class="fb-grey" id="fbEditBtn">✏️ Editar perfil</button>'+
- '<div class="fb-tabs"><button class="on">Todos</button><button onclick="pfTab&&pfTab(\'photos\')">Fotos</button><button>Reels</button></div>'+
+ if(tab==='seguidores'){
+  view.innerHTML='<h3>Seguidores</h3>'+people.slice(0,3).map(function(p){return '<p>👤 '+p+'</p>';}).join('')+
+  '<h3>A seguir ('+seg().length+')</h3>'+(seg().length?seg().map(function(p){return '<p>👤 '+p+'</p>';}).join(''):'<p class="muted">Ainda não segues ninguém.</p>')+
+  '<h3>Descobrir pessoas</h3>'+people.map(function(p){
+   return '<p>👤 '+p+' <button class="secondary" onclick="followPerson(\''+p+'\',this)">'+(seg().includes(p)?'A seguir':'Seguir')+'</button></p>';
+  }).join('')+'<p class="muted">Exemplo, fica real com o Firebase.</p>';
+ }
+ if(tab==='eventos'){
+  var evs=JSON.parse(localStorage.getItem('eventos')||'[]');
+  view.innerHTML='<h3>📅 Eventos</h3><input id="evName" class="field" placeholder="Nome do evento">'+
+  '<input id="evDate" type="date" class="field"><input id="evPlace" class="field" placeholder="Local">'+
+  '<button class="primary" onclick="criarEvento()">Criar evento</button>'+
+  evs.map(function(e){return '<p>📅 <b>'+e.name+'</b> · '+e.date+' · '+e.place+'</p>';}).join('');
+ }
+ if(tab==='live'){
+  view.innerHTML='<h3>🔴 Live</h3><button class="primary" id="liveBtn" onclick="startLive()">Começar live</button>'+
+  '<video id="liveVideo" autoplay muted playsinline style="width:100%;border-radius:14px;margin-top:10px;display:none"></video>';
+ }
+}
+function criarEvento(){
+ var name=document.getElementById('evName').value.trim();
+ if(!name){alert('Escreve o nome do evento.');return;}
+ var evs=JSON.parse(localStorage.getItem('eventos')||'[]');
+ evs.push({name:name,date:document.getElementById('evDate').value,place:document.getElementById('evPlace').value.trim()});
+ localStorage.setItem('eventos',JSON.stringify(evs));pfView('eventos');
+}
+var liveStream=null;
+function startLive(){
+ var btn=document.getElementById('liveBtn');
+ if(liveStream){liveStream.getTracks().forEach(function(t){t.stop();});liveStream=null;pfView('live');return;}
+ navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(stream){
+  liveStream=stream;
+  var v=document.getElementById('liveVideo');
+  v.srcObject=stream;v.style.display='block';
+  btn.textContent='🔴 Em live, toca para parar';
+ }).catch(function(){alert('Permite a câmara para fazer live.');});
+}
+function renderProfile(){
+ var d=perfil();
+ var posts=document.querySelectorAll('#feed article').length;
+ document.getElementById('pfHead').innerHTML=
+ (d.Cover?'<img class="cover" src="'+d.Cover+'">':'<div class="cover"></div>')+
+ (d.Photo?'<img class="pf-photo" src="'+d.Photo+'">':'<div class="pf-photo" style="font-size:60px;line-height:150px">👤</div>')+
+ '<h2 style="margin:8px 0">'+(d.Name||'O meu perfil')+'</h2>'+
+ (d.Bio?'<p>'+d.Bio+'</p>':'')+
+ '<p style="cursor:pointer" onclick="pfView(\'seguidores\')"><b>3</b> seguidores · <b>'+seg().length+'</b> a seguir · <b>'+posts+'</b> publicações</p>'+
+ '<p class="muted">📍 '+(d.City||'Matola')+' · 💞 '+(d.Rel||'Solteiro')+'</p>'+
+ '<button class="primary" style="width:100%;margin:6px 0" onclick="addStory()">➕ Adicionar à história</button>'+
+ '<button class="secondary" style="width:100%;margin:6px 0" onclick="toggleEdit()">✏️ Editar perfil</button>'+
  '<div style="text-align:left"><h3>Dados pessoais</h3>'+
- '<p>📍 '+(d.City||'Quelimane')+'</p><p>🏠 '+(d.Home||'Maputo')+'</p>'+
- '<p>💞 '+(d.Rel||'Solteiro')+'</p>'+
+ '<p>📍 '+(d.City||'Matola')+'</p><p>🏠 '+(d.Home||'Maputo')+'</p><p>💞 '+(d.Rel||'Solteiro')+'</p>'+
  (d.School?'<p>🎓 '+d.School+'</p>':'')+(d.Work?'<p>💼 '+d.Work+'</p>':'')+'</div>'+
- '<div style="text-align:left"><h3>Amigos <a style="float:right;color:#1877f2;font-size:15px">Ver tudo</a></h3>'+
- '<div class="fb-friends">'+
- ['Alberto Benjamim','Euclides Thomas','Branco José Carvalho','Albertina Afonso'].map(p=>
- '<div class="fb-friend"><div class="circ">👤<span class="fb-dot"></span></div><b>'+p+'</b><br><span class="muted">1 amigo em comum</span></div>').join('')+
- '</div></div>'+
- '<div style="text-align:left"><h3>Publicações</h3>'+
- '<div class="fb-think">'+(photo?'<img src="'+photo+'">':'')+'<input placeholder="Publica uma atualização..." onclick="openPage(\'home\')"></div>'+
- '<div style="display:flex;justify-content:space-around"><span>🖼️ Foto</span><span>📍 Visita</span><span>📅 Evento da vida</span></div></div>';
- profile.insertBefore(head,profile.firstChild);
- // editar perfil esconde/mostra o formulário
- const form=document.getElementById('pfSave');
- if(form){
-  const formBox=form.closest('.card');
-  formBox.style.display='none';
-  document.getElementById('fbEditBtn').onclick=function(){
-   formBox.style.display=formBox.style.display==='none'?'block':'none';
-   formBox.scrollIntoView({behavior:'smooth'});
-  };
- }
-})();(function(){
- const st=document.createElement('style');
- st.textContent=
- '.topbar{display:flex;align-items:center;gap:6px}'+
- '.topbar input{flex:1;min-width:0;height:38px;border-radius:20px}'+
- '.fb-nav{padding:10px 14px;box-sizing:border-box}'+
- '.fb-nav button{font-size:22px;padding:0 4px}'+
- '.fb-badge{right:-12px}';
- document.head.appendChild(st);
- // carteira para baixo das histórias
- const wallet=Array.from(document.querySelectorAll('*')).find(e=>e.children.length===0&&e.textContent.includes('A minha carteira'));
- const stories=document.querySelector('.fb-stories');
- if(wallet&&stories){
-  const card=wallet.closest('.card')||wallet.parentElement.parentElement;
-  stories.parentElement.after(card);
- }
-})();(function(){
- const tabs=document.querySelector('.fb-tabs');
- if(!tabs)return;
- const view=document.createElement('div');
- view.id='fbTabView';view.style.textAlign='left';view.style.padding='12px 4px';
- tabs.after(view);
- const people=['Maria Tembe','João Mário','Ana Lúcia','Carlos Nhaca','Lúcia Fernando','Pedro Sitoe'];
- function seg(){return JSON.parse(localStorage.getItem('aSeguir')||'[]');}
- function render(tab){
-  tabs.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
-  if(tab==='todos'){
-   view.innerHTML='<p class="muted">As tuas publicações aparecem aqui.</p>'+photosHTML();
-  }
-  if(tab==='fotos')view.innerHTML='<h3>Fotos</h3>'+photosHTML();
-  if(tab==='reels'){
-   const vids=Array.from(document.querySelectorAll('#feed video'));
-   view.innerHTML='<h3>Reels</h3>'+(vids.length?vids.map(v=>'<video src="'+v.src+'" controls style="width:48%;border-radius:12px;margin:1%"></video>').join(''):'<p class="muted">Ainda sem vídeos. Publica um vídeo no feed e ele aparece aqui.</p>');
-  }
-  if(tab==='seguidores')view.innerHTML='<h3>Seguidores</h3>'+people.slice(0,3).map(p=>'<p>👤 '+p+'</p>').join('')+'<p class="muted">Exemplo, fica real com o Firebase.</p>';
-  if(tab==='aseguir'){const s=seg();view.innerHTML='<h3>A seguir</h3>'+(s.length?s.map(p=>'<p>👤 '+p+'</p>').join(''):'<p class="muted">Ainda não segues ninguém.</p>');}
-  if(tab==='descobrir'){
-   const s=seg();
-   view.innerHTML='<h3>Descobrir pessoas</h3>'+people.map(p=>'<p>👤 '+p+' <button class="secondary" onclick="followPerson(\''+p+'\',this);setTimeout(()=>document.querySelector(\'[data-tab=descobrir]\').click(),50)">'+(s.includes(p)?'A seguir':'Seguir')+'</button></p>').join('');
-  }
-  if(tab==='eventos'){
-   const evs=JSON.parse(localStorage.getItem('eventos')||'[]');
-   view.innerHTML='<h3>📅 Eventos</h3>'+
-   '<input id="ev2Name" class="field" placeholder="Nome do evento">'+
-   '<input id="ev2Date" type="date" class="field">'+
-   '<input id="ev2Place" class="field" placeholder="Local">'+
-   '<button class="primary" id="ev2Create">Criar evento</button>'+
-   evs.map(e=>'<p>📅 <b>'+e.name+'</b> · '+e.date+' · '+e.place+'</p>').join('');
-   document.getElementById('ev2Create').onclick=function(){
-    const name=document.getElementById('ev2Name').value.trim();
-    if(!name){alert('Escreve o nome do evento.');return;}
-    const list=JSON.parse(localStorage.getItem('eventos')||'[]');
-    list.push({name:name,date:document.getElementById('ev2Date').value,place:document.getElementById('ev2Place').value.trim()});
-    localStorage.setItem('eventos',JSON.stringify(list));render('eventos');
-   };
-  }
-  if(tab==='live'){
-   view.innerHTML='<h3>🔴 Live</h3><button class="primary" id="live2Btn">Começar live</button>'+
-   '<video id="live2Video" autoplay muted playsinline style="width:100%;border-radius:14px;margin-top:10px;display:none"></video>';
-   document.getElementById('live2Btn').onclick=async function(){
-    try{
-     const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
-     const v=document.getElementById('live2Video');
-     v.srcObject=stream;v.style.display='block';
-     this.textContent='🔴 Em live, toca para parar';
-     this.onclick=function(){stream.getTracks().forEach(t=>t.stop());render('live');};
-    }catch(e){alert('Permite a câmara para fazer live.');}
-   };
-  }
-  view.scrollIntoView({behavior:'smooth',block:'nearest'});
- }
- function photosHTML(){
-  const imgs=Array.from(document.querySelectorAll('#feed .post-image'));
-  return imgs.length?imgs.map(i=>'<img src="'+i.src+'" style="width:31%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin:1%">').join(''):'<p class="muted">Ainda sem fotos. Publica uma foto no feed.</p>';
- }
- // liga as abas Todos / Fotos / Reels
- const btns=tabs.querySelectorAll('button');
- btns[0].onclick=function(){this.classList.add('on');render('todos');};
- btns[1].onclick=function(){this.classList.add('on');render('fotos');};
- btns[2].onclick=function(){this.classList.add('on');render('reels');};
- // fila nova de botões que abrem mesmo
- const row=document.createElement('div');
- row.style.cssText='display:flex;gap:6px;overflow-x:auto;padding:10px 0';
- row.innerHTML=['seguidores:Seguidores','aseguir:A seguir','descobrir:Descobrir pessoas','eventos:📅 Eventos','live:🔴 Live']
- .map(x=>{const p=x.split(':');return '<button class="secondary" data-tab="'+p[0]+'" style="white-space:nowrap">'+p[1]+'</button>';}).join('');
- view.before(row);
- row.querySelectorAll('button').forEach(b=>b.onclick=function(){render(b.dataset.tab);});
- render('todos');
-})();(function(){
- const view=document.getElementById('fbTabView');
- const people=['Maria Tembe','João Mário','Ana Lúcia','Carlos Nhaca','Lúcia Fernando','Pedro Sitoe'];
- function seg(){return JSON.parse(localStorage.getItem('aSeguir')||'[]');}
- function show(html){if(view){view.innerHTML=html;view.scrollIntoView({behavior:'smooth'});}}
- // 1) Adicionar à história: escolhe foto e mete nas histórias
- const storyBtn=document.querySelector('.fb-blue');
- if(storyBtn){
-  storyBtn.onclick=function(){
-   const input=document.createElement('input');
-   input.type='file';input.accept='image/*,video/*';
-   input.onchange=function(){
-    const f=input.files[0];if(!f)return;
-    const url=URL.createObjectURL(f);
-    const stories=document.querySelector('.fb-stories');
-    if(stories){
-     const div=document.createElement('div');div.className='fb-story';
-     div.innerHTML=(f.type.startsWith('video')?'<video src="'+url+'" style="width:100%;height:100%;object-fit:cover" muted loop autoplay></video>':'<img src="'+url+'">')+'<span>A tua história</span>';
-     stories.insertBefore(div,stories.children[1]);
-    }
-    openPage('home');window.scrollTo(0,0);
-    alert('História adicionada. Está no topo do feed.');
-   };
-   input.click();
-  };
- }
- // 2) Ver tudo dos amigos abre a lista
- document.querySelectorAll('#profile a').forEach(function(a){
-  if(a.textContent.trim()==='Ver tudo'){
-   a.style.cursor='pointer';
-   a.onclick=function(){
-    show('<h3>Amigos</h3>'+people.map(p=>'<p>👤 <b>'+p+'</b> <button class="secondary" onclick="followPerson(\''+p+'\',this)">'+(seg().includes(p)?'A seguir':'Seguir')+'</button></p>').join(''));
-   };
-  }
+ '<div class="tabs">'+
+ '<button data-tab="todos" class="on" onclick="pfView(\'todos\')">Todos</button>'+
+ '<button data-tab="fotos" onclick="pfView(\'fotos\')">Fotos</button>'+
+ '<button data-tab="reels" onclick="pfView(\'reels\')">Reels</button>'+
+ '<button data-tab="seguidores" onclick="pfView(\'seguidores\')">Seguidores</button>'+
+ '<button data-tab="eventos" onclick="pfView(\'eventos\')">📅 Eventos</button>'+
+ '<button data-tab="live" onclick="pfView(\'live\')">🔴 Live</button></div>'+
+ '<div id="pfView" style="text-align:left;padding:12px 0"></div>';
+ ['Name','City','Home','Rel','School','Work','Bio'].forEach(function(k){
+  var el=document.getElementById('pf'+k);if(el&&d[k])el.value=d[k];
  });
- // 3) tocar em "amigos" abre seguidores, tocar em "publicações" abre fotos
- document.querySelectorAll('#profile p').forEach(function(p){
-  if(p.textContent.includes('amigos')&&p.textContent.includes('publicações')){
-   p.style.cursor='pointer';
-   p.title='Toca para ver seguidores';
-   p.onclick=function(){
-    show('<h3>Seguidores</h3>'+people.slice(0,3).map(x=>'<p>👤 '+x+'</p>').join('')+
-    '<h3>A seguir ('+seg().length+')</h3>'+(seg().length?seg().map(x=>'<p>👤 '+x+'</p>').join(''):'<p class="muted">Ainda não segues ninguém.</p>'));
-   };
-  }
- });
- // 4) esconde a conta antiga em baixo de vez
- document.querySelectorAll('#profile *').forEach(function(el){
-  if(el.children.length===0&&el.textContent.trim()==='O meu perfil'){
-   let box=el;
-   for(let i=0;i<3&&box.parentElement&&box.parentElement.id!=='profile';i++)box=box.parentElement;
-   box.style.display='none';
-  }
- });
-})();(function(){
- const view=document.getElementById('fbTabView');
- const people=['Maria Tembe','João Mário','Ana Lúcia','Carlos Nhaca','Lúcia Fernando','Pedro Sitoe'];
- function seg(){return JSON.parse(localStorage.getItem('aSeguir')||'[]');}
- function show(html){if(view){view.innerHTML=html;view.scrollIntoView({behavior:'smooth'});}}
- // 1) Adicionar à história: escolhe foto e mete nas histórias
- const storyBtn=document.querySelector('.fb-blue');
- if(storyBtn){
-  storyBtn.onclick=function(){
-   const input=document.createElement('input');
-   input.type='file';input.accept='image/*,video/*';
-   input.onchange=function(){
-    const f=input.files[0];if(!f)return;
-    const url=URL.createObjectURL(f);
-    const stories=document.querySelector('.fb-stories');
-    if(stories){
-     const div=document.createElement('div');div.className='fb-story';
-     div.innerHTML=(f.type.startsWith('video')?'<video src="'+url+'" style="width:100%;height:100%;object-fit:cover" muted loop autoplay></video>':'<img src="'+url+'">')+'<span>A tua história</span>';
-     stories.insertBefore(div,stories.children[1]);
-    }
-    openPage('home');window.scrollTo(0,0);
-    alert('História adicionada. Está no topo do feed.');
-   };
-   input.click();
-  };
- }
- // 2) Ver tudo dos amigos abre a lista
- document.querySelectorAll('#profile a').forEach(function(a){
-  if(a.textContent.trim()==='Ver tudo'){
-   a.style.cursor='pointer';
-   a.onclick=function(){
-    show('<h3>Amigos</h3>'+people.map(p=>'<p>👤 <b>'+p+'</b> <button class="secondary" onclick="followPerson(\''+p+'\',this)">'+(seg().includes(p)?'A seguir':'Seguir')+'</button></p>').join(''));
-   };
-  }
- });
- // 3) tocar em "amigos" abre seguidores, tocar em "publicações" abre fotos
- document.querySelectorAll('#profile p').forEach(function(p){
-  if(p.textContent.includes('amigos')&&p.textContent.includes('publicações')){
-   p.style.cursor='pointer';
-   p.title='Toca para ver seguidores';
-   p.onclick=function(){
-    show('<h3>Seguidores</h3>'+people.slice(0,3).map(x=>'<p>👤 '+x+'</p>').join('')+
-    '<h3>A seguir ('+seg().length+')</h3>'+(seg().length?seg().map(x=>'<p>👤 '+x+'</p>').join(''):'<p class="muted">Ainda não segues ninguém.</p>'));
-   };
-  }
- });
- // 4) esconde a conta antiga em baixo de vez
- document.querySelectorAll('#profile *').forEach(function(el){
-  if(el.children.length===0&&el.textContent.trim()==='O meu perfil'){
-   let box=el;
-   for(let i=0;i<3&&box.parentElement&&box.parentElement.id!=='profile';i++)box=box.parentElement;
-   box.style.display='none';
-  }
- });
-})();(function(){
- // esconde a barra antiga
- document.querySelectorAll('.nav,.bottom-nav,.tabbar').forEach(n=>n.style.display='none');
- // menu do público
- const menu=document.createElement('div');
- menu.id='publicMenu';
- menu.style.cssText='display:none;position:fixed;inset:0;background:#f0f2f5;z-index:900;padding:70px 16px 90px;overflow:auto';
- menu.innerHTML='<h2>Menu</h2>'+
- '<div class="card"><p>⚙️ <b>Definições</b></p><p class="muted">Nome, foto, cidade e estado civil no teu perfil.</p><button class="secondary" id="menuProfile">Abrir perfil</button></div>'+
- '<div class="card"><p>❓ <b>Ajuda</b></p><p class="muted">Problemas com a conta ou com a carteira, fala connosco.</p></div>'+
- '<div class="card"><p>🚪 <b>Sair</b></p><button class="secondary" id="menuLogout">Sair da conta</button></div>';
- document.body.appendChild(menu);
- document.getElementById('menuProfile').onclick=function(){menu.style.display='none';openPage('profile');};
- document.getElementById('menuLogout').onclick=function(){
-  if(confirm('Queres sair da conta?')){localStorage.removeItem('currentUser');location.reload();}
+ var av=d.Photo?'<img src="'+d.Photo+'">':'T';
+ document.getElementById('topAvatar').innerHTML=av;
+ document.getElementById('thinkAvatar').innerHTML=av;
+ pfView('todos');
+}
+function toggleEdit(){
+ var box=document.getElementById('pfEdit');
+ box.style.display=box.style.display==='none'?'block':'none';
+ if(box.style.display==='block')box.scrollIntoView({behavior:'smooth'});
+}
+function readPhoto(id,cb){
+ var f=document.getElementById(id).files[0];
+ if(!f){cb(null);return;}
+ var img=new Image();
+ img.onload=function(){
+  var c=document.createElement('canvas');
+  var scale=Math.min(1,800/Math.max(img.width,img.height));
+  c.width=img.width*scale;c.height=img.height*scale;
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  cb(c.toDataURL('image/jpeg',0.82));
  };
- // barra nova do público
- const bar=document.createElement('div');
- bar.style.cssText='position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:flex;z-index:1000;padding-bottom:env(safe-area-inset-bottom)';
- const items=[
-  ['home','🏠','Início'],
-  ['messages','💬','Mensagens'],
-  ['wallet','👛','Carteira'],
-  ['profile','👤','Perfil'],
-  ['menu','☰','Menu']
- ];
- bar.innerHTML=items.map(i=>'<button data-page="'+i[0]+'" style="flex:1;background:none;border:0;padding:8px 0 6px;font-size:11px;color:#65676b"><div style="font-size:22px">'+i[1]+'</div>'+i[2]+'</button>').join('');
- document.body.appendChild(bar);
- document.body.style.paddingBottom='76px';
- function mark(page){
-  bar.querySelectorAll('button').forEach(b=>b.style.color=b.dataset.page===page?'#1877f2':'#65676b');
- }
- bar.querySelectorAll('button').forEach(function(b){
-  b.onclick=function(){
-   const page=b.dataset.page;mark(page);
-   if(page==='menu'){menu.style.display='block';return;}
-   menu.style.display='none';
-   if(document.getElementById(page)){openPage(page);window.scrollTo(0,0);}
-   else alert('Esta página ainda não existe: '+page);
-  };
+ img.src=URL.createObjectURL(f);
+}
+function saveProfile(){
+ var d=perfil();
+ ['Name','City','Home','Rel','School','Work','Bio'].forEach(function(k){
+  d[k]=document.getElementById('pf'+k).value.trim();
  });
- mark('home');
-})();(function(){
- const st=document.createElement('style');
- st.textContent=
- '.post-image,video.post-video{width:calc(100% + 32px)!important;max-width:none!important;margin-left:-16px!important;margin-right:-16px!important;border-radius:0!important;display:block}'+
- '.fb-cover img{width:100%!important}';
- document.head.appendChild(st);
-})();(function(){
- const st=document.createElement('style');
- st.textContent=
- '*{box-sizing:border-box}body{overflow-x:hidden!important}'+
- '.topbar{display:flex!important;align-items:center;gap:8px}'+
- '.topbar input{flex:0 0 40px!important;width:40px!important;height:40px!important;border-radius:50%!important;padding:0!important;text-align:center}'+
- '.topbar .avatar,.topbar img{flex:0 0 40px!important;width:40px!important;height:40px!important;border-radius:50%!important;object-fit:cover}'+
- '.card>img,.post>img{width:calc(100% + 32px)!important;max-width:none!important;margin-left:-16px!important;margin-right:-16px!important;border-radius:0!important}';
- document.head.appendChild(st);
- // ícones sérios na barra de baixo
- const icons={
-  home:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>',
-  messages:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>',
-  wallet:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>',
-  profile:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
-  menu:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
- };
- const labels={home:'Início',messages:'Mensagens',wallet:'Carteira',profile:'Perfil',menu:'Menu'};
- document.querySelectorAll('button[data-page]').forEach(function(b){
-  b.style.minWidth='0';b.style.overflow='hidden';
-  b.innerHTML='<div>'+icons[b.dataset.page]+'</div>'+labels[b.dataset.page];
- });
- // página de mensagens a sério
- const msg=document.createElement('div');
- msg.id='messagesPage';
- msg.style.cssText='display:none;position:fixed;inset:0;background:#fff;z-index:900;padding:70px 16px 90px;overflow:auto';
- const people=['Maria Tembe','João Mário','Ana Lúcia','Carlos Nhaca'];
- msg.innerHTML='<h2>Mensagens</h2>'+people.map(p=>
-  '<div class="card" style="display:flex;gap:12px;align-items:center;cursor:pointer" data-chat="'+p+'">'+
-  '<div style="width:48px;height:48px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:0 0 48px">'+p[0]+'</div>'+
-  '<div><b>'+p+'</b><p class="muted" style="margin:2px 0">Toca para conversar</p></div></div>').join('')+
-  '<div id="chatBox"></div>';
- document.body.appendChild(msg);
- msg.querySelectorAll('[data-chat]').forEach(function(c){
-  c.onclick=function(){
-   const name=c.dataset.chat;
-   const box=document.getElementById('chatBox');
-   box.innerHTML='<h3>'+name+'</h3><div id="chatMsgs"></div>'+
-   '<div style="display:flex;gap:8px"><input id="chatInput" class="field" placeholder="Escreve uma mensagem" style="flex:1">'+
-   '<button class="primary" id="chatSend">Enviar</button></div>';
-   document.getElementById('chatSend').onclick=function(){
-    const inp=document.getElementById('chatInput');
-    if(!inp.value.trim())return;
-    document.getElementById('chatMsgs').innerHTML+='<p style="text-align:right"><span style="background:#1877f2;color:#fff;padding:8px 12px;border-radius:16px;display:inline-block">'+inp.value+'</span></p>';
-    inp.value='';
-   };
-   box.scrollIntoView({behavior:'smooth'});
-  };
- });
- const msgBtn=document.querySelector('button[data-page="messages"]');
- if(msgBtn)msgBtn.onclick=function(){
-  document.querySelectorAll('button[data-page]').forEach(b=>b.style.color='#65676b');
-  this.style.color='#1877f2';msg.style.display='block';
- };
- document.querySelectorAll('button[data-page]:not([data-page="messages"])').forEach(function(b){
-  b.addEventListener('click',function(){msg.style.display='none';});
- });
-})();(function(){
- const st=document.createElement('style');
- st.textContent=
- // 1) pesquisa pequena e fixa, não cresce ao tocar
- '.topbar input,.topbar input:focus{flex:0 0 40px!important;width:40px!important;max-width:40px!important;height:40px!important}'+
- // 2) ícones do topo com espaço, sem sufocar
- '.topbar{gap:6px!important;padding-right:8px!important}'+
- '.topbar button{flex:0 0 34px!important;width:34px!important;height:34px!important;padding:0!important;font-size:16px!important}'+
- '.topbar .logo,.topbar h1,.topbar b{flex:1!important;min-width:0!important;white-space:nowrap;overflow:hidden}'+
- // 3) caixa de pensar mais curta, Foto dentro do ecrã
- 'input[placeholder*="pensar"]{flex:1!important;min-width:0!important;width:auto!important}';
- document.head.appendChild(st);
- // botão Foto nunca sai do ecrã
- document.querySelectorAll('button').forEach(function(b){
-  if(b.textContent.trim()==='Foto'||b.textContent.includes('Foto')){
-   b.style.flex='0 0 auto';b.style.whiteSpace='nowrap';
-   if(b.parentElement){b.parentElement.style.display='flex';b.parentElement.style.gap='8px';b.parentElement.style.alignItems='center';}
-  }
- });
- // 4) carteira: campo para escrever o valor
- let depBtn=null,levBtn=null;
- document.querySelectorAll('button').forEach(function(b){
-  if(b.textContent.trim()==='Depositar')depBtn=b;
-  if(b.textContent.trim()==='Levantar')levBtn=b;
- });
- if(depBtn&&!document.getElementById('walletAmount')){
-  const amount=document.createElement('input');
-  amount.id='walletAmount';amount.type='number';amount.min='1';
-  amount.placeholder='Valor em MT, ex: 100';
-  amount.className='field';
-  amount.style.cssText='width:100%;font-size:18px;text-align:center;margin:10px 0';
-  depBtn.parentElement.before(amount);
-  function saldoEl(){
-   let el=null;
-   document.querySelectorAll('#wallet *').forEach(function(e){
-    if(e.children.length===0&&/MT/.test(e.textContent)&&/\d/.test(e.textContent))el=e;
-   });
-   return el;
-  }
-  function getSaldo(){return parseFloat(localStorage.getItem('saldo')||'0');}
-  function setSaldo(v){
-   localStorage.setItem('saldo',v);
-   const el=saldoEl();if(el)el.textContent=v.toFixed(2).replace('.',',')+' MT';
-  }
-  setSaldo(getSaldo());
-  depBtn.onclick=function(){
-   const v=parseFloat(amount.value);
-   if(!v||v<=0){alert('Escreve primeiro o valor em MT.');amount.focus();return;}
-   setSaldo(getSaldo()+v);amount.value='';
-   alert('Depósito de '+v+' MT registado.');
-  };
-  if(levBtn)levBtn.onclick=function(){
-   const v=parseFloat(amount.value);
-   if(!v||v<=0){alert('Escreve primeiro o valor em MT.');amount.focus();return;}
-   if(v>getSaldo()){alert('Saldo insuficiente.');return;}
-   setSaldo(getSaldo()-v);amount.value='';
-   alert('Levantamento de '+v+' MT registado.');
-  };
- }
-})();</script><script>
-(function(){
- var search=document.querySelector('input[placeholder*="Pesq"]');
- if(search&&!document.getElementById('searchIconBtn')){
-  search.style.display='none';
-  var btn=document.createElement('button');
-  btn.id='searchIconBtn';
-  btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
-  btn.style.cssText='background:none;border:0;padding:6px;flex:0 0 auto;cursor:pointer';
-  search.after(btn);
-  btn.onclick=function(){
-   var q=prompt('Pesquisar no TxiLink:');
-   if(q)alert('A pesquisar por: '+q);
-  };
- }
- document.addEventListener('click',function(e){
-  if(e.target.textContent.trim()==='T'&&e.target.getBoundingClientRect().top<180){
-   openPage('profile');window.scrollTo(0,0);
-  }
- },true);
- var amount=document.getElementById('walletAmount');
- if(amount){
-  document.querySelectorAll('#wallet *').forEach(function(el){
-   if(el.children.length===0&&el.textContent.includes('Ainda sem histórico'))el.before(amount);
+ readPhoto('pfPhoto',function(photo){
+  if(photo)d.Photo=photo;
+  readPhoto('pfCover',function(cover){
+   if(cover)d.Cover=cover;
+   localStorage.setItem('perfil',JSON.stringify(d));
+   renderProfile();renderStories();
+   document.getElementById('pfEdit').style.display='none';
+   alert('Perfil guardado.');
   });
- }
-})();
-<script>
-(function(){
- // esconde a caixa branca inteira da pesquisa
- var box=document.querySelector('.search');
- if(box&&!document.getElementById('searchIconBtn')){
-  box.style.display='none';
-  var btn=document.createElement('button');
-  btn.id='searchIconBtn';
-  btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
-  btn.style.cssText='background:none;border:0;padding:6px;margin-left:auto;flex:0 0 auto;cursor:pointer';
-  box.after(btn);
-  btn.onclick=function(){
-   var q=prompt('Pesquisar no TxiLink:');
-   if(q)alert('A pesquisar por: '+q);
-  };
- }
- // ícones do topo sem sufocar
- document.querySelectorAll('.top-action').forEach(function(b){
-  b.style.flex='0 0 38px';b.style.width='38px';b.style.height='38px';
  });
- // o T do topo abre o perfil
- var t=document.querySelector('.topbar .avatar');
- if(t){t.style.cursor='pointer';t.onclick=function(){openPage('profile');};}
- // campo do dinheiro desce para os movimentos
- var amount=document.getElementById('walletAmount');
- if(amount){
-  document.querySelectorAll('#wallet *').forEach(function(el){
-   if(el.children.length===0&&el.textContent.includes('Ainda não existem movimentos')){
-    el.before(amount);
-   }
-  });
- }
- // botão Seguir a funcionar
- window.followPerson=function(name,btn){
-  var s=JSON.parse(localStorage.getItem('aSeguir')||'[]');
-  if(s.includes(name)){s=s.filter(x=>x!==name);btn.textContent='Seguir';}
-  else{s.push(name);btn.textContent='A seguir';}
-  localStorage.setItem('aSeguir',JSON.stringify(s));
- };
-})();
-</script></script>
+}
+renderStories();renderSaldo();renderProfile();openPage('home');
+</script>
 </body>
 </html>
