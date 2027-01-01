@@ -92,6 +92,14 @@ input,textarea,select{font:inherit}
    <button class="primary" onclick="mexerSaldo(1)">Depositar</button>
    <button class="secondary" onclick="mexerSaldo(-1)">Levantar</button>
   </div>
+  <div id="depositoBox" style="display:none">
+<p class="muted">Valor do depósito (MT)</p>
+<input id="depValor" class="field" type="number" placeholder="Ex: 10">
+<div class="row">
+<button class="primary" onclick="confirmarDeposito()">Confirmar</button>
+<button class="secondary" onclick="document.getElementById('depositoBox').style.display='none'">Cancelar</button>
+</div>
+</div>
  </div>
 </section>
 
