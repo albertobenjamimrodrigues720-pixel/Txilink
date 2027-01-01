@@ -161,7 +161,20 @@ input,textarea,select{font:inherit}
   <p class="muted">Só tu vês isto. O teu perfil não aparece para ninguém.</p>
   <div id="adminStats"></div>
   <h3>🚩 Denúncias recebidas</h3>
-  <div id="adminDenuncias"></div>
+  <div id="adminDenuncias"></div><div id="depositoBox" style="display:none;margin-top:15px">
+  <p><b>💰 COMO DEPOSITAR</b></p>
+  <p>Caro membro, os depósitos acontecem por fora da TxiLink:</p>
+  <p>📱 <b>e-Mola:</b> digita <b>*898#</b> e transfere para <b>874202300</b><br>Nome: <b>Alberto Benjamim Rodrigues</b></p>
+  <p>📱 <b>M-Pesa:</b> digita <b>*150#</b> e transfere para <b>856606840</b><br>Nome: <b>Alberto Benjamim Rodrigues</b></p>
+  <p>Depois faz screenshot da mensagem de confirmação, escreve o valor lá em cima, envia a imagem aqui e aguarda aprovação.</p>
+  <p>⚠️ Depósito mínimo: <b>10 MT</b>. Screenshot falso dá bloqueio da conta.</p>
+  <input id="depositoNumero" type="tel" placeholder="Teu número que enviou">
+  <p>📷 Screenshot da confirmação:</p>
+  <input id="depositoFoto" type="file" accept="image/*">
+  <br><br>
+  <button onclick="enviarDeposito()">Enviar pedido</button>
+  <p id="depositoMsg"></p>
+</div>
   <button class="secondary" onclick="if(confirm('Apagar denúncias lidas?')){localStorage.removeItem('denuncias');renderAdmin();}">Limpar denúncias</button>
  </div>
 </section><section id="auth" style="position:fixed;inset:0;background:#0755d9;z-index:200;display:none;overflow:auto;padding:40px 18px">
