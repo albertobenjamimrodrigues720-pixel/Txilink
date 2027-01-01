@@ -117,7 +117,8 @@ input,textarea,select{font:inherit}
   <p>⚙️ <b>Definições</b></p><button class="secondary" onclick="openPage('settings')">Abrir definições</button>
   <p>👤 <b>Perfil</b></p><button class="secondary" onclick="openPage('profile')">Abrir perfil</button>
   <p>❓ <b>Ajuda</b></p><p class="muted">Respeita os outros. Conteúdo ilegal, ameaças e abusos são proibidos.</p>
-  <p>🚪 <b>Sair</b></p><button class="secondary" onclick="if(confirm('Queres sair?'))location.reload()">Sair da conta</button>
+  <p id="donoMenu" style="display:none">👑 <b>Painel do Dono</b></p><button class="secondary" id="donoBtn" style="display:none" onclick="openPage('admin');renderAdmin()">Abrir painel</button>
+  <p>🚪 <b>Sair</b></p><button class="secondary" onclick="if(confirm('Queres sair?')){localStorage.removeItem('sessao');location.reload();}">Sair da conta</button>
   <p class="muted" style="margin-top:18px">TxiLink · criado por Alberto Benjamim Rodrigues</p>
  </div>
 </section>
