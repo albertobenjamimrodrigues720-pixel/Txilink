@@ -393,7 +393,52 @@ function saveProfile(){
   });
  });
 }
+var authMode='register';
+function conta(){return JSON.parse(localStorage.getItem('conta')||'null');}
+function authToggle(){
+ authMode=authMode==='register'?'login':'register';
+ document.getElementById('authTitle').textContent=authMode==='register'?'Cria a tua conta':'Entra na tua conta';
+ document.getElementById('authBtn').textContent=authMode==='register'?'Registar':'Entrar';
+ document.getElementById('authPin2').style.display=authMode==='register'?'block':'none';
+ document.getElementById('authSwitch').textContent=authMode==='register'?'Já tenho conta, entrar':'Ainda não tenho conta, registar';
+}
+function authSubmit(){
+ var phone=document.getElementById('authPhone').value.replace(/\s/g,'');
+ var pin=document.getElementById('authPin').value;
+ var pin2=document.getElementById('authPin2').value;
+ if(phone.length<9){alert('Escreve o número de celular completo.');return;}
+ if(!/^\d{4,6}$/.test(pin)){alert('O PIN deve ter 4 a 6 números.');return;}
+ if(authMode==='register'){
+  if(pin!==pin2){alert('Os PINs não são iguais. Confirma outra vez.');return;}
+  if(conta()&&conta().phone===phone){alert('Este número já tem conta. Toca em entrar.');return;}
+  localStorage.setItem('conta',JSON.stringify({phone:phone,pin:pin}));
+  localStorage.setItem('sessao',phone);
+  alert('Conta criada. Bem-vindo à TxiLink!');
+ }else{
+  var c=conta();
+  if(!c||c.phone!==phone||c.pin!==pin){alert('Número ou PIN errado.');return;}
+  localStorage.setItem('sessao',phone);
+ }
+ document.getElementById('auth').style.display='none';
+}
+function authRecover(){
+ var phone=prompt('Escreve o teu número de celular:');
+ if(!phone)return;
+ phone=phone.replace(/\s/g,'');
+ var c=conta();
+ if(!c||c.phone!==phone){alert('Não encontramos conta com esse número neste telemóvel.');return;}
+ var novo=prompt('Escreve o novo PIN (4 a 6 números):');
+ if(!/^\d{4,6}$/.test(novo||'')){alert('PIN inválido.');return;}
+ var conf=prompt('Confirma o novo PIN:');
+ if(novo!==conf){alert('Os PINs não são iguais.');return;}
+ c.pin=novo;localStorage.setItem('conta',JSON.stringify(c));
+ alert('PIN trocado. Agora entra com o novo PIN.');
+}
 renderStories();renderSaldo();renderProfile();openPage('home');
+if(!localStorage.getItem('sessao')){
+ document.getElementById('auth').style.display='block';
+ if(conta())authToggle();
+}
 </script>
 </body>
 </html>
