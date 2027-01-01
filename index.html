@@ -506,6 +506,35 @@ if(!localStorage.getItem('sessao')){
  document.getElementById('auth').style.display='block';
  if(conta())authToggle();
 }
+</script><script>
+// ===== DONO =====
+const DONO={user:'admin',pass:'1234',nome:'Dono'};
+function isDono(){return localStorage.getItem('sessao')===DONO.user;}
+function authSubmit2(){
+ const u=document.getElementById('authUser').value.trim().toLowerCase();
+ const p=document.getElementById('authPass').value;
+ if(u===DONO.user && p===DONO.pass){localStorage.setItem('sessao',DONO.user);location.reload();return;}
+ authSubmit();
+}
+function reportUser(){
+ if(!window.currentUser)return;
+ let d=JSON.parse(localStorage.getItem('denuncias')||'[]');
+ d.push({de:localStorage.getItem('sessao'),contra:currentUser.nome||currentUser.id,motivo:prompt('Motivo da denúncia:')||'Sem motivo',data:new Date().toLocaleString()});
+ localStorage.setItem('denuncias',JSON.stringify(d));alert('Denúncia enviada ao dono. Obrigado.');
+}
+function renderAdmin(){
+ let users=JSON.parse(localStorage.getItem('users')||'[]');
+ let d=JSON.parse(localStorage.getItem('denuncias')||'[]');
+ document.getElementById('adminStats').innerHTML='<p>👥 Contas neste telemóvel: <b>'+users.length+'</b></p><p>🚩 Denúncias: <b>'+d.length+'</b></p>';
+ document.getElementById('adminDenuncias').innerHTML=d.length?d.map(x=>'<p><b>'+x.de+'</b> denunciou <b>'+x.contra+'</b><br>'+x.motivo+'<br><small>'+x.data+'</small></p>').join('<hr>'):'<p class="muted">Nenhuma denúncia ainda.</p>';
+}
+window.addEventListener('load',()=>{
+ if(isDono()){
+  document.getElementById('donoMenu').style.display='block';
+  document.getElementById('donoBtn').style.display='block';
+  let db=document.getElementById('denunciarBtn'); if(db)db.style.display='none';
+ }
+});
 </script>
 </body>
 </html>
