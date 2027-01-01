@@ -123,14 +123,36 @@ input,textarea,select{font:inherit}
 </section>
 
 <section id="settings" class="page">
- <div class="card"><h2>Definições</h2>
+ <div class="card"><h2>⚙️ Definições</h2>
+  <h3>🌍 Idioma</h3>
+  <select id="setLang" class="field" onchange="setIdioma(this.value)">
+   <option value="pt">Português</option>
+   <option value="en">English</option>
+   <option value="fr">Français</option>
+   <option value="es">Español</option>
+  </select>
+  <h3>📍 Localização</h3>
+  <p class="muted">Só país e província. Nunca bairro, rua ou distrito.</p>
+  <input id="setPais" class="field" placeholder="País (ex: Moçambique)">
+  <input id="setProv" class="field" placeholder="Província (ex: Maputo)">
+  <label style="display:block;padding:10px 0"><input type="checkbox" id="setLocOn"> Mostrar a minha localização</label>
+  <button class="primary" style="width:100%" onclick="saveLoc()">Guardar localização</button>
+  <p id="locPreview" class="muted"></p>
+  <h3>🔒 Privacidade</h3>
   <p class="muted">Quem pode ver as tuas publicações</p>
-  <select class="field" onchange="localStorage.setItem('privacidade',this.value)">
+  <select id="setPriv" class="field" onchange="localStorage.setItem('privacidade',this.value)">
    <option value="publico">Público</option>
    <option value="seguidores">Só seguidores</option>
    <option value="privado">Só eu</option>
   </select>
-  <button class="secondary" onclick="alert('Denúncia registada. A administração vai analisar.')">Denunciar problema</button>
+  <button class="secondary" style="width:100%;margin:6px 0" onclick="trocarPin()">🔑 Trocar o PIN</button>
+  <h3>📜 Regras de uso</h3>
+  <p class="muted">Respeita os outros. Proibido: insultos, ameaças, burlas, conteúdo ilegal e publicar dados privados de outras pessoas.</p>
+  <h3>📄 Termos e condições</h3>
+  <p class="muted">Ao usar a TxiLink aceitas as regras de uso. A tua conta é tua responsabilidade: guarda o teu PIN e nunca o partilhes, nem com a TxiLink IA. Contas que quebrarem as regras podem ser suspensas.</p>
+  <h3>❓ Ajuda</h3>
+  <p class="muted">Publicar: escreve no feed e toca Publicar. Carteira: escreve o valor e toca Depositar ou Levantar. PIN esquecido: na tela de entrada toca "Esqueci o PIN".</p>
+  <button class="secondary" onclick="alert('Denúncia registada. A administração vai analisar.')">🚩 Denunciar problema</button>
  </div>
 </section>
 <section id="auth" style="position:fixed;inset:0;background:#0755d9;z-index:200;display:none;overflow:auto;padding:40px 18px">
