@@ -680,6 +680,60 @@ if(localStorage.getItem('tema')==='escuro')document.body.style.filter='invert(0.
    box.style.display='none';
   }
  });
+})();(function(){
+ const view=document.getElementById('fbTabView');
+ const people=['Maria Tembe','João Mário','Ana Lúcia','Carlos Nhaca','Lúcia Fernando','Pedro Sitoe'];
+ function seg(){return JSON.parse(localStorage.getItem('aSeguir')||'[]');}
+ function show(html){if(view){view.innerHTML=html;view.scrollIntoView({behavior:'smooth'});}}
+ // 1) Adicionar à história: escolhe foto e mete nas histórias
+ const storyBtn=document.querySelector('.fb-blue');
+ if(storyBtn){
+  storyBtn.onclick=function(){
+   const input=document.createElement('input');
+   input.type='file';input.accept='image/*,video/*';
+   input.onchange=function(){
+    const f=input.files[0];if(!f)return;
+    const url=URL.createObjectURL(f);
+    const stories=document.querySelector('.fb-stories');
+    if(stories){
+     const div=document.createElement('div');div.className='fb-story';
+     div.innerHTML=(f.type.startsWith('video')?'<video src="'+url+'" style="width:100%;height:100%;object-fit:cover" muted loop autoplay></video>':'<img src="'+url+'">')+'<span>A tua história</span>';
+     stories.insertBefore(div,stories.children[1]);
+    }
+    openPage('home');window.scrollTo(0,0);
+    alert('História adicionada. Está no topo do feed.');
+   };
+   input.click();
+  };
+ }
+ // 2) Ver tudo dos amigos abre a lista
+ document.querySelectorAll('#profile a').forEach(function(a){
+  if(a.textContent.trim()==='Ver tudo'){
+   a.style.cursor='pointer';
+   a.onclick=function(){
+    show('<h3>Amigos</h3>'+people.map(p=>'<p>👤 <b>'+p+'</b> <button class="secondary" onclick="followPerson(\''+p+'\',this)">'+(seg().includes(p)?'A seguir':'Seguir')+'</button></p>').join(''));
+   };
+  }
+ });
+ // 3) tocar em "amigos" abre seguidores, tocar em "publicações" abre fotos
+ document.querySelectorAll('#profile p').forEach(function(p){
+  if(p.textContent.includes('amigos')&&p.textContent.includes('publicações')){
+   p.style.cursor='pointer';
+   p.title='Toca para ver seguidores';
+   p.onclick=function(){
+    show('<h3>Seguidores</h3>'+people.slice(0,3).map(x=>'<p>👤 '+x+'</p>').join('')+
+    '<h3>A seguir ('+seg().length+')</h3>'+(seg().length?seg().map(x=>'<p>👤 '+x+'</p>').join(''):'<p class="muted">Ainda não segues ninguém.</p>'));
+   };
+  }
+ });
+ // 4) esconde a conta antiga em baixo de vez
+ document.querySelectorAll('#profile *').forEach(function(el){
+  if(el.children.length===0&&el.textContent.trim()==='O meu perfil'){
+   let box=el;
+   for(let i=0;i<3&&box.parentElement&&box.parentElement.id!=='profile';i++)box=box.parentElement;
+   box.style.display='none';
+  }
+ });
 })();</script>
 </body>
 </html>
