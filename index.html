@@ -538,6 +538,22 @@ if(localStorage.getItem('tema')==='escuro')document.body.style.filter='invert(0.
    formBox.scrollIntoView({behavior:'smooth'});
   };
  }
+})();(function(){
+ const st=document.createElement('style');
+ st.textContent=
+ '.topbar{display:flex;align-items:center;gap:6px}'+
+ '.topbar input{flex:1;min-width:0;height:38px;border-radius:20px}'+
+ '.fb-nav{padding:10px 14px;box-sizing:border-box}'+
+ '.fb-nav button{font-size:22px;padding:0 4px}'+
+ '.fb-badge{right:-12px}';
+ document.head.appendChild(st);
+ // carteira para baixo das histórias
+ const wallet=Array.from(document.querySelectorAll('*')).find(e=>e.children.length===0&&e.textContent.includes('A minha carteira'));
+ const stories=document.querySelector('.fb-stories');
+ if(wallet&&stories){
+  const card=wallet.closest('.card')||wallet.parentElement.parentElement;
+  stories.parentElement.after(card);
+ }
 })();</script>
 </body>
 </html>
