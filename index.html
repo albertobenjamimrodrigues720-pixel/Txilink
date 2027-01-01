@@ -155,7 +155,15 @@ input,textarea,select{font:inherit}
   <button class="secondary" onclick="alert('Denúncia registada. A administração vai analisar.')">🚩 Denunciar problema</button>
  </div>
 </section>
-<section id="auth" style="position:fixed;inset:0;background:#0755d9;z-index:200;display:none;overflow:auto;padding:40px 18px">
+<section id="admin" class="page">
+ <div class="card"><h2>👑 Painel do Dono</h2>
+  <p class="muted">Só tu vês isto. O teu perfil não aparece para ninguém.</p>
+  <div id="adminStats"></div>
+  <h3>🚩 Denúncias recebidas</h3>
+  <div id="adminDenuncias"></div>
+  <button class="secondary" onclick="if(confirm('Apagar denúncias lidas?')){localStorage.removeItem('denuncias');renderAdmin();}">Limpar denúncias</button>
+ </div>
+</section><section id="auth" style="position:fixed;inset:0;background:#0755d9;z-index:200;display:none;overflow:auto;padding:40px 18px">
  <div class="card" style="max-width:420px;margin:0 auto">
   <h1 style="text-align:center;color:#0755d9;margin:6px 0">TxiLink</h1>
   <p class="muted" style="text-align:center" id="authTitle">Cria a tua conta</p>
