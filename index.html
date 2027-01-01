@@ -839,6 +839,65 @@ if(localStorage.getItem('tema')==='escuro')document.body.style.filter='invert(0.
  document.querySelectorAll('button[data-page]:not([data-page="messages"])').forEach(function(b){
   b.addEventListener('click',function(){msg.style.display='none';});
  });
+})();(function(){
+ const st=document.createElement('style');
+ st.textContent=
+ // 1) pesquisa pequena e fixa, não cresce ao tocar
+ '.topbar input,.topbar input:focus{flex:0 0 40px!important;width:40px!important;max-width:40px!important;height:40px!important}'+
+ // 2) ícones do topo com espaço, sem sufocar
+ '.topbar{gap:6px!important;padding-right:8px!important}'+
+ '.topbar button{flex:0 0 34px!important;width:34px!important;height:34px!important;padding:0!important;font-size:16px!important}'+
+ '.topbar .logo,.topbar h1,.topbar b{flex:1!important;min-width:0!important;white-space:nowrap;overflow:hidden}'+
+ // 3) caixa de pensar mais curta, Foto dentro do ecrã
+ 'input[placeholder*="pensar"]{flex:1!important;min-width:0!important;width:auto!important}';
+ document.head.appendChild(st);
+ // botão Foto nunca sai do ecrã
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.trim()==='Foto'||b.textContent.includes('Foto')){
+   b.style.flex='0 0 auto';b.style.whiteSpace='nowrap';
+   if(b.parentElement){b.parentElement.style.display='flex';b.parentElement.style.gap='8px';b.parentElement.style.alignItems='center';}
+  }
+ });
+ // 4) carteira: campo para escrever o valor
+ let depBtn=null,levBtn=null;
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.trim()==='Depositar')depBtn=b;
+  if(b.textContent.trim()==='Levantar')levBtn=b;
+ });
+ if(depBtn&&!document.getElementById('walletAmount')){
+  const amount=document.createElement('input');
+  amount.id='walletAmount';amount.type='number';amount.min='1';
+  amount.placeholder='Valor em MT, ex: 100';
+  amount.className='field';
+  amount.style.cssText='width:100%;font-size:18px;text-align:center;margin:10px 0';
+  depBtn.parentElement.before(amount);
+  function saldoEl(){
+   let el=null;
+   document.querySelectorAll('#wallet *').forEach(function(e){
+    if(e.children.length===0&&/MT/.test(e.textContent)&&/\d/.test(e.textContent))el=e;
+   });
+   return el;
+  }
+  function getSaldo(){return parseFloat(localStorage.getItem('saldo')||'0');}
+  function setSaldo(v){
+   localStorage.setItem('saldo',v);
+   const el=saldoEl();if(el)el.textContent=v.toFixed(2).replace('.',',')+' MT';
+  }
+  setSaldo(getSaldo());
+  depBtn.onclick=function(){
+   const v=parseFloat(amount.value);
+   if(!v||v<=0){alert('Escreve primeiro o valor em MT.');amount.focus();return;}
+   setSaldo(getSaldo()+v);amount.value='';
+   alert('Depósito de '+v+' MT registado.');
+  };
+  if(levBtn)levBtn.onclick=function(){
+   const v=parseFloat(amount.value);
+   if(!v||v<=0){alert('Escreve primeiro o valor em MT.');amount.focus();return;}
+   if(v>getSaldo()){alert('Saldo insuficiente.');return;}
+   setSaldo(getSaldo()-v);amount.value='';
+   alert('Levantamento de '+v+' MT registado.');
+  };
+ }
 })();</script>
 </body>
 </html>
